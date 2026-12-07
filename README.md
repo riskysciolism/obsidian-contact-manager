@@ -120,6 +120,7 @@ siblings: []
 | `step_parents`, `step_children`, `step_siblings` | step relations |
 | `ex_partner`, `ex_friends`, `ex_colleagues`, `ex_neighbors` | former relations |
 | `relatives`, `cousins`, `godparents`, `godchildren` | extended family |
+| `uncles`, `nephews` | uncles/aunts and nephews/nieces |
 | `grandparents`, `grandchildren` | grandparent relations |
 | `friends`, `work`, `neighbors`, `acquaintances`, `other` | remaining relations |
 

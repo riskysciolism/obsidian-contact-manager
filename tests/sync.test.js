@@ -2,6 +2,21 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { loadPlugin, CONTACT_FOLDER, parseFrontmatter } = require("./helpers/env");
 
+test("Ehepartner werden bidirektional synchronisiert", () => {
+  const A = `---\ntype: contact\nspouses:\n  - "[[Sync B Test]]"\n---\n`;
+  const B = `---\ntype: contact\n---\n`;
+  const env = loadPlugin({
+    files: new Map([
+      [`${CONTACT_FOLDER}/Sync A Test.md`, A],
+      [`${CONTACT_FOLDER}/Sync B Test.md`, B],
+    ]),
+  });
+  const plan = env.plugin.planCompletion().filter((p) => p.kind === "relation");
+  const forB = plan.find((p) => p.name === "Sync B Test" && p.field === "spouses");
+  assert.ok(forB, "Sync B sollte die Gegenrichtung spouses bekommen");
+  assert.ok(forB.add.includes("Sync A Test"));
+});
+
 test("Vervollständigung ergänzt auch Arbeits-Gegenrichtungen", () => {
   const { plugin } = loadPlugin();
   const plan = plugin.planCompletion().filter((p) => p.kind === "relation");

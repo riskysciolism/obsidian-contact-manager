@@ -248,6 +248,50 @@ class ContactGraphSettings extends PluginSettingTab {
 
     containerEl.createEl("h3", { text: tr("settings.graph.heading") });
     new Setting(containerEl)
+      .setName(tr("settings.treeMode.name"))
+      .setDesc(tr("settings.treeMode.desc"))
+      .addToggle((tg) => tg.setValue(!!this.plugin.settings.treeMode)
+        .onChange(async (v) => {
+          this.plugin.settings.treeMode = v;
+          await this.plugin.saveData(this.plugin.settings);
+          this.plugin.refresh();
+        }));
+    new Setting(containerEl)
+      .setName(tr("settings.extendedFamily.name"))
+      .setDesc(tr("settings.extendedFamily.desc"))
+      .addToggle((tg) => tg.setValue(!!this.plugin.settings.extendedFamily)
+        .onChange(async (v) => {
+          this.plugin.settings.extendedFamily = v;
+          await this.plugin.saveData(this.plugin.settings);
+          this.plugin.refresh();
+        }));
+    new Setting(containerEl)
+      .setName(tr("settings.dateFormat.name"))
+      .setDesc(tr("settings.dateFormat.desc"))
+      .addDropdown((d) => {
+        d.addOption("DD.MM.YYYY", "DD.MM.YYYY");
+        d.addOption("MM/DD/YYYY", "MM/DD/YYYY");
+        d.addOption("YYYY-MM-DD", "YYYY-MM-DD");
+        d.addOption("YYYY", "YYYY");
+        d.setValue(this.plugin.settings.dateFormat || "DD.MM.YYYY");
+        d.onChange(async (v) => {
+          this.plugin.settings.dateFormat = v;
+          await this.plugin.saveData(this.plugin.settings);
+          this.plugin.refresh();
+        });
+      });
+    for (const key of ["showRings", "showRelationDates", "showLifeDates"]) {
+      new Setting(containerEl)
+        .setName(tr(`settings.${key}.name`))
+        .setDesc(tr(`settings.${key}.desc`))
+        .addToggle((tg) => tg.setValue(this.plugin.settings[key] !== false)
+          .onChange(async (v) => {
+            this.plugin.settings[key] = v;
+            await this.plugin.saveData(this.plugin.settings);
+            this.plugin.refresh();
+          }));
+    }
+    new Setting(containerEl)
       .setName(tr("settings.familyOnly.name"))
       .setDesc(tr("settings.familyOnly.desc"))
       .addToggle((tg) => tg.setValue(this.plugin.settings.expandFamily !== false)

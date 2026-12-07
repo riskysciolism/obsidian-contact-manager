@@ -1,10 +1,10 @@
 const { Plugin, Notice, Menu, MarkdownRenderer } = require("obsidian");
-const { VIEW_TYPE, DEFAULT_SETTINGS, DEFAULT_SECTIONS, ROLE, ROLE_M, ROLE_W, SECTORS, PALETTE, THEME_PALETTE, THEME_GROUP_COLOR, THEME_KIND, DEFAULT_REL_TYPES, normalizeGroup, relTypeByValue, sectionHeading, sectionLabel, sectionText, groupLabel, settingsTypeKey, migrateTypes } = require("./constants");
+const { VIEW_TYPE, DEFAULT_SETTINGS, DEFAULT_SECTIONS, ROLE, ROLE_M, ROLE_W, SECTORS, PALETTE, THEME_PALETTE, THEME_GROUP_COLOR, THEME_KIND, DEFAULT_REL_TYPES, DIRECTIONAL_KINDS, normalizeGroup, relTypeByValue, sectionHeading, sectionLabel, sectionText, groupLabel, settingsTypeKey, migrateTypes } = require("./constants");
 const { t: tr, detectLocale } = require("./i18n");
 const { clean, asList, esc, sanitizeFileName, blobPath, attachGraphHover, attachZoom } = require("./util");
 const { scanSections, parseJournal, formatJournal, parseGifts, formatGift, readFrontmatter } = require("./markdown");
 const { ContactStore } = require("./store");
-const { sectorLayout, GraphBuilder } = require("./graph");
+const { sectorLayout, treeLayout, GraphBuilder } = require("./graph");
 const { ContactGraphView } = require("./view");
 const { ContactGraphSettings } = require("./settings");
 const { iconButton, setButtonIcon, textIconButton } = require("./util");
@@ -233,7 +233,10 @@ class ContactGraph extends Plugin {
     }
 
     const depth = cfg.depth || 2;
-    const mode = cfg.mode || "relation";
+    const tree = cfg.tree === undefined ? !!this.settings.treeMode : !!cfg.tree;
+    const extended = cfg.extended === undefined ? !!this.settings.extendedFamily : !!cfg.extended;
+    const inlaws = cfg.inlaws === true;
+    const mode = tree ? "relation" : (cfg.mode || "relation");
     const sel = new Set(cfg.sel || []);
     const photos = cfg.photos === true;
     const familyOnly = cfg.expand ? String(cfg.expand).toLowerCase() !== "all" : undefined;
@@ -251,9 +254,10 @@ class ContactGraph extends Plugin {
     }
 
     try {
-      const { found, edges } = this.walk(rel, notes, center, depth, familyOnly);
+      const walkDepth = extended ? 999 : (inlaws ? Math.max(depth, 3) : depth);
+      const { found, edges } = this.walk(rel, notes, center, walkDepth, familyOnly, tree);
       const wrap = el.createDiv({ cls: "cg-canvas cg-embed" });
-      wrap.innerHTML = this.svg(center, notes, found, edges, { photos, depth, mode, sel });
+      wrap.innerHTML = this.svg(center, notes, found, edges, { photos, depth, mode, sel, tree, extended, inlaws });
       const svgEl = wrap.querySelector("svg");
       if (svgEl) {
         attachGraphHover(svgEl);
@@ -268,9 +272,15 @@ class ContactGraph extends Plugin {
         b.onclick = () => new ContactModal(this.app, this, { name: center }).open();
       }
 
+      const deg = { 1: 0, 2: 0, 3: 0 };
+      for (const [n, info] of found) {
+        if (n === center) continue;
+        const d = Math.min(3, Math.max(1, info.depth || 1));
+        deg[d] = (deg[d] || 0) + 1;
+      }
       const foot = el.createDiv({ cls: "cg-embed-foot" });
       foot.createEl("span", {
-        text: `${center} · Tiefe ${depth}`
+        text: `${center} · ${tr("ui.degreeBreakdown", { direct: deg[1], second: deg[2], third: deg[3] })}`
           + (mode !== "relation" ? ` · ${mode}` : "")
           + (sel.size ? ` · ${[...sel].join(", ")}` : ""),
       });
@@ -290,6 +300,8 @@ class ContactGraph extends Plugin {
       `sel: ${(cfg.sel || []).join(", ")}`,
       `photos: ${!!cfg.photos}`,
     ];
+    if (cfg.tree) lines.push(`tree: true`);
+    if (cfg.extended) lines.push(`extended: true`);
     if (cfg.types && cfg.types.length) lines.push(`types: ${cfg.types.join(", ")}`);
     const block = "```contact-graph\n" + lines.join("\n") + "\n```";
 
@@ -371,32 +383,45 @@ class ContactGraph extends Plugin {
       () => new ContactModal(this.app, this, { name }).open());
     iconButton(tools, "refresh-cw", tr("ui.reloadCard"), () => reloadCard());
 
-    const rows = bodyBox.createDiv({ cls: "cg-inforows" });
+    let rows = null;
     const addRow = (label, value) => {
-      if (value === undefined || value === null || value === "") return;
+      if (value === undefined || value === null) return;
+      let text;
+      if (Array.isArray(value)) {
+        text = value.map((v) => (v === undefined || v === null ? "" : String(v).trim()))
+          .filter((v) => v !== "").join(" · ");
+      } else {
+        text = String(value).trim();
+      }
+      if (!text) return;
+      if (!rows) rows = bodyBox.createDiv({ cls: "cg-inforows" });
       const r = rows.createDiv({ cls: "cg-inforow" });
       r.createEl("div", { cls: "cg-inforow-label", text: label });
-      r.createEl("div", { cls: "cg-inforow-value", text: String(value) });
+      r.createEl("div", { cls: "cg-inforow-value", text });
     };
-    if (fm.birthday) {
-      const d = new Date(String(fm.birthday));
-      const age = isNaN(d) ? null : Math.floor((Date.now() - d.getTime()) / (365.25 * 24 * 3600 * 1000));
-      addRow("Geburtstag", d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" })
-        + (age !== null ? ` · ${age} Jahre` : ""));
+    const rawBirthday = Array.isArray(fm.birthday) ? fm.birthday[0] : fm.birthday;
+    if (rawBirthday !== undefined && rawBirthday !== null && String(rawBirthday).trim() !== "") {
+      const d = new Date(String(rawBirthday));
+      if (!isNaN(d.getTime())) {
+        const age = Math.floor((Date.now() - d.getTime()) / (365.25 * 24 * 3600 * 1000));
+        addRow("Geburtstag", d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" })
+          + (age >= 0 ? ` · ${age} Jahre` : ""));
+      }
     }
     addRow("Ort", fm.location);
     addRow("E-Mail", fm.email);
-    addRow("Telefon", Array.isArray(fm.phone) ? fm.phone.join(" · ") : fm.phone);
+    addRow("Telefon", fm.phone);
     addRow("Website", fm.website);
     addRow("Firma", fm.company);
     addRow("Zuletzt", fm.last_contact);
 
-    /* Relations: all types from the catalogue */
-    const relBox = bodyBox.createDiv({ cls: "cg-relbox" });
+    /* Relations: all types from the catalogue (box only when relations exist) */
+    let relBox = null;
     const allNotes2 = this.contacts();
     for (const rt of (this.settings.relTypes || DEFAULT_REL_TYPES)) {
       const names = asList(fm[rt.field]);
       if (!names.length) continue;
+      if (!relBox) relBox = bodyBox.createDiv({ cls: "cg-relbox" });
       const group = relBox.createDiv({ cls: "cg-relgroup" });
       group.createDiv({ cls: "cg-cell-label", text: rt.pl || rt.n });
       const chips = group.createDiv({ cls: "cg-chips-box" });
@@ -433,7 +458,7 @@ class ContactGraph extends Plugin {
           any = true;
           menu.addItem((it) => it.setTitle(sectionLabel(sec)).onClick(async () => {
             await this.app.vault.process(file, (c) => c.replace(/\s*$/, "") + `\n\n## ${sectionHeading(sec)}\n`);
-            new Notice(tr("ui.sectionAdded", { title: sectionLabel(sec) }));
+            new Notice(tr("section.added", { title: sectionLabel(sec) }));
             this.renderContactCard(el, name, ctx);
             // open for editing directly
             setTimeout(() => {
@@ -524,11 +549,11 @@ class ContactGraph extends Plugin {
     const editBtn = iconButton(tools, "pencil", tr("ui.editSection"), null, "cg-icon-sm");
     const delBtn = iconButton(tools, "trash-2", tr("ui.removeSection"), null, "cg-icon-sm");
     delBtn.onclick = () => {
-      new ConfirmModal(this.app, tr("ui.sectionRemoveConfirm", { title: sectionLabel(sec) }),
-        "Heading and content will be deleted from the note.",
+      new ConfirmModal(this.app, tr("section.removeConfirm", { title: sectionLabel(sec) }),
+        tr("section.removeHint"),
         async () => {
           await this.removeSection(name, sectionHeading(sec));
-          new Notice(tr("ui.sectionRemoved", { title: sectionLabel(sec) }));
+          new Notice(tr("section.removed", { title: sectionLabel(sec) }));
           this.renderContactCard(hostEl, name, ctx);
           this.refresh();
         }).open();
@@ -765,7 +790,7 @@ class ContactGraph extends Plugin {
 
   buildGraph() { return this.graph.buildGraph(); }
 
-  walk(rel, notes, center, depth, familyOnly) { return this.graph.walk(rel, notes, center, depth, familyOnly); }
+  walk(rel, notes, center, depth, familyOnly, treeOnly) { return this.graph.walk(rel, notes, center, depth, familyOnly, treeOnly); }
 
   /* Right-click menu on nodes and empty space; shared by view and code block */
   attachGraphContextMenu(svgEl, ctx) { return wireGraphContextMenu(this, svgEl, ctx); }
@@ -883,6 +908,46 @@ class ContactGraph extends Plugin {
     return rt.n;
   }
 
+  /* Display label for an edge, both directions (deduped when identical) */
+  /* Parse a stored date (YYYY-MM-DD, MM-DD-YYYY, DD.MM.YYYY or YYYY) and
+     render it in the configured format. */
+  formatDate(value) {
+    const raw = String(value || "").trim();
+    if (!raw) return "";
+    let y = 0, m = 0, d = 0, mt;
+    if ((mt = raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))) { y = +mt[1]; m = +mt[2]; d = +mt[3]; }
+    else if ((mt = raw.match(/^(\d{1,2})-(\d{1,2})-(\d{4})$/))) { m = +mt[1]; d = +mt[2]; y = +mt[3]; }
+    else if ((mt = raw.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/))) { d = +mt[1]; m = +mt[2]; y = +mt[3]; }
+    else if ((mt = raw.match(/^(\d{4})$/))) { y = +mt[1]; }
+    else return raw;
+    const fmt = this.settings.dateFormat || "DD.MM.YYYY";
+    const pad = (n) => String(n).padStart(2, "0");
+    if (!m || !d || fmt === "YYYY") return String(y);
+    if (fmt === "MM/DD/YYYY") return `${pad(m)}/${pad(d)}/${y}`;
+    if (fmt === "YYYY-MM-DD") return `${y}-${pad(m)}-${pad(d)}`;
+    return `${pad(d)}.${pad(m)}.${y}`;
+  }
+
+  edgeDisplayLabel(kind, from, to, notes) {
+    const g = (n) => String((notes[n] && notes[n].fm && notes[n].fm.gender) || "").toLowerCase();
+    if (kind === "relation") {
+      const v = (notes[from] && notes[from].fm.relation) || (notes[to] && notes[to].fm.relation);
+      return this.relationLabel(clean(v || ""), "") || "Relation";
+    }
+    const dual = DIRECTIONAL_KINDS[kind];
+    let a, b;
+    if (dual) {
+      a = this.relLabel(dual.childField, g(to));   // senior sees junior
+      b = this.relLabel(dual.parentField, g(from)); // junior sees senior
+    } else {
+      a = this.relLabel(kind, g(to));
+      b = this.relLabel(kind, g(from));
+    }
+    a = a || kind;
+    b = b || kind;
+    return a === b ? a : `${a} · ${b}`;
+  }
+
   circleOf(name, notes) { return this.graph.circleOf(name, notes); }
 
   attrValues(name, notes, field) {
@@ -900,6 +965,24 @@ class ContactGraph extends Plugin {
 
   /* Layout without side effects: positions, sectors, areas */
   computeLayout(center, notes, found, edges, opts) {
+    opts = opts || {};
+    if (opts.tree) {
+      const t = treeLayout({ center, found, edges, extended: !!opts.extended, inlaws: !!opts.inlaws });
+      const maxR = Math.max(200, t.maxR);
+      const W = Math.max(900, Math.round(maxR * 2 + 260));
+      const H = Math.max(760, Math.round(maxR * 2 + 220));
+      const cx = W / 2, cy = H / 2;
+      const pos = new Map();
+      for (const [n, p] of t.pos) pos.set(n, [p[0] + cx, p[1] + cy]);
+      const sectorOf = new Map();
+      for (const n of found.keys()) sectorOf.set(n, "family");
+      return {
+        center, W, H, cx, cy, pos, wedge: () => "",
+        sectorOf, primaryKind: new Map(), bounds: {}, sectorCounts: {},
+        maxR, mode: "relation", sel: opts.sel || new Set(), depth: opts.depth, photos: opts.photos,
+        tree: true,
+      };
+    }
     const probe = sectorLayout({ center, found, edges, notes, W: 0, H: 0,
       relType: (f) => this.relType(f) });
     const maxR = Math.max(200, probe.maxR);
@@ -939,6 +1022,7 @@ class ContactGraph extends Plugin {
     const photos = L.photos;
     const mode = L.mode;
     const sel = L.sel;
+    const tree = !!L.tree;
 
     const styleFor = (kind) => this.settings.types[settingsTypeKey(kind)] || {};
     const themed = this.settings.themeColors !== false;
@@ -946,6 +1030,7 @@ class ContactGraph extends Plugin {
     const colorOf = (kind) => {
       if (!themed) return styleFor(kind).color || "var(--text-faint)";
       if (THEME_KIND[kind]) return THEME_KIND[kind];
+      if (kind === "step_parent" || kind === "godparent") return THEME_GROUP_COLOR.family;
       const rt = this.relType(kind);
       return (rt && THEME_GROUP_COLOR[rt.group]) || "var(--text-faint)";
     };
@@ -953,8 +1038,13 @@ class ContactGraph extends Plugin {
 
     const defs = [];
     const out = [];
-    out.push(`<svg xmlns="http://www.w3.org/2000/svg" class="cg-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`);
-    out.push(`<rect width="${W}" height="${H}" fill="var(--background-primary)"/>`);
+    out.push(`<svg xmlns="http://www.w3.org/2000/svg" class="cg-svg${tree ? " cg-tree" : ""}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`);
+    out.push(`<rect width="${W}" height="${H}" fill="${tree ? "var(--background-secondary)" : "var(--background-primary)"}"/>`);
+    if (tree) {
+      out.push(`<rect x="0" y="0" width="${W}" height="4" fill="var(--interactive-accent)"/>`);
+      out.push(`<text x="18" y="30" fill="var(--text-muted)" font-size="13" font-weight="700" `
+        + `letter-spacing="0.06em">${esc(tr("ui.treeMode"))}</text>`);
+    }
 
     /* Attribute groups as blobs */
     const blobOut = [];
@@ -993,54 +1083,254 @@ class ContactGraph extends Plugin {
       if (blobOut.length) out.push(...blobOut);
     }
 
-    /* Sector surfaces — invisible, shown on hover */
-    for (const sec of SECTORS) {
-      const b = L.bounds[sec.id];
-      if (!b || b[1] - b[0] < 0.01) continue;
-      out.push(`<path class="cg-sector" data-sector="${sec.id}" d="${wedge(b[0], b[1], maxR + 60)}" `
-        + `fill="var(--background-secondary)" fill-opacity="0.55" stroke="var(--background-modifier-border)" `
-        + `stroke-opacity="0.5" stroke-width="1"/>`);
-      const mid = (b[0] + b[1]) / 2;
-      const lr = maxR + 24;
-      out.push(`<text class="cg-sector-label" data-sector="${sec.id}" `
-        + `x="${(cx + lr * Math.cos(mid)).toFixed(1)}" y="${(cy + lr * Math.sin(mid)).toFixed(1)}" `
-        + `fill="var(--text-faint)" font-size="10.5" font-weight="600" text-anchor="middle">${sec.label()}</text>`);
-    }
-
-    for (const e of edges.values()) {
-      if (!pos.has(e.from) || !pos.has(e.to)) continue;
-      const [x1, y1] = pos.get(e.from), [x2, y2] = pos.get(e.to);
-      const kind = e.kind;
-      let label;
-      if (kind === "relation") {
-        const v = (notes[e.from] && notes[e.from].fm.relation) || (notes[e.to] && notes[e.to].fm.relation);
-        label = this.relationLabel(clean(v || ""), "") || "Relation";
-      } else if (kind === "parent") {
-        label = this.relLabel("children", (notes[e.to] && notes[e.to].fm.gender) || "");
-      } else {
-        const rt = this.relType(kind);
-        const g2 = (notes[e.to] && notes[e.to].fm.gender) || "";
-        label = rt ? this.relLabel(kind, g2) : (styleFor(kind).label || kind);
+    /* Sector surfaces — invisible, shown on hover (radial mode only) */
+    if (!tree) {
+      for (const sec of SECTORS) {
+        const b = L.bounds[sec.id];
+        if (!b || b[1] - b[0] < 0.01) continue;
+        out.push(`<path class="cg-sector" data-sector="${sec.id}" d="${wedge(b[0], b[1], maxR + 60)}" `
+          + `fill="var(--background-secondary)" fill-opacity="0.55" stroke="var(--background-modifier-border)" `
+          + `stroke-opacity="0.5" stroke-width="1"/>`);
+        const mid = (b[0] + b[1]) / 2;
+        const lr = maxR + 24;
+        out.push(`<text class="cg-sector-label" data-sector="${sec.id}" `
+          + `x="${(cx + lr * Math.cos(mid)).toFixed(1)}" y="${(cy + lr * Math.sin(mid)).toFixed(1)}" `
+          + `fill="var(--text-faint)" font-size="10.5" font-weight="600" text-anchor="middle">${sec.label()}</text>`);
       }
-      /* Slightly curved edges: parallel lines never overlap exactly */
-      const dx = x2 - x1, dy = y2 - y1;
-      const len = Math.hypot(dx, dy) || 1;
-      const sign = ((e.from.length + e.to.length) % 2 === 0) ? 1 : -1;
-      const off = Math.min(46, Math.max(12, len * 0.09)) * sign;
-      const mx = (x1 + x2) / 2 - (dy / len) * off;
-      const my = (y1 + y2) / 2 + (dx / len) * off;
-      out.push(`<path class="cg-edge" data-a="${esc(e.from)}" data-b="${esc(e.to)}" data-kind="${kind}" `
-        + `data-label="${esc(clean(label))}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" `
-        + `x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" `
-        + `d="M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" `
-        + `fill="none" stroke="${colorOf(kind)}" stroke-width="1.7" opacity="0.8"${dashOf(kind)}/>`);
     }
 
+    const showRings = this.settings.showRings !== false;
+    const showRelationDates = this.settings.showRelationDates !== false;
+    const relDateOf = (a, b, kind) => {
+      const fa = (notes[a] && notes[a].fm) || {};
+      const fb = (notes[b] && notes[b].fm) || {};
+      const pick = (f) => this.formatDate(clean(fa[f] || fb[f] || ""));
+      if (kind === "spouses") return pick("married_on");
+      if (kind === "ex_spouses") return pick("divorced_on") || pick("married_on");
+      if (kind === "partner") { const s = pick("partner_since"); return s ? tr("ui.since", { date: s }) : ""; }
+      if (kind === "partner_ex") return pick("relationship_end");
+      return "";
+    };
+    /* Rings and relationship dates for a couple, at a point on their edge */
+    const drawCoupleMark = (kind, a, b, x, y) => {
+      const married = kind === "spouses" || kind === "ex_spouses";
+      if (showRings && married) {
+        const rr = 5.5, gap = 4.5, crossed = kind === "ex_spouses";
+        out.push(`<g class="cg-rings" data-a="${esc(a)}" data-b="${esc(b)}"${crossed ? ' data-divorced="1"' : ""}>`
+          + `<circle cx="${(x - gap).toFixed(1)}" cy="${y.toFixed(1)}" r="${rr}" fill="none" stroke="var(--text-muted)" stroke-width="1.4"/>`
+          + `<circle cx="${(x + gap).toFixed(1)}" cy="${y.toFixed(1)}" r="${rr}" fill="none" stroke="var(--text-muted)" stroke-width="1.4"/>`
+          + (crossed ? `<line x1="${(x - 8).toFixed(1)}" y1="${(y - 8).toFixed(1)}" x2="${(x + 8).toFixed(1)}" y2="${(y + 8).toFixed(1)}" stroke="var(--text-muted)" stroke-width="1.4"/>` : "")
+          + `</g>`);
+      }
+      if (showRelationDates) {
+        const dt = relDateOf(a, b, kind);
+        if (dt) out.push(`<text class="cg-rel-date" x="${x.toFixed(1)}" y="${(y + 20).toFixed(1)}" `
+          + `fill="var(--text-faint)" font-size="9.5" text-anchor="middle">${esc(dt)}</text>`);
+      }
+    };
+
+    if (tree) {
+      /* Orthogonal genealogy connectors with small "bridge" hops at crossings */
+      const drawn = new Set();
+      const keyOf = (a, b) => [a, b].sort().join("\u0000");
+
+      const partnerMap = new Map();
+      for (const e of edges.values()) {
+        if (e.kind !== "partner" && e.kind !== "spouses") continue;
+        if (!partnerMap.has(e.from)) partnerMap.set(e.from, e.to);
+        if (!partnerMap.has(e.to)) partnerMap.set(e.to, e.from);
+      }
+      /* Which kind links two names (for rings and dates) */
+      const relKindBetween = new Map();
+      const RKPRIO = { spouses: 0, partner: 1, ex_spouses: 2, partner_ex: 3 };
+      for (const e of edges.values()) {
+        if (!(e.kind in RKPRIO) || !pos.has(e.from) || !pos.has(e.to)) continue;
+        const k = keyOf(e.from, e.to);
+        const prev = relKindBetween.get(k);
+        if (prev === undefined || RKPRIO[e.kind] < RKPRIO[prev]) relKindBetween.set(k, e.kind);
+      }
+      const parentsByChild = new Map();
+      for (const e of edges.values()) {
+        if (e.kind !== "parent" && e.kind !== "step_parent") continue;
+        if (!pos.has(e.from) || !pos.has(e.to)) continue;
+        if (!parentsByChild.has(e.to)) parentsByChild.set(e.to, new Set());
+        parentsByChild.get(e.to).add(e.from);
+      }
+      /* The child hangs from the parent couple's midpoint, so add the partner
+         of a known parent (in-laws) when it is shown. */
+      for (const pset of parentsByChild.values()) {
+        for (const p of [...pset]) {
+          const pa = partnerMap.get(p);
+          if (pa && pos.has(pa)) pset.add(pa);
+        }
+      }
+      /* Group children by parent couple ("family") */
+      const famMap = new Map();
+      for (const [child, pset] of parentsByChild) {
+        const parents = [...pset].filter((p) => pos.has(p)).sort((a, b) => a.localeCompare(b));
+        if (!parents.length) continue;
+        const key = parents.join("|");
+        if (!famMap.has(key)) famMap.set(key, { parents, children: [] });
+        const [x, y] = pos.get(child);
+        famMap.get(key).children.push({ name: child, x, y });
+      }
+      /* Assign each family's rail a lane so overlapping rails never share y */
+      const rails = [];
+      for (const f of famMap.values()) {
+        const midX = f.parents.reduce((s, p) => s + pos.get(p)[0], 0) / f.parents.length;
+        const parentY = f.parents.reduce((s, p) => s + pos.get(p)[1], 0) / f.parents.length;
+        const childY = f.children.reduce((s, c) => s + c.y, 0) / f.children.length;
+        const xs = [midX, ...f.children.map((c) => c.x)];
+        rails.push({ f, midX, parentY, baseY: (parentY + childY) / 2, minX: Math.min(...xs), maxX: Math.max(...xs) });
+      }
+      const byBase = new Map();
+      for (const r of rails) {
+        const k = Math.round(r.baseY);
+        if (!byBase.has(k)) byBase.set(k, []);
+        byBase.get(k).push(r);
+      }
+      for (const list of byBase.values()) {
+        const placed = [];
+        list.sort((a, b) => a.minX - b.minX);
+        for (const r of list) {
+          let lane = 0;
+          const clash = (l) => placed.some((p) => p.lane === l
+            && Math.min(p.maxX, r.maxX) - Math.max(p.minX, r.minX) > 0.5);
+          while (clash(lane)) lane++;
+          r.offset = lane * 7;
+          placed.push({ minX: r.minX, maxX: r.maxX, lane });
+        }
+      }
+      for (const r of rails) r.railY = r.baseY + (r.offset || 0);
+
+      /* Vertical segments (drops + stubs) used to place crossing bridges */
+      const verticals = [];
+      for (const r of rails) {
+        const fam = r.f.parents.join("|");
+        verticals.push({ x: r.midX, y1: r.parentY, y2: r.railY, fam });
+        for (const c of r.f.children) verticals.push({ x: c.x, y1: r.railY, y2: c.y, fam });
+      }
+      const R = 7, HUP = 12;
+      const crossingsFor = (x1, x2, y, excludeFam) => {
+        const lo = Math.min(x1, x2) + R, hi = Math.max(x1, x2) - R;
+        const cs = [];
+        for (const v of verticals) {
+          if (excludeFam && v.fam === excludeFam) continue;
+          if (v.x <= lo || v.x >= hi) continue;
+          if (v.y1 < y - 1 && y + 1 < v.y2) cs.push(v.x);
+        }
+        return cs;
+      };
+      const hSeg = (fromX, toX, y, excludeFam) => {
+        const sign = toX >= fromX ? 1 : -1;
+        const cs = crossingsFor(fromX, toX, y, excludeFam);
+        cs.sort((a, b) => (sign > 0 ? a - b : b - a));
+        let d = "";
+        for (const c of cs) {
+          d += ` L ${(c - R * sign).toFixed(1)} ${y.toFixed(1)} Q ${c.toFixed(1)} ${(y - HUP).toFixed(1)} `
+            + `${(c + R * sign).toFixed(1)} ${y.toFixed(1)}`;
+        }
+        d += ` L ${toX.toFixed(1)} ${y.toFixed(1)}`;
+        return d;
+      };
+      const couple = (a, b) => {
+        if (!pos.has(a) || !pos.has(b)) return;
+        const k = keyOf(a, b);
+        if (drawn.has(k)) return;
+        drawn.add(k);
+        const p1 = pos.get(a), p2 = pos.get(b);
+        const kind = relKindBetween.get(k) || null;
+        const y = p1[1];
+        const d = `M ${p1[0].toFixed(1)} ${y.toFixed(1)}` + hSeg(p1[0], p2[0], y, null);
+        const dash = kind === "partner_ex" ? ' stroke-dasharray="4 4"' : "";
+        out.push(`<path class="cg-edge cg-marriage" data-kind="${esc(kind || "partner")}" data-a="${esc(a)}" data-b="${esc(b)}" `
+          + `d="${d}" fill="none" stroke="var(--text-muted)" stroke-width="1.7"${dash}/>`);
+        const midX = (p1[0] + p2[0]) / 2;
+        if (kind) drawCoupleMark(kind, a, b, midX, y);
+      };
+      for (const e of edges.values()) {
+        if (e.kind === "spouses" || e.kind === "partner" || e.kind === "ex_spouses" || e.kind === "partner_ex") {
+          couple(e.from, e.to);
+        }
+      }
+
+      for (const r of rails) {
+        const famKey = r.f.parents.join("|");
+        if (r.f.parents.length >= 2) couple(r.f.parents[0], r.f.parents[1]);
+        for (const c of r.f.children) {
+          const d = `M ${r.midX.toFixed(1)} ${r.parentY.toFixed(1)} L ${r.midX.toFixed(1)} ${r.railY.toFixed(1)}`
+            + hSeg(r.midX, c.x, r.railY, famKey)
+            + ` L ${c.x.toFixed(1)} ${c.y.toFixed(1)}`;
+          out.push(`<path class="cg-edge cg-elbow" data-kind="parent" data-parents="${esc(famKey)}" `
+            + `data-a="${esc(r.f.parents[0])}" data-b="${esc(c.name)}" d="${d}" `
+            + `fill="none" stroke="var(--text-muted)" stroke-width="1.7"/>`);
+        }
+      }
+    } else {
+      /* Group parallel edges between the same pair so they fan out */
+      const pairGroups = new Map();
+      for (const e of edges.values()) {
+        if (!pos.has(e.from) || !pos.has(e.to)) continue;
+        const k = [e.from, e.to].sort().join("\u0000");
+        if (!pairGroups.has(k)) pairGroups.set(k, []);
+        pairGroups.get(k).push(e);
+      }
+      const edgeSpread = new Map();
+      for (const group of pairGroups.values()) {
+        group.forEach((e, i) => edgeSpread.set(e, { i, n: group.length }));
+      }
+
+      for (const e of edges.values()) {
+        if (!pos.has(e.from) || !pos.has(e.to)) continue;
+        const [x1, y1] = pos.get(e.from), [x2, y2] = pos.get(e.to);
+        const kind = e.kind;
+        const label = this.edgeDisplayLabel(kind, e.from, e.to, notes);
+        /* Fan parallel edges apart so each one stays individually hoverable */
+        const dx = x2 - x1, dy = y2 - y1;
+        const len = Math.hypot(dx, dy) || 1;
+        const sign = ((e.from.length + e.to.length) % 2 === 0) ? 1 : -1;
+        const ord = edgeSpread.get(e) || { i: 0, n: 1 };
+        const baseOff = Math.min(46, Math.max(12, len * 0.09));
+        const off = (baseOff + (ord.i - (ord.n - 1) / 2) * 34) * sign;
+        const mx = (x1 + x2) / 2 - (dy / len) * off;
+        const my = (y1 + y2) / 2 + (dx / len) * off;
+        const lx = (x1 + 2 * mx + x2) / 4;
+        const ly = (y1 + 2 * my + y2) / 4;
+        const eDeg = Math.max((found.get(e.from) && found.get(e.from).depth) || 0,
+          (found.get(e.to) && found.get(e.to).depth) || 0);
+        const edgeOp = eDeg >= 3 ? 0.32 : eDeg >= 2 ? 0.55 : 0.8;
+        const attrs = `data-a="${esc(e.from)}" data-b="${esc(e.to)}" data-kind="${kind}" `
+          + `data-degree="${eDeg}" data-label="${esc(clean(label))}" `
+          + `data-lx="${lx.toFixed(1)}" data-ly="${ly.toFixed(1)}" `
+          + `x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" `;
+        const d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+        out.push(`<path class="cg-edge" ${attrs}d="${d}" fill="none" stroke="${colorOf(kind)}" `
+          + `stroke-width="1.7" opacity="${edgeOp}"${dashOf(kind)}/>`);
+        /* Wide transparent hit area so thin edges are easy to hover/click */
+        out.push(`<path class="cg-edge-hit" ${attrs}d="${d}" fill="none" stroke="transparent" `
+          + `stroke-width="14" stroke-linecap="round"/>`);
+        /* Couple marking: rings for spouses, date for any close relationship */
+        if (kind === "spouses" || kind === "ex_spouses" || kind === "partner" || kind === "partner_ex") {
+          drawCoupleMark(kind, e.from, e.to, lx, ly);
+        }
+      }
+    }
+
+    const showLife = this.settings.showLifeDates !== false;
+    const lifeSpan = (fm) => {
+      const by = clean(fm.birthday || "");
+      const dy = clean(fm.deathday || "");
+      if (!by && !dy) return "";
+      return [by ? "*" + this.formatDate(by) : "", dy ? "†" + this.formatDate(dy) : ""]
+        .filter(Boolean).join(" ");
+    };
     for (const [name, [x, y]] of pos) {
       const isCenter = name === center;
       const isMe = name === this.settings.selfNote;
       const info = found.get(name);
       if (!info) continue;
+      const degree = info.depth || 0;
+      const life = showLife ? lifeSpan((notes[name] && notes[name].fm) || {}) : "";
       const role = this.roleFor(name, info, notes, center,
         primaryKind ? primaryKind.get(name) : undefined);
 
@@ -1051,7 +1341,7 @@ class ContactGraph extends Plugin {
       const dimmed = mode !== "relation" && sel.size > 0
         && !this.attrValues(name, notes, mode).some((v) => sel.has(v));
       out.push(`<g class="cg-node${dimmed ? " cg-dim" : ""}" data-name="${esc(name)}" `
-        + `data-sector="${sectorOf.get(name) || ""}" `
+        + `data-sector="${sectorOf.get(name) || ""}" data-degree="${degree}" `
         + `data-path="${esc(chain.join("|"))}">`);
       if (photos) {
         const r = isCenter ? 46 : 38;
@@ -1083,13 +1373,17 @@ class ContactGraph extends Plugin {
           + `font-weight="600" text-anchor="middle">${esc(name)}</text>`);
         if (role) out.push(`<text x="${x.toFixed(1)}" y="${(y + r + 29).toFixed(1)}" fill="var(--text-muted)" `
           + `font-size="10.5" text-anchor="middle">${esc(role)}</text>`);
+        if (life) out.push(`<text x="${x.toFixed(1)}" y="${(y + r + (role ? 43 : 29)).toFixed(1)}" fill="var(--text-faint)" `
+          + `font-size="9.5" text-anchor="middle">${esc(life)}</text>`);
+        if (degree >= 2) out.push(`<text x="${x.toFixed(1)}" y="${(y - r - 6).toFixed(1)}" `
+          + `fill="var(--text-faint)" font-size="9.5" font-weight="600" text-anchor="middle">${degree}°</text>`);
       } else {
         if (isCenter) {
           out.push(`<text x="${x.toFixed(1)}" y="${(y - 34).toFixed(1)}" fill="var(--text-accent)" font-size="9.5" `
             + `letter-spacing="1.2" font-weight="600" text-anchor="middle">CENTER</text>`);
         }
         const w = Math.max(96, Math.min(190, 12 + 7.2 * Math.max(name.length, role.length)));
-        const h = role ? 46 : 34;
+        const h = (role ? 46 : 34) + (life ? 14 : 0);
         if (isMe) {
           out.push(`<rect x="${(x - w / 2 - 7).toFixed(1)}" y="${(y - h / 2 - 7).toFixed(1)}" `
             + `width="${w + 14}" height="${h + 14}" rx="14" fill="var(--interactive-accent)" fill-opacity="0.22" `
@@ -1106,8 +1400,24 @@ class ContactGraph extends Plugin {
           + `text-anchor="middle">${esc(name)}</text>`);
         if (role) out.push(`<text x="${x.toFixed(1)}" y="${(y + 13).toFixed(1)}" `
           + `fill="${isCenter || isMe ? "var(--text-on-accent)" : "var(--text-muted)"}" font-size="10.5" text-anchor="middle">${esc(role)}</text>`);
+        if (life) out.push(`<text x="${x.toFixed(1)}" y="${(y + (role ? 27 : 18)).toFixed(1)}" `
+          + `fill="${isCenter || isMe ? "var(--text-on-accent)" : "var(--text-faint)"}" font-size="9.5" text-anchor="middle">${esc(life)}</text>`);
+        if (degree >= 2) out.push(`<text x="${x.toFixed(1)}" y="${(y - h / 2 - 6).toFixed(1)}" `
+          + `fill="var(--text-faint)" font-size="9.5" font-weight="600" text-anchor="middle">${degree}°</text>`);
       }
       out.push("</g>");
+    }
+
+    /* Expand/collapse the partner's family (in-laws) */
+    if (tree && opts && opts.inlawsToggle && pos.has(opts.inlawsToggle)) {
+      const [px, py] = pos.get(opts.inlawsToggle);
+      const sym = opts.inlaws ? "−" : "+";
+      out.push(`<g class="cg-inlaws-toggle" data-name="${esc(opts.inlawsToggle)}" style="cursor:pointer">`
+        + `<circle cx="${(px + 34).toFixed(1)}" cy="${(py - 34).toFixed(1)}" r="11" `
+        + `fill="var(--background-primary)" stroke="var(--interactive-accent)" stroke-width="1.5"/>`
+        + `<text x="${(px + 34).toFixed(1)}" y="${(py - 30).toFixed(1)}" text-anchor="middle" `
+        + `fill="var(--interactive-accent)" font-size="15" font-weight="700">${sym}</text>`
+        + `<title>${esc(tr("ui.inlaws"))}</title></g>`);
     }
 
     if (defs.length) out.splice(2, 0, "<defs>" + defs.join("") + "</defs>");

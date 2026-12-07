@@ -14,7 +14,13 @@ const DEFAULT_SETTINGS = {
   blobPad: 46,
   presets: [],
   themeColors: true,
-  expandFamily: true,
+  expandFamily: false,
+  treeMode: false,
+  extendedFamily: false,
+  showRings: true,
+  showRelationDates: true,
+  showLifeDates: true,
+  dateFormat: "DD.MM.YYYY",
   sections: [
     { id: "links", heading: "cg-links", type: "text" },
     { id: "details", heading: "cg-details", type: "text" },
@@ -121,6 +127,9 @@ const rel = (field, key, group, inverse, aliases) => {
 
 const DEFAULT_REL_TYPES = [
   /* family */
+  rel("spouses", "spouse", "family", "spouses"),
+  rel("ex_spouses", "ex_spouse", "family", "ex_spouses",
+    ["ex-ehepartner", "ex-ehemann", "ex-ehefrau", "geschieden", "geschiedener ehemann", "geschiedene ehefrau"]),
   rel("partner", "partner", "family", "partner"),
   rel("partner_ex", "ex_partner", "family", "partner_ex",
     ["ex", "ex-partner", "ex-partnerin", "ehemaliger partner", "ehemalige partnerin"]),
@@ -130,6 +139,10 @@ const DEFAULT_REL_TYPES = [
   rel("step_children", "step_child", "family", "step_parents"),
   rel("siblings", "sibling", "family", "siblings"),
   rel("step_siblings", "step_sibling", "family", "step_siblings"),
+  rel("uncles", "uncle_aunt", "family", "nephews",
+    ["onkel", "tante", "onkel/tante", "uncle", "aunt"]),
+  rel("nephews", "nephew_niece", "family", "uncles",
+    ["neffe", "nichte", "neffe/nichte", "nephew", "niece"]),
   rel("relatives", "relative", "family", "relatives"),
   rel("cousins", "cousin", "family", "cousins",
     ["cousine", "vetter", "base", "cousin ersten grades"]),
@@ -158,6 +171,27 @@ const DEFAULT_REL_TYPES = [
   rel("other", "other", "other", "other"),
 ];
 
+/* Asymmetric relation fields: one canonical edge, senior -> junior.
+   lister = which side the field is written on (the contact that lists it). */
+const FIELD_DIRECTION = {
+  parents: { canonical: "parent", lister: "child" },
+  children: { canonical: "parent", lister: "parent" },
+  step_parents: { canonical: "step_parent", lister: "child" },
+  step_children: { canonical: "step_parent", lister: "parent" },
+  godparents: { canonical: "godparent", lister: "child" },
+  godchildren: { canonical: "godparent", lister: "parent" },
+  uncles: { canonical: "uncles", lister: "child" },
+  nephews: { canonical: "uncles", lister: "parent" },
+};
+
+/* Canonical kind -> the two frontmatter fields (for labels) */
+const DIRECTIONAL_KINDS = {
+  parent: { parentField: "parents", childField: "children" },
+  step_parent: { parentField: "step_parents", childField: "step_children" },
+  godparent: { parentField: "godparents", childField: "godchildren" },
+  uncles: { parentField: "uncles", childField: "nephews" },
+};
+
 const circleDefaultValues = () => ["Familie", "Arbeit", "Freunde", "Nachbarn", "Verein"];
 
 /* Old settings stored German keys for relation-type toggles and colors. */
@@ -165,6 +199,7 @@ const SETTINGS_TYPE_KEY = {
   partner: "partner",
   parents: "parent", children: "parent", parent: "parent",
   step_parents: "parent", step_children: "parent",
+  step_parent: "parent", godparent: "parent",
   siblings: "sibling", step_siblings: "sibling",
   relation: "relation",
   // Legacy German keys that may still exist in user data
@@ -290,6 +325,7 @@ function relTypeByValue(value) {
 module.exports = { canonicalHeading,
   VIEW_TYPE, DEFAULT_SETTINGS, ROLE, ROLE_M, ROLE_W, SECTORS, SECTOR_PRIO,
   PALETTE, THEME_PALETTE, THEME_GROUP_COLOR, THEME_KIND, DEFAULT_REL_TYPES,
+  FIELD_DIRECTION, DIRECTIONAL_KINDS,
   circleDefaultValues, settingsTypeKey, migrateTypes, normalizeGroup, relTypeByValue,
   LEGACY_FIELDS, normalizeFm, DEFAULT_SECTIONS, sectionHeading, sectionLabel, sectionText, groupLabel,
 };

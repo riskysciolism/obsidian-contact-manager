@@ -80,6 +80,21 @@ class ContactStore {
     return ok1 || ok2;
   }
 
+  /* Remove only the inverse side (source side already rewritten) */
+  async removeInverseRelation(source, field, target) {
+    const type = this.resolveType(field);
+    const inverse = type && type.inverse ? type.inverse : field;
+    return this.patchFrontmatter(target, (fm) => {
+      if (fm[inverse] === undefined) return;
+      const cur = fm[inverse];
+      const flat = Array.isArray(cur) ? cur.flat(Infinity)
+        : (cur === null || cur === "" ? [] : [cur]);
+      const arr = flat.map((x) => String(x));
+      const next = arr.filter((x) => clean(x) !== source);
+      if (next.length) fm[inverse] = next; else delete fm[inverse];
+    });
+  }
+
   /* Fill in relation and circle when empty */
   async applyAutoMeta(target, field) {
     if (!target || target === this.settings.selfNote) return false;

@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { loadPlugin } = require("./helpers/env");
+const { loadPlugin, CONTACT_FOLDER } = require("./helpers/env");
 
 function graph(overrides) {
   const { plugin } = loadPlugin(overrides);
@@ -100,11 +100,11 @@ test("Transitive Rolle nennt die Zwischenperson", () => {
   assert.equal(plugin.roleFor("Gustav Beispiel", info, notes, "Carla Beispiel"), "Vater von Alex");
 });
 
-test("Die Ich-Notiz ist von fremden Zentren aus Endstation", () => {
+test("Die Ich-Notiz wird von fremden Zentren aus durchlaufen (Familie)", () => {
   const { plugin, notes, rel } = graph();
   const w = plugin.walk(rel, notes, "Frieda Freund", 3, false);
   assert.ok(w.found.has("Ich Selbst"), "Ich sollte direkt dabei sein");
-  assert.ok(!w.found.has("Alex Beispiel"), "über die Ich-Notiz darf nicht weiter gelaufen werden");
+  assert.ok(w.found.has("Alex Beispiel"), "Familie der Ich-Notiz sollte durchlaufen werden");
 });
 
 test("Sektoren folgen der Priorität Familie vor Freunden vor Arbeit", () => {
@@ -148,5 +148,27 @@ test("Graph enthält keine zwei Knoten auf derselben Position", () => {
       const d = Math.hypot(pos[i][1] - pos[j][1], pos[i][2] - pos[j][2]);
       assert.ok(d > 40, `${pos[i][0]} und ${pos[j][0]} liegen zu nah (${d.toFixed(0)} px)`);
     }
+  }
+});
+
+test("Beziehungen laufen bei der Selbst-Notiz hindurch (Enkel erreicht Großeltern)", () => {
+  const kind = (extra) => `---\ntype: contact\n${extra || ""}---\n`;
+  const files = new Map([
+    [`${CONTACT_FOLDER}/Enkel Test.md`, kind(`parents:\n  - "[[Ich Selbst]]"\n`)],
+    [`${CONTACT_FOLDER}/Ich Selbst.md`, kind(`parents:\n  - "[[Opa Test]]"\n  - "[[Oma Test]]"\n`)],
+    [`${CONTACT_FOLDER}/Opa Test.md`, kind()],
+    [`${CONTACT_FOLDER}/Oma Test.md`, kind()],
+  ]);
+  for (let i = 1; i <= 4; i++) {
+    files.set(`${CONTACT_FOLDER}/Bekannt${i} Test.md`, kind(`relation: Freund\n`));
+  }
+  const env = loadPlugin({ settings: { selfNote: "Ich Selbst", folder: CONTACT_FOLDER }, files });
+  const { notes, rel } = env.plugin.buildGraph();
+  const w = env.plugin.walk(rel, notes, "Enkel Test", 3);
+  assert.ok(w.found.has("Opa Test"), "Opa über die Selbst-Notiz nicht erreicht");
+  assert.ok(w.found.has("Oma Test"), "Oma über die Selbst-Notiz nicht erreicht");
+  for (let i = 1; i <= 4; i++) {
+    assert.ok(!w.found.has(`Bekannt${i} Test`),
+      "generisches relation-Label der Selbst-Notiz darf nicht als Hub wirken");
   }
 });

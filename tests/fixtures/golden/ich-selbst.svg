@@ -1,92 +1,110 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="cg-svg" viewBox="0 0 1060 1020" width="1060" height="1020">
-<rect width="1060" height="1020" fill="var(--background-primary)"/>
-<path class="cg-sector" data-sector="family" d="M 530 510 L 530.0 50.0 A 460.0 460.0 0 1 1 158.1 780.7 Z" fill="var(--background-secondary)" fill-opacity="0.55" stroke="var(--background-modifier-border)" stroke-opacity="0.5" stroke-width="1"/>
-<text class="cg-sector-label" data-sector="family" x="907.9" y="702.3" fill="var(--text-faint)" font-size="10.5" font-weight="600" text-anchor="middle">Familie</text>
-<path class="cg-sector" data-sector="friends" d="M 530 510 L 158.1 780.7 A 460.0 460.0 0 0 1 72.5 462.2 Z" fill="var(--background-secondary)" fill-opacity="0.55" stroke="var(--background-modifier-border)" stroke-opacity="0.5" stroke-width="1"/>
-<text class="cg-sector-label" data-sector="friends" x="120.5" y="620.0" fill="var(--text-faint)" font-size="10.5" font-weight="600" text-anchor="middle">Freunde</text>
-<path class="cg-sector" data-sector="work" d="M 530 510 L 72.5 462.2 A 460.0 460.0 0 0 1 222.1 168.2 Z" fill="var(--background-secondary)" fill-opacity="0.55" stroke="var(--background-modifier-border)" stroke-opacity="0.5" stroke-width="1"/>
-<text class="cg-sector-label" data-sector="work" x="152.1" y="317.7" fill="var(--text-faint)" font-size="10.5" font-weight="600" text-anchor="middle">Arbeit</text>
-<path class="cg-sector" data-sector="acquaintances" d="M 530 510 L 222.1 168.2 A 460.0 460.0 0 0 1 530.0 50.0 Z" fill="var(--background-secondary)" fill-opacity="0.55" stroke="var(--background-modifier-border)" stroke-opacity="0.5" stroke-width="1"/>
-<text class="cg-sector-label" data-sector="acquaintances" x="378.0" y="114.2" fill="var(--text-faint)" font-size="10.5" font-weight="600" text-anchor="middle">Bekannte</text>
-<path class="cg-edge" data-a="Ich Selbst" data-b="Petra Partner" data-kind="partner" data-label="Partnerin" x1="530.0" y1="510.0" x2="632.3" y2="447.3" d="M 530.0 510.0 Q 574.9 468.4 632.3 447.3" fill="none" stroke="var(--color-red)" stroke-width="1.7" opacity="0.8"/>
-<path class="cg-edge" data-a="Alex Beispiel" data-b="Ich Selbst" data-kind="parent" data-label="Tochter" x1="657.0" y1="283.1" x2="530.0" y2="510.0" d="M 657.0 283.1 Q 613.9 408.0 530.0 510.0" fill="none" stroke="var(--color-blue)" stroke-width="1.7" opacity="0.8"/>
-<path class="cg-edge" data-a="Andrea Beispiel" data-b="Ich Selbst" data-kind="parent" data-label="Tochter" x1="751.7" y1="374.1" x2="530.0" y2="510.0" d="M 751.7 374.1 Q 653.1 462.0 530.0 510.0" fill="none" stroke="var(--color-blue)" stroke-width="1.7" opacity="0.8"/>
-<path class="cg-edge" data-a="Ich Selbst" data-b="Kim Beispiel" data-kind="parent" data-label="Tochter" x1="530.0" y1="510.0" x2="556.5" y2="843.9" d="M 530.0 510.0 Q 513.2 679.4 556.5 843.9" fill="none" stroke="var(--color-blue)" stroke-width="1.7" opacity="0.8"/>
-<path class="cg-edge" data-a="Bruno Beispiel" data-b="Ich Selbst" data-kind="siblings" data-label="Schwester" x1="636.9" y1="564.4" x2="530.0" y2="510.0" d="M 636.9 564.4 Q 588.9 526.5 530.0 510.0" fill="none" stroke="var(--color-green)" stroke-width="1.7" opacity="0.8"/>
-<path class="cg-edge" data-a="Frieda Freund" data-b="Ich Selbst" data-kind="friends" data-label="Freundin" x1="388.3" y1="555.8" x2="530.0" y2="510.0" d="M 388.3 555.8 Q 455.0 520.2 530.0 510.0" fill="none" stroke="var(--color-green)" stroke-width="1.7" opacity="0.8"/>
-<path class="cg-edge" data-a="Ich Selbst" data-b="Kai Kollege" data-kind="work" data-label="Kollege" x1="530.0" y1="510.0" x2="394.5" y2="441.0" d="M 530.0 510.0 Q 456.0 487.7 394.5 441.0" fill="none" stroke="var(--color-orange)" stroke-width="1.7" opacity="0.8"/>
-<path class="cg-edge" data-a="Ich Selbst" data-b="Nora Nachbar" data-kind="neighbors" data-label="Nachbarin" x1="530.0" y1="510.0" x2="483.8" y2="368.6" d="M 530.0 510.0 Q 519.6 435.1 483.8 368.6" fill="none" stroke="var(--color-cyan)" stroke-width="1.7" opacity="0.8"/>
-<path class="cg-edge" data-a="Ich Selbst" data-b="Kai Kollege" data-kind="relation" data-label="Ich" x1="530.0" y1="510.0" x2="394.5" y2="441.0" d="M 530.0 510.0 Q 456.0 487.7 394.5 441.0" fill="none" stroke="var(--color-purple)" stroke-width="1.7" opacity="0.8"/>
-<path class="cg-edge" data-a="Ich Selbst" data-b="Nora Nachbar" data-kind="relation" data-label="Ich" x1="530.0" y1="510.0" x2="483.8" y2="368.6" d="M 530.0 510.0 Q 519.6 435.1 483.8 368.6" fill="none" stroke="var(--color-purple)" stroke-width="1.7" opacity="0.8"/>
-<path class="cg-edge" data-a="Gustav Beispiel" data-b="Alex Beispiel" data-kind="parent" data-label="Sohn" x1="781.7" y1="199.1" x2="657.0" y2="283.1" d="M 781.7 199.1 Q 711.8 229.9 657.0 283.1" fill="none" stroke="var(--color-blue)" stroke-width="1.7" opacity="0.8"/>
-<path class="cg-edge" data-a="Alex Beispiel" data-b="Otto Beispiel" data-kind="siblings" data-label="Bruder" x1="657.0" y1="283.1" x2="789.8" y2="499.7" d="M 657.0 283.1 Q 703.9 403.4 789.8 499.7" fill="none" stroke="var(--color-green)" stroke-width="1.7" opacity="0.8"/>
-<path class="cg-edge" data-a="Gisela Beispiel" data-b="Andrea Beispiel" data-kind="parent" data-label="Tochter" x1="921.2" y1="426.7" x2="751.7" y2="374.1" d="M 921.2 426.7 Q 841.2 385.1 751.7 374.1" fill="none" stroke="var(--color-blue)" stroke-width="1.7" opacity="0.8"/>
-<path class="cg-edge" data-a="Otto Beispiel" data-b="Carla Beispiel" data-kind="parent" data-label="Tochter" x1="789.8" y1="499.7" x2="539.5" y2="629.6" d="M 789.8 499.7 Q 676.3 587.2 539.5 629.6" fill="none" stroke="var(--color-blue)" stroke-width="1.7" opacity="0.8"/>
-<g class="cg-node" data-name="Ich Selbst" data-sector="family" data-path="Ich Selbst">
-<text x="530.0" y="476.0" fill="var(--text-accent)" font-size="9.5" letter-spacing="1.2" font-weight="600" text-anchor="middle">CENTER</text>
-<rect x="475.0" y="480.0" width="110" height="60" rx="14" fill="var(--interactive-accent)" fill-opacity="0.22" stroke="var(--interactive-accent)" stroke-opacity="0.6" stroke-width="2"/>
-<rect x="482.0" y="487.0" width="96" height="46" rx="9" fill="var(--interactive-accent)" stroke="var(--interactive-accent)" stroke-width="2.5" />
-<text x="530.0" y="506.0" fill="var(--text-on-accent)" font-size="12.5" font-weight="600" text-anchor="middle">Ich Selbst</text>
-<text x="530.0" y="523.0" fill="var(--text-on-accent)" font-size="10.5" text-anchor="middle">Ich</text>
+<svg xmlns="http://www.w3.org/2000/svg" class="cg-svg" viewBox="0 0 1240 1200" width="1240" height="1200">
+<rect width="1240" height="1200" fill="var(--background-primary)"/>
+<path class="cg-sector" data-sector="family" d="M 620 600 L 620.0 50.0 A 550.0 550.0 0 1 1 175.3 923.7 Z" fill="var(--background-secondary)" fill-opacity="0.55" stroke="var(--background-modifier-border)" stroke-opacity="0.5" stroke-width="1"/>
+<text class="cg-sector-label" data-sector="family" x="1078.1" y="833.1" fill="var(--text-faint)" font-size="10.5" font-weight="600" text-anchor="middle">Familie</text>
+<path class="cg-sector" data-sector="friends" d="M 620 600 L 175.3 923.7 A 550.0 550.0 0 0 1 73.0 542.8 Z" fill="var(--background-secondary)" fill-opacity="0.55" stroke="var(--background-modifier-border)" stroke-opacity="0.5" stroke-width="1"/>
+<text class="cg-sector-label" data-sector="friends" x="123.6" y="733.4" fill="var(--text-faint)" font-size="10.5" font-weight="600" text-anchor="middle">Freunde</text>
+<path class="cg-sector" data-sector="work" d="M 620 600 L 73.0 542.8 A 550.0 550.0 0 0 1 251.9 191.4 Z" fill="var(--background-secondary)" fill-opacity="0.55" stroke="var(--background-modifier-border)" stroke-opacity="0.5" stroke-width="1"/>
+<text class="cg-sector-label" data-sector="work" x="161.9" y="366.9" fill="var(--text-faint)" font-size="10.5" font-weight="600" text-anchor="middle">Arbeit</text>
+<path class="cg-sector" data-sector="acquaintances" d="M 620 600 L 251.9 191.4 A 550.0 550.0 0 0 1 620.0 50.0 Z" fill="var(--background-secondary)" fill-opacity="0.55" stroke="var(--background-modifier-border)" stroke-opacity="0.5" stroke-width="1"/>
+<text class="cg-sector-label" data-sector="acquaintances" x="435.7" y="120.2" fill="var(--text-faint)" font-size="10.5" font-weight="600" text-anchor="middle">Bekannte</text>
+<path class="cg-edge" data-a="Ich Selbst" data-b="Petra Partner" data-kind="partner" data-degree="1" data-label="Partnerin" data-lx="601.9" data-ly="709.3" x1="620.0" y1="600.0" x2="564.5" y2="813.6" d="M 620.0 600.0 Q 611.5 711.8 564.5 813.6" fill="none" stroke="var(--color-red)" stroke-width="1.7" opacity="0.8"/>
+<path class="cg-edge-hit" data-a="Ich Selbst" data-b="Petra Partner" data-kind="partner" data-degree="1" data-label="Partnerin" data-lx="601.9" data-ly="709.3" x1="620.0" y1="600.0" x2="564.5" y2="813.6" d="M 620.0 600.0 Q 611.5 711.8 564.5 813.6" fill="none" stroke="transparent" stroke-width="14" stroke-linecap="round"/>
+<path class="cg-edge" data-a="Alex Beispiel" data-b="Ich Selbst" data-kind="parent" data-degree="1" data-label="Tochter · Vater" data-lx="708.5" data-ly="542.8" x1="785.5" y1="470.7" x2="620.0" y2="600.0" d="M 785.5 470.7 Q 714.4 550.2 620.0 600.0" fill="none" stroke="var(--color-blue)" stroke-width="1.7" opacity="0.8"/>
+<path class="cg-edge-hit" data-a="Alex Beispiel" data-b="Ich Selbst" data-kind="parent" data-degree="1" data-label="Tochter · Vater" data-lx="708.5" data-ly="542.8" x1="785.5" y1="470.7" x2="620.0" y2="600.0" d="M 785.5 470.7 Q 714.4 550.2 620.0 600.0" fill="none" stroke="transparent" stroke-width="14" stroke-linecap="round"/>
+<path class="cg-edge" data-a="Andrea Beispiel" data-b="Ich Selbst" data-kind="parent" data-degree="1" data-label="Tochter · Mutter" data-lx="694.4" data-ly="674.7" x1="780.9" y1="734.9" x2="620.0" y2="600.0" d="M 780.9 734.9 Q 688.3 681.9 620.0 600.0" fill="none" stroke="var(--color-blue)" stroke-width="1.7" opacity="0.8"/>
+<path class="cg-edge-hit" data-a="Andrea Beispiel" data-b="Ich Selbst" data-kind="parent" data-degree="1" data-label="Tochter · Mutter" data-lx="694.4" data-ly="674.7" x1="780.9" y1="734.9" x2="620.0" y2="600.0" d="M 780.9 734.9 Q 688.3 681.9 620.0 600.0" fill="none" stroke="transparent" stroke-width="14" stroke-linecap="round"/>
+<path class="cg-edge" data-a="Ich Selbst" data-b="Kim Beispiel" data-kind="parent" data-degree="1" data-label="Tochter · Mutter" data-lx="536.6" data-ly="669.5" x1="620.0" y1="600.0" x2="466.9" y2="752.7" d="M 620.0 600.0 Q 529.7 662.6 466.9 752.7" fill="none" stroke="var(--color-blue)" stroke-width="1.7" opacity="0.8"/>
+<path class="cg-edge-hit" data-a="Ich Selbst" data-b="Kim Beispiel" data-kind="parent" data-degree="1" data-label="Tochter · Mutter" data-lx="536.6" data-ly="669.5" x1="620.0" y1="600.0" x2="466.9" y2="752.7" d="M 620.0 600.0 Q 529.7 662.6 466.9 752.7" fill="none" stroke="transparent" stroke-width="14" stroke-linecap="round"/>
+<path class="cg-edge" data-a="Bruno Beispiel" data-b="Ich Selbst" data-kind="siblings" data-degree="1" data-label="Schwester · Bruder" data-lx="658.9" data-ly="700.1" x1="679.2" y1="805.6" x2="620.0" y2="600.0" d="M 679.2 805.6 Q 668.1 697.5 620.0 600.0" fill="none" stroke="var(--color-green)" stroke-width="1.7" opacity="0.8"/>
+<path class="cg-edge-hit" data-a="Bruno Beispiel" data-b="Ich Selbst" data-kind="siblings" data-degree="1" data-label="Schwester · Bruder" data-lx="658.9" data-ly="700.1" x1="679.2" y1="805.6" x2="620.0" y2="600.0" d="M 679.2 805.6 Q 668.1 697.5 620.0 600.0" fill="none" stroke="transparent" stroke-width="14" stroke-linecap="round"/>
+<path class="cg-edge" data-a="Frieda Freund" data-b="Ich Selbst" data-kind="friends" data-degree="1" data-label="Freundin" data-lx="515.2" data-ly="615.9" x1="414.9" y1="650.2" x2="620.0" y2="600.0" d="M 414.9 650.2 Q 512.9 606.6 620.0 600.0" fill="none" stroke="var(--color-green)" stroke-width="1.7" opacity="0.8"/>
+<path class="cg-edge-hit" data-a="Frieda Freund" data-b="Ich Selbst" data-kind="friends" data-degree="1" data-label="Freundin" data-lx="515.2" data-ly="615.9" x1="414.9" y1="650.2" x2="620.0" y2="600.0" d="M 414.9 650.2 Q 512.9 606.6 620.0 600.0" fill="none" stroke="transparent" stroke-width="14" stroke-linecap="round"/>
+<path class="cg-edge" data-a="Ich Selbst" data-b="Kai Kollege" data-kind="work" data-degree="1" data-label="Kollege · Kollegin" data-lx="526.0" data-ly="553.2" x1="620.0" y1="600.0" x2="432.8" y2="504.7" d="M 620.0 600.0 Q 525.6 554.1 432.8 504.7" fill="none" stroke="var(--color-orange)" stroke-width="1.7" opacity="0.8"/>
+<path class="cg-edge-hit" data-a="Ich Selbst" data-b="Kai Kollege" data-kind="work" data-degree="1" data-label="Kollege · Kollegin" data-lx="526.0" data-ly="553.2" x1="620.0" y1="600.0" x2="432.8" y2="504.7" d="M 620.0 600.0 Q 525.6 554.1 432.8 504.7" fill="none" stroke="transparent" stroke-width="14" stroke-linecap="round"/>
+<path class="cg-edge" data-a="Ich Selbst" data-b="Nora Nachbar" data-kind="neighbors" data-degree="1" data-label="Nachbarin" data-lx="583.2" data-ly="501.6" x1="620.0" y1="600.0" x2="544.7" y2="404.0" d="M 620.0 600.0 Q 584.1 501.3 544.7 404.0" fill="none" stroke="var(--color-cyan)" stroke-width="1.7" opacity="0.8"/>
+<path class="cg-edge-hit" data-a="Ich Selbst" data-b="Nora Nachbar" data-kind="neighbors" data-degree="1" data-label="Nachbarin" data-lx="583.2" data-ly="501.6" x1="620.0" y1="600.0" x2="544.7" y2="404.0" d="M 620.0 600.0 Q 584.1 501.3 544.7 404.0" fill="none" stroke="transparent" stroke-width="14" stroke-linecap="round"/>
+<path class="cg-edge" data-a="Ich Selbst" data-b="Kai Kollege" data-kind="relation" data-degree="1" data-label="Ich" data-lx="518.3" data-ly="568.4" x1="620.0" y1="600.0" x2="432.8" y2="504.7" d="M 620.0 600.0 Q 510.1 584.4 432.8 504.7" fill="none" stroke="var(--color-purple)" stroke-width="1.7" opacity="0.8"/>
+<path class="cg-edge-hit" data-a="Ich Selbst" data-b="Kai Kollege" data-kind="relation" data-degree="1" data-label="Ich" data-lx="518.3" data-ly="568.4" x1="620.0" y1="600.0" x2="432.8" y2="504.7" d="M 620.0 600.0 Q 510.1 584.4 432.8 504.7" fill="none" stroke="transparent" stroke-width="14" stroke-linecap="round"/>
+<path class="cg-edge" data-a="Ich Selbst" data-b="Nora Nachbar" data-kind="relation" data-degree="1" data-label="Ich" data-lx="599.1" data-ly="495.5" x1="620.0" y1="600.0" x2="544.7" y2="404.0" d="M 620.0 600.0 Q 615.9 489.1 544.7 404.0" fill="none" stroke="var(--color-purple)" stroke-width="1.7" opacity="0.8"/>
+<path class="cg-edge-hit" data-a="Ich Selbst" data-b="Nora Nachbar" data-kind="relation" data-degree="1" data-label="Ich" data-lx="599.1" data-ly="495.5" x1="620.0" y1="600.0" x2="544.7" y2="404.0" d="M 620.0 600.0 Q 615.9 489.1 544.7 404.0" fill="none" stroke="transparent" stroke-width="14" stroke-linecap="round"/>
+<path class="cg-edge" data-a="Gustav Beispiel" data-b="Alex Beispiel" data-kind="parent" data-degree="2" data-label="Sohn · Vater" data-lx="745.6" data-ly="371.0" x1="724.3" y1="265.9" x2="785.5" y2="470.7" d="M 724.3 265.9 Q 736.4 373.8 785.5 470.7" fill="none" stroke="var(--color-blue)" stroke-width="1.7" opacity="0.55"/>
+<path class="cg-edge-hit" data-a="Gustav Beispiel" data-b="Alex Beispiel" data-kind="parent" data-degree="2" data-label="Sohn · Vater" data-lx="745.6" data-ly="371.0" x1="724.3" y1="265.9" x2="785.5" y2="470.7" d="M 724.3 265.9 Q 736.4 373.8 785.5 470.7" fill="none" stroke="transparent" stroke-width="14" stroke-linecap="round"/>
+<path class="cg-edge" data-a="Alex Beispiel" data-b="Otto Beispiel" data-kind="siblings" data-degree="2" data-label="Bruder" data-lx="866.2" data-ly="480.8" x1="785.5" y1="470.7" x2="947.4" y2="476.4" d="M 785.5 470.7 Q 865.9 488.1 947.4 476.4" fill="none" stroke="var(--color-green)" stroke-width="1.7" opacity="0.55"/>
+<path class="cg-edge-hit" data-a="Alex Beispiel" data-b="Otto Beispiel" data-kind="siblings" data-degree="2" data-label="Bruder" data-lx="866.2" data-ly="480.8" x1="785.5" y1="470.7" x2="947.4" y2="476.4" d="M 785.5 470.7 Q 865.9 488.1 947.4 476.4" fill="none" stroke="transparent" stroke-width="14" stroke-linecap="round"/>
+<path class="cg-edge" data-a="Gisela Beispiel" data-b="Andrea Beispiel" data-kind="parent" data-degree="2" data-label="Tochter · Mutter" data-lx="838.6" data-ly="775.0" x1="888.2" y1="824.8" x2="780.9" y2="734.9" d="M 888.2 824.8 Q 842.7 770.2 780.9 734.9" fill="none" stroke="var(--color-blue)" stroke-width="1.7" opacity="0.55"/>
+<path class="cg-edge-hit" data-a="Gisela Beispiel" data-b="Andrea Beispiel" data-kind="parent" data-degree="2" data-label="Tochter · Mutter" data-lx="838.6" data-ly="775.0" x1="888.2" y1="824.8" x2="780.9" y2="734.9" d="M 888.2 824.8 Q 842.7 770.2 780.9 734.9" fill="none" stroke="transparent" stroke-width="14" stroke-linecap="round"/>
+<path class="cg-edge" data-a="Otto Beispiel" data-b="Carla Beispiel" data-kind="parent" data-degree="3" data-label="Tochter · Vater" data-lx="1010.7" data-ly="445.8" x1="947.4" y1="476.4" x2="1078.4" y2="426.9" d="M 947.4 476.4 Q 1008.5 439.9 1078.4 426.9" fill="none" stroke="var(--color-blue)" stroke-width="1.7" opacity="0.32"/>
+<path class="cg-edge-hit" data-a="Otto Beispiel" data-b="Carla Beispiel" data-kind="parent" data-degree="3" data-label="Tochter · Vater" data-lx="1010.7" data-ly="445.8" x1="947.4" y1="476.4" x2="1078.4" y2="426.9" d="M 947.4 476.4 Q 1008.5 439.9 1078.4 426.9" fill="none" stroke="transparent" stroke-width="14" stroke-linecap="round"/>
+<g class="cg-node" data-name="Ich Selbst" data-sector="family" data-degree="0" data-path="Ich Selbst">
+<text x="620.0" y="566.0" fill="var(--text-accent)" font-size="9.5" letter-spacing="1.2" font-weight="600" text-anchor="middle">CENTER</text>
+<rect x="565.0" y="570.0" width="110" height="60" rx="14" fill="var(--interactive-accent)" fill-opacity="0.22" stroke="var(--interactive-accent)" stroke-opacity="0.6" stroke-width="2"/>
+<rect x="572.0" y="577.0" width="96" height="46" rx="9" fill="var(--interactive-accent)" stroke="var(--interactive-accent)" stroke-width="2.5" />
+<text x="620.0" y="596.0" fill="var(--text-on-accent)" font-size="12.5" font-weight="600" text-anchor="middle">Ich Selbst</text>
+<text x="620.0" y="613.0" fill="var(--text-on-accent)" font-size="10.5" text-anchor="middle">Ich</text>
 </g>
-<g class="cg-node" data-name="Alex Beispiel" data-sector="family" data-path="Ich Selbst|Alex Beispiel">
-<rect x="604.2" y="260.1" width="105.60000000000001" height="46" rx="9" fill="var(--background-secondary)" stroke="var(--background-modifier-border)" stroke-width="1" />
-<text x="657.0" y="279.1" fill="var(--text-normal)" font-size="12.5" font-weight="600" text-anchor="middle">Alex Beispiel</text>
-<text x="657.0" y="296.1" fill="var(--text-muted)" font-size="10.5" text-anchor="middle">Vater</text>
+<g class="cg-node" data-name="Alex Beispiel" data-sector="family" data-degree="1" data-path="Ich Selbst|Alex Beispiel">
+<rect x="732.7" y="447.7" width="105.60000000000001" height="46" rx="9" fill="var(--background-secondary)" stroke="var(--background-modifier-border)" stroke-width="1" />
+<text x="785.5" y="466.7" fill="var(--text-normal)" font-size="12.5" font-weight="600" text-anchor="middle">Alex Beispiel</text>
+<text x="785.5" y="483.7" fill="var(--text-muted)" font-size="10.5" text-anchor="middle">Vater</text>
 </g>
-<g class="cg-node" data-name="Andrea Beispiel" data-sector="family" data-path="Ich Selbst|Andrea Beispiel">
-<rect x="691.7" y="351.1" width="120" height="46" rx="9" fill="var(--background-secondary)" stroke="var(--background-modifier-border)" stroke-width="1" />
-<text x="751.7" y="370.1" fill="var(--text-normal)" font-size="12.5" font-weight="600" text-anchor="middle">Andrea Beispiel</text>
-<text x="751.7" y="387.1" fill="var(--text-muted)" font-size="10.5" text-anchor="middle">Mutter</text>
+<g class="cg-node" data-name="Gustav Beispiel" data-sector="family" data-degree="2" data-path="Ich Selbst|Alex Beispiel|Gustav Beispiel">
+<rect x="664.3" y="242.9" width="120" height="46" rx="9" fill="var(--background-secondary)" stroke="var(--background-modifier-border)" stroke-width="1" />
+<text x="724.3" y="261.9" fill="var(--text-normal)" font-size="12.5" font-weight="600" text-anchor="middle">Gustav Beispiel</text>
+<text x="724.3" y="278.9" fill="var(--text-muted)" font-size="10.5" text-anchor="middle">Großvater</text>
+<text x="724.3" y="236.9" fill="var(--text-faint)" font-size="9.5" font-weight="600" text-anchor="middle">2°</text>
 </g>
-<g class="cg-node" data-name="Otto Beispiel" data-sector="family" data-path="Ich Selbst|Alex Beispiel|Otto Beispiel">
-<rect x="737.0" y="476.7" width="105.60000000000001" height="46" rx="9" fill="var(--background-secondary)" stroke="var(--background-modifier-border)" stroke-width="1" />
-<text x="789.8" y="495.7" fill="var(--text-normal)" font-size="12.5" font-weight="600" text-anchor="middle">Otto Beispiel</text>
-<text x="789.8" y="512.7" fill="var(--text-muted)" font-size="10.5" text-anchor="middle">Onkel</text>
+<g class="cg-node" data-name="Otto Beispiel" data-sector="family" data-degree="2" data-path="Ich Selbst|Alex Beispiel|Otto Beispiel">
+<rect x="894.6" y="453.4" width="105.60000000000001" height="46" rx="9" fill="var(--background-secondary)" stroke="var(--background-modifier-border)" stroke-width="1" />
+<text x="947.4" y="472.4" fill="var(--text-normal)" font-size="12.5" font-weight="600" text-anchor="middle">Otto Beispiel</text>
+<text x="947.4" y="489.4" fill="var(--text-muted)" font-size="10.5" text-anchor="middle">Onkel</text>
+<text x="947.4" y="447.4" fill="var(--text-faint)" font-size="9.5" font-weight="600" text-anchor="middle">2°</text>
 </g>
-<g class="cg-node" data-name="Gustav Beispiel" data-sector="family" data-path="Ich Selbst|Alex Beispiel|Gustav Beispiel">
-<rect x="721.7" y="176.1" width="120" height="46" rx="9" fill="var(--background-secondary)" stroke="var(--background-modifier-border)" stroke-width="1" />
-<text x="781.7" y="195.1" fill="var(--text-normal)" font-size="12.5" font-weight="600" text-anchor="middle">Gustav Beispiel</text>
-<text x="781.7" y="212.1" fill="var(--text-muted)" font-size="10.5" text-anchor="middle">Großvater</text>
+<g class="cg-node" data-name="Carla Beispiel" data-sector="family" data-degree="3" data-path="Ich Selbst|Alex Beispiel|Otto Beispiel|Carla Beispiel">
+<rect x="1022.0" y="403.9" width="112.8" height="46" rx="9" fill="var(--background-secondary)" stroke="var(--background-modifier-border)" stroke-width="1" />
+<text x="1078.4" y="422.9" fill="var(--text-normal)" font-size="12.5" font-weight="600" text-anchor="middle">Carla Beispiel</text>
+<text x="1078.4" y="439.9" fill="var(--text-muted)" font-size="10.5" text-anchor="middle">Cousine</text>
+<text x="1078.4" y="397.9" fill="var(--text-faint)" font-size="9.5" font-weight="600" text-anchor="middle">3°</text>
 </g>
-<g class="cg-node" data-name="Gisela Beispiel" data-sector="family" data-path="Ich Selbst|Andrea Beispiel|Gisela Beispiel">
-<rect x="861.2" y="403.7" width="120" height="46" rx="9" fill="var(--background-secondary)" stroke="var(--background-modifier-border)" stroke-width="1" />
-<text x="921.2" y="422.7" fill="var(--text-normal)" font-size="12.5" font-weight="600" text-anchor="middle">Gisela Beispiel</text>
-<text x="921.2" y="439.7" fill="var(--text-muted)" font-size="10.5" text-anchor="middle">Großmutter</text>
+<g class="cg-node" data-name="Andrea Beispiel" data-sector="family" data-degree="1" data-path="Ich Selbst|Andrea Beispiel">
+<rect x="720.9" y="711.9" width="120" height="46" rx="9" fill="var(--background-secondary)" stroke="var(--background-modifier-border)" stroke-width="1" />
+<text x="780.9" y="730.9" fill="var(--text-normal)" font-size="12.5" font-weight="600" text-anchor="middle">Andrea Beispiel</text>
+<text x="780.9" y="747.9" fill="var(--text-muted)" font-size="10.5" text-anchor="middle">Mutter</text>
 </g>
-<g class="cg-node" data-name="Kim Beispiel" data-sector="family" data-path="Ich Selbst|Kim Beispiel">
-<rect x="507.3" y="820.9" width="98.4" height="46" rx="9" fill="var(--background-secondary)" stroke="var(--background-modifier-border)" stroke-width="1" />
-<text x="556.5" y="839.9" fill="var(--text-normal)" font-size="12.5" font-weight="600" text-anchor="middle">Kim Beispiel</text>
-<text x="556.5" y="856.9" fill="var(--text-muted)" font-size="10.5" text-anchor="middle">Tochter</text>
+<g class="cg-node" data-name="Gisela Beispiel" data-sector="family" data-degree="2" data-path="Ich Selbst|Andrea Beispiel|Gisela Beispiel">
+<rect x="828.2" y="801.8" width="120" height="46" rx="9" fill="var(--background-secondary)" stroke="var(--background-modifier-border)" stroke-width="1" />
+<text x="888.2" y="820.8" fill="var(--text-normal)" font-size="12.5" font-weight="600" text-anchor="middle">Gisela Beispiel</text>
+<text x="888.2" y="837.8" fill="var(--text-muted)" font-size="10.5" text-anchor="middle">Großmutter</text>
+<text x="888.2" y="795.8" fill="var(--text-faint)" font-size="9.5" font-weight="600" text-anchor="middle">2°</text>
 </g>
-<g class="cg-node" data-name="Petra Partner" data-sector="family" data-path="Ich Selbst|Petra Partner">
-<rect x="579.5" y="424.3" width="105.60000000000001" height="46" rx="9" fill="var(--background-secondary)" stroke="var(--background-modifier-border)" stroke-width="1" />
-<text x="632.3" y="443.3" fill="var(--text-normal)" font-size="12.5" font-weight="600" text-anchor="middle">Petra Partner</text>
-<text x="632.3" y="460.3" fill="var(--text-muted)" font-size="10.5" text-anchor="middle">Partnerin</text>
+<g class="cg-node" data-name="Bruno Beispiel" data-sector="family" data-degree="1" data-path="Ich Selbst|Bruno Beispiel">
+<rect x="622.8" y="782.6" width="112.8" height="46" rx="9" fill="var(--background-secondary)" stroke="var(--background-modifier-border)" stroke-width="1" />
+<text x="679.2" y="801.6" fill="var(--text-normal)" font-size="12.5" font-weight="600" text-anchor="middle">Bruno Beispiel</text>
+<text x="679.2" y="818.6" fill="var(--text-muted)" font-size="10.5" text-anchor="middle">Bruder</text>
 </g>
-<g class="cg-node" data-name="Bruno Beispiel" data-sector="family" data-path="Ich Selbst|Bruno Beispiel">
-<rect x="580.5" y="541.4" width="112.8" height="46" rx="9" fill="var(--background-secondary)" stroke="var(--background-modifier-border)" stroke-width="1" />
-<text x="636.9" y="560.4" fill="var(--text-normal)" font-size="12.5" font-weight="600" text-anchor="middle">Bruno Beispiel</text>
-<text x="636.9" y="577.4" fill="var(--text-muted)" font-size="10.5" text-anchor="middle">Bruder</text>
+<g class="cg-node" data-name="Petra Partner" data-sector="family" data-degree="1" data-path="Ich Selbst|Petra Partner">
+<rect x="511.7" y="790.6" width="105.60000000000001" height="46" rx="9" fill="var(--background-secondary)" stroke="var(--background-modifier-border)" stroke-width="1" />
+<text x="564.5" y="809.6" fill="var(--text-normal)" font-size="12.5" font-weight="600" text-anchor="middle">Petra Partner</text>
+<text x="564.5" y="826.6" fill="var(--text-muted)" font-size="10.5" text-anchor="middle">Partnerin</text>
 </g>
-<g class="cg-node" data-name="Carla Beispiel" data-sector="family" data-path="Ich Selbst|Alex Beispiel|Otto Beispiel|Carla Beispiel">
-<rect x="483.1" y="606.6" width="112.8" height="46" rx="9" fill="var(--background-secondary)" stroke="var(--background-modifier-border)" stroke-width="1" />
-<text x="539.5" y="625.6" fill="var(--text-normal)" font-size="12.5" font-weight="600" text-anchor="middle">Carla Beispiel</text>
-<text x="539.5" y="642.6" fill="var(--text-muted)" font-size="10.5" text-anchor="middle">Cousine</text>
+<g class="cg-node" data-name="Kim Beispiel" data-sector="family" data-degree="1" data-path="Ich Selbst|Kim Beispiel">
+<rect x="417.7" y="729.7" width="98.4" height="46" rx="9" fill="var(--background-secondary)" stroke="var(--background-modifier-border)" stroke-width="1" />
+<text x="466.9" y="748.7" fill="var(--text-normal)" font-size="12.5" font-weight="600" text-anchor="middle">Kim Beispiel</text>
+<text x="466.9" y="765.7" fill="var(--text-muted)" font-size="10.5" text-anchor="middle">Tochter</text>
 </g>
-<g class="cg-node" data-name="Frieda Freund" data-sector="friends" data-path="Ich Selbst|Frieda Freund">
-<rect x="335.5" y="532.8" width="105.60000000000001" height="46" rx="9" fill="var(--background-secondary)" stroke="var(--background-modifier-border)" stroke-width="1" />
-<text x="388.3" y="551.8" fill="var(--text-normal)" font-size="12.5" font-weight="600" text-anchor="middle">Frieda Freund</text>
-<text x="388.3" y="568.8" fill="var(--text-muted)" font-size="10.5" text-anchor="middle">Freundin</text>
+<g class="cg-node" data-name="Frieda Freund" data-sector="friends" data-degree="1" data-path="Ich Selbst|Frieda Freund">
+<rect x="362.1" y="627.2" width="105.60000000000001" height="46" rx="9" fill="var(--background-secondary)" stroke="var(--background-modifier-border)" stroke-width="1" />
+<text x="414.9" y="646.2" fill="var(--text-normal)" font-size="12.5" font-weight="600" text-anchor="middle">Frieda Freund</text>
+<text x="414.9" y="663.2" fill="var(--text-muted)" font-size="10.5" text-anchor="middle">Freundin</text>
 </g>
-<g class="cg-node" data-name="Kai Kollege" data-sector="work" data-path="Ich Selbst|Kai Kollege">
-<rect x="346.5" y="418.0" width="96" height="46" rx="9" fill="var(--background-secondary)" stroke="var(--background-modifier-border)" stroke-width="1" />
-<text x="394.5" y="437.0" fill="var(--text-normal)" font-size="12.5" font-weight="600" text-anchor="middle">Kai Kollege</text>
-<text x="394.5" y="454.0" fill="var(--text-muted)" font-size="10.5" text-anchor="middle">Kollege</text>
+<g class="cg-node" data-name="Kai Kollege" data-sector="work" data-degree="1" data-path="Ich Selbst|Kai Kollege">
+<rect x="384.8" y="481.7" width="96" height="46" rx="9" fill="var(--background-secondary)" stroke="var(--background-modifier-border)" stroke-width="1" />
+<text x="432.8" y="500.7" fill="var(--text-normal)" font-size="12.5" font-weight="600" text-anchor="middle">Kai Kollege</text>
+<text x="432.8" y="517.7" fill="var(--text-muted)" font-size="10.5" text-anchor="middle">Kollege</text>
 </g>
-<g class="cg-node" data-name="Nora Nachbar" data-sector="acquaintances" data-path="Ich Selbst|Nora Nachbar">
-<rect x="434.6" y="345.6" width="98.4" height="46" rx="9" fill="var(--background-secondary)" stroke="var(--background-modifier-border)" stroke-width="1" />
-<text x="483.8" y="364.6" fill="var(--text-normal)" font-size="12.5" font-weight="600" text-anchor="middle">Nora Nachbar</text>
-<text x="483.8" y="381.6" fill="var(--text-muted)" font-size="10.5" text-anchor="middle">Nachbarin</text>
+<g class="cg-node" data-name="Nora Nachbar" data-sector="acquaintances" data-degree="1" data-path="Ich Selbst|Nora Nachbar">
+<rect x="495.5" y="381.0" width="98.4" height="46" rx="9" fill="var(--background-secondary)" stroke="var(--background-modifier-border)" stroke-width="1" />
+<text x="544.7" y="400.0" fill="var(--text-normal)" font-size="12.5" font-weight="600" text-anchor="middle">Nora Nachbar</text>
+<text x="544.7" y="417.0" fill="var(--text-muted)" font-size="10.5" text-anchor="middle">Nachbarin</text>
 </g>
 </svg>

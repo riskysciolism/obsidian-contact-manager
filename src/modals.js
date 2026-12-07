@@ -587,7 +587,8 @@ class ContactModal extends Modal {
     const add = iconButton(head, "plus", tr("ui.addRelation"), null, "cg-icon-sm");
     add.onclick = () => {
       if (this.opts.isNew) { new Notice(tr("ui.saveFirst")); return; }
-      new RelationPickerModal(this.app, this.plugin, this.name, field, async () => {
+      new RelationPickerModal(this.app, this.plugin, this.name, field, async (added) => {
+        this.clearRemoved(added);
         await this.reloadRelations();
         this.render();
       }).open();
@@ -663,6 +664,7 @@ class ContactModal extends Modal {
       async () => { await this.load(); this.render(); }).open();
 
     this.dateRow(scroll, tr("field.birthday"), "birthday");
+    this.dateRow(scroll, tr("field.deathday"), "deathday");
     this.selectRow(scroll, tr("field.gender"), "gender", [["", "—"], ["m", tr("gender.male")], ["w", tr("gender.female")]]);
     this.textRow(scroll, tr("field.image"), "image", "File in Anhänge/", "cg-dl-files");
 
@@ -676,6 +678,10 @@ class ContactModal extends Modal {
 
     scroll.createEl("h4", { text: tr("ui.grouping"), cls: "cg-form-head" });
     this.textRow(scroll, tr("field.circle"), "circle", "Family, Work, Friends …", "cg-dl-circle");
+    this.dateRow(scroll, tr("field.partnerSince"), "partner_since");
+    this.dateRow(scroll, tr("field.marriedOn"), "married_on");
+    this.dateRow(scroll, tr("field.divorcedOn"), "divorced_on");
+    this.dateRow(scroll, tr("field.relationshipEnd"), "relationship_end");
     const relationOpts = [["", "—"]].concat((this.plugin.settings.relTypes || DEFAULT_REL_TYPES)
       .filter((rt) => rt.field !== "children" && rt.field !== "parents" && rt.field !== "siblings")
       .map((rt) => [rt.n, rt.n]));
@@ -697,7 +703,8 @@ class ContactModal extends Modal {
     const addRelRow = scroll.createDiv({ cls: "cg-bar" });
     const addRelBtn = textIconButton(addRelRow, "plus", tr("ui.addRelation"), null);
     addRelBtn.onclick = () => {
-      new RelationPickerModal(this.app, this.plugin, this.name, null, async () => {
+      new RelationPickerModal(this.app, this.plugin, this.name, null, async (added) => {
+        this.clearRemoved(added);
         await this.reloadRelations();
       }).open();
     };
@@ -732,10 +739,19 @@ class ContactModal extends Modal {
     cancel.onclick = () => this.close();
   }
 
+  /* Added targets must not stay marked as removed */
+  clearRemoved(added) {
+    if (!added) return;
+    for (const n of added) {
+      for (const key of Object.keys(this.removed)) this.removed[key].delete(n);
+    }
+  }
+
   async reloadRelations() {
     const fm = await this.plugin.store.fmOf(this.name);
     for (const rt of (this.plugin.settings.relTypes || DEFAULT_REL_TYPES)) {
-      this.relations[rt.field] = asList(fm[rt.field]);
+      const removed = this.removed[rt.field] || new Set();
+      this.relations[rt.field] = asList(fm[rt.field]).filter((n) => !removed.has(n));
     }
     this.render();
   }
@@ -777,10 +793,12 @@ class ContactModal extends Modal {
       created = true;
     }
     const today = new Date().toISOString().slice(0, 10);
+    const removals = [];
     await this.plugin.app.fileManager.processFrontMatter(file, (fm) => {
       const set = (k, v) => { if (v === "" || v === undefined) delete fm[k]; else fm[k] = v; };
-      for (const k of ["first_name", "last_name", "birthday", "email", "phone", "website",
-        "location", "company", "position", "circle", "relation", "met", "last_contact"]) {
+      for (const k of ["first_name", "last_name", "birthday", "deathday", "email", "phone", "website",
+        "location", "company", "position", "circle", "relation", "met", "last_contact",
+        "partner_since", "married_on", "divorced_on", "relationship_end"]) {
         set(k, this.values[k]);
       }
       set("gender", this.values.gender || "");
@@ -808,8 +826,13 @@ class ContactModal extends Modal {
         }
         const list = keep.filter(Boolean).map((n) => `[[${n}]]`);
         if (list.length) fm[field] = list; else delete fm[field];
+        for (const n of removed) removals.push([field, n]);
       }
     });
+    /* Removing a relation must also clear the inverse on the other contact */
+    for (const [field, target] of removals) {
+      await this.plugin.store.removeInverseRelation(this.name, field, target);
+    }
     await this.plugin.syncRelations(this.name);
     const conflicts = this.plugin.conflictsFor(this.name);
     if (conflicts.length) new Notice(tr("ui.syncConflict", { count: conflicts.length }));
@@ -1040,7 +1063,7 @@ class SectionEditModal extends Modal {
     const ta = el.createEl("textarea", { cls: "cg-section-edit" });
     ta.value = this.text;
     ta.spellcheck = false;
-    ta.placeholder = tr("ui.sectionPlaceholder");
+    ta.placeholder = tr("section.placeholder");
 
     const preview = el.createDiv({ cls: "cg-sec-preview" });
     preview.hide ? preview.hide() : (preview.style.display = "none");
@@ -1273,14 +1296,15 @@ class RelationPickerModal extends Modal {
     const applyAll = async () => {
       const field = sel.value;
       const rt = this.plugin.relType(field);
-      const typed = (search.value || "").trim();
+      /* Only explicitly selected rows count; the filter text alone must not
+         become a contact. */
       const names = [...this.chosen];
-      if (typed && !names.includes(typed)) names.push(typed);
       if (!names.length) { new Notice(tr("ui.nothingSelected")); return; }
 
       applyBtn.setText("…");
       let created = 0;
       let linked = 0;
+      const added = [];
       for (const n of names) {
         let target = n;
         const exists = !!this.plugin.contacts()[n];
@@ -1300,12 +1324,12 @@ class RelationPickerModal extends Modal {
           }
         }
         const ok = await this.plugin.addRelation(this.source, field, target);
-        if (ok) linked++;
+        if (ok) { linked++; added.push(target); }
       }
       const what = rt ? (rt.pl || rt.n) : field;
       new Notice(tr("ui.relationsAdded", { what, count: linked, created }));
       this.close();
-      if (this.after) this.after();
+      if (this.after) this.after(added);
       this.plugin.refreshAll();
     };
 

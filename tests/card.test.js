@@ -43,6 +43,31 @@ test("Unbekannte Abschnitte erscheinen nicht", async () => {
   assert.doesNotMatch(html, /Gibt es nicht/);
 });
 
+test("Leere Angaben erzeugen weder 'Invalid Date' noch leere Kategorien", async () => {
+  const SRC = `---
+type: contact
+first_name: Anna
+last_name: Beispiel
+birthday:
+email:
+location:
+phone:
+website:
+company:
+last_contact:
+---
+
+\`\`\`contact-card
+\`\`\`
+`;
+  const env = loadPlugin({ files: new Map([[`${CONTACT_FOLDER}/Anna Beispiel.md`, SRC]]) });
+  const host = document.createElement("div");
+  await env.plugin.renderContactCard(host, "Anna Beispiel", {});
+  assert.doesNotMatch(host.innerHTML, /Invalid Date/, "Invalid Date sichtbar");
+  assert.doesNotMatch(host.innerHTML, /cg-inforow/, "leere Info-Zeilen sichtbar");
+  assert.doesNotMatch(host.innerHTML, /cg-relbox/, "leere Beziehungsbox sichtbar");
+});
+
 test("Karte liest Frontmatter aus dem Dateitext, nicht aus dem Cache", async () => {
   const SRC = `---
 type: contact

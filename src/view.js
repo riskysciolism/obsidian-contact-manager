@@ -1,6 +1,6 @@
 const { ItemView, Notice, TFile } = require("obsidian");
 const { VIEW_TYPE, DEFAULT_REL_TYPES, settingsTypeKey } = require("./constants");
-const { asList, attachZoom, iconButton } = require("./util");
+const { asList, attachZoom, attachGraphHover, iconButton } = require("./util");
 const { t: tr } = require("./i18n");
 const { ghostFrontmatter } = require("./markdown");
 const { PresetModal } = require("./modals");
@@ -12,7 +12,7 @@ class ContactGraphView extends ItemView {
   }
 
   getViewType() { return VIEW_TYPE; }
-  getDisplayText() { return tr("ui.viewTitle"); }
+  getDisplayText() { return tr("view.title"); }
   getIcon() { return "share-2"; }
 
   async onOpen() {
@@ -60,27 +60,73 @@ class ContactGraphView extends ItemView {
     }
 
     const depth = this.depth || p.settings.defaultDepth;
-    const { found, edges } = p.walk(viewRel, viewNotes, center, depth);
+    const tree = this.tree === undefined ? !!p.settings.treeMode : !!this.tree;
+    const extended = this.extended === undefined ? !!p.settings.extendedFamily : !!this.extended;
+    const inlaws = !!this.inlaws;
+    /* "Extended" is a degree choice (everything); otherwise the chosen degree.
+       When the in-law block is expanded we need at least partner's siblings. */
+    const walkDepth = extended ? 999 : (inlaws ? Math.max(depth, 3) : depth);
+    const { found, edges } = p.walk(viewRel, viewNotes, center, walkDepth, undefined, tree);
+    const mode = tree ? "relation" : (this.mode || "relation");
+
+    /* Partner and whether their family can be expanded (in-law block).
+       Spouse ("spouses") takes precedence over an unlabeled partner. */
+    let partnerName = null;
+    let spouseAtCenter = null, partnerAtCenter = null;
+    for (const e of edges.values()) {
+      if (e.from !== center && e.to !== center) continue;
+      const other = e.from === center ? e.to : e.from;
+      if (e.kind === "spouses" && !spouseAtCenter) spouseAtCenter = other;
+      if (e.kind === "partner" && !partnerAtCenter) partnerAtCenter = other;
+    }
+    partnerName = spouseAtCenter || partnerAtCenter;
+    let partnerHasParents = false;
+    if (partnerName) {
+      const parents = (rel[partnerName] && rel[partnerName].parents) || [];
+      partnerHasParents = parents.some((q) => viewNotes[q] || notes[q]);
+    }
 
     /* Kopfzeile */
     const head = container.createDiv({ cls: "cg-head" });
     head.createEl("div", { text: center, cls: "cg-title" });
     const sub = head.createDiv({ cls: "cg-sub" });
     const ghostCount = [...found.keys()].filter((n) => notes[n] && notes[n].ghost).length;
-    sub.setText(`${found.size - 1 - ghostCount} contacts`
-      + (ghostCount ? ` · ${ghostCount} placeholder(s)` : "")
-      + ` · Depth ${depth}`);
+    const deg = { 1: 0, 2: 0, 3: 0 };
+    for (const [n, info] of found) {
+      if (n === center) continue;
+      const d = Math.min(3, Math.max(1, info.depth || 1));
+      deg[d] = (deg[d] || 0) + 1;
+    }
+    sub.setText(tr("ui.subContacts", { count: found.size - 1 - ghostCount })
+      + (ghostCount ? ` · ${tr("ui.subPlaceholders", { count: ghostCount })}` : "")
+      + ` · ${tr("ui.degreeBreakdown", { direct: deg[1], second: deg[2], third: deg[3] })}`);
+
+    /* Grad-Legende */
+    const legend = head.createDiv({ cls: "cg-legend" });
+    for (const [d, key] of [[1, "ui.depth.direct"], [2, "ui.depth.second"], [3, "ui.depth.third"]]) {
+      const item = legend.createDiv({ cls: `cg-legend-item cg-degree-${d}` });
+      item.createSpan({ cls: "cg-legend-dot" });
+      item.createSpan({ cls: "cg-legend-label", text: tr(key) });
+    }
 
     /* Werkzeugleiste */
     const bar = container.createDiv({ cls: "cg-bar" });
 
-    const depthBtn = (label, d) => {
-      const b = bar.createEl("button", { text: label, cls: "cg-btn" + (d === depth ? " on" : "") });
-      b.onclick = () => { this.depth = d; this.render(); };
+    const depthBtn = (label, d, ext) => {
+      const on = ext ? extended : (!extended && d === depth);
+      const b = bar.createEl("button", { text: label, cls: "cg-btn" + (on ? " on" : "") });
+      b.onclick = () => { this.depth = d; this.extended = !!ext; this.render(); };
     };
-    depthBtn("direct", 1);
-    depthBtn("2nd degree", 2);
-    depthBtn("3rd degree", 3);
+    depthBtn(tr("ui.depth.direct"), 1, false);
+    depthBtn(tr("ui.depth.second"), 2, false);
+    depthBtn(tr("ui.depth.third"), 3, false);
+    depthBtn(tr("ui.extended"), 999, true);
+
+    const treeBtn = bar.createEl("button", {
+      text: tr("ui.treeMode"),
+      cls: "cg-btn" + (tree ? " on" : ""),
+    });
+    treeBtn.onclick = () => { this.tree = !tree; this.render(); };
 
     const toggle = bar.createEl("button", {
       text: p.settings.showPhotos ? "Photos" : "Names",
@@ -113,6 +159,7 @@ class ContactGraphView extends ItemView {
           name,
           center,
           depth: this.depth || p.settings.defaultDepth,
+          extended,
           mode: this.mode || "relation",
           sel: [...(this.sel || [])],
           photos: !!p.settings.showPhotos,
@@ -135,7 +182,7 @@ class ContactGraphView extends ItemView {
       const disabled = Object.entries(p.settings.types).filter(([, v]) => v.enabled === false).map(([k]) => k);
       const path = await p.saveConfigToNote(center, {
         depth, mode: this.mode || "relation", sel: [...(this.sel || [])],
-        photos: p.settings.showPhotos, types: disabled,
+        photos: p.settings.showPhotos, types: disabled, tree, extended,
       });
       if (path) new Notice(`Configuration written to ${path}`);
     };
@@ -178,50 +225,52 @@ class ContactGraphView extends ItemView {
       }
     }
 
-    /* Attribute switch */
+    /* Attribute switch (radial mode only) */
     this.mode = this.mode || "relation";
     this.sel = this.sel || new Set();
-    const fields = String(p.settings.attrFields || "").split(",").map((x) => x.trim()).filter(Boolean);
+    if (!tree) {
+      const fields = String(p.settings.attrFields || "").split(",").map((x) => x.trim()).filter(Boolean);
 
-    const modeBar = container.createDiv({ cls: "cg-bar" });
-    const modeBtn = (key, label) => {
-      const b = modeBar.createEl("button", {
-        text: label,
-        cls: "cg-btn" + (this.mode === key ? " on" : ""),
-      });
-      b.onclick = () => { this.mode = key; this.sel.clear(); this.render(); };
-    };
-    modeBtn("relation", "Relation type");
-    for (const f of fields) modeBtn(f, f.charAt(0).toUpperCase() + f.slice(1));
+      const modeBar = container.createDiv({ cls: "cg-bar" });
+      const modeBtn = (key, label) => {
+        const b = modeBar.createEl("button", {
+          text: label,
+          cls: "cg-btn" + (this.mode === key ? " on" : ""),
+        });
+        b.onclick = () => { this.mode = key; this.sel.clear(); this.render(); };
+      };
+      modeBtn("relation", "Relation type");
+      for (const f of fields) modeBtn(f, f.charAt(0).toUpperCase() + f.slice(1));
 
-    /* Werte-Chips */
-    if (this.mode !== "relation") {
-      const values = new Map();
-      for (const name of found.keys()) {
-        for (const v of p.attrValues(name, notes, this.mode)) {
-          values.set(v, (values.get(v) || 0) + 1);
+      /* Werte-Chips */
+      if (this.mode !== "relation") {
+        const values = new Map();
+        for (const name of found.keys()) {
+          for (const v of p.attrValues(name, notes, this.mode)) {
+            values.set(v, (values.get(v) || 0) + 1);
+          }
         }
-      }
-      if (values.size) {
-        const chipBar = container.createDiv({ cls: "cg-bar cg-chips" });
-        const all = chipBar.createEl("button", {
-          text: "all",
-          cls: "cg-btn" + (this.sel.size === 0 ? " on" : ""),
-        });
-        all.onclick = () => { this.sel.clear(); this.render(); };
-        for (const [v, n] of [...values.entries()].sort((a, b) => b[1] - a[1])) {
-          const on = this.sel.has(v);
-          const c = chipBar.createEl("button", { text: `${v} (${n})`, cls: "cg-btn" + (on ? " on" : "") });
-          c.onclick = () => {
-            if (this.sel.has(v)) this.sel.delete(v); else this.sel.add(v);
-            this.render();
-          };
+        if (values.size) {
+          const chipBar = container.createDiv({ cls: "cg-bar cg-chips" });
+          const all = chipBar.createEl("button", {
+            text: "all",
+            cls: "cg-btn" + (this.sel.size === 0 ? " on" : ""),
+          });
+          all.onclick = () => { this.sel.clear(); this.render(); };
+          for (const [v, n] of [...values.entries()].sort((a, b) => b[1] - a[1])) {
+            const on = this.sel.has(v);
+            const c = chipBar.createEl("button", { text: `${v} (${n})`, cls: "cg-btn" + (on ? " on" : "") });
+            c.onclick = () => {
+              if (this.sel.has(v)) this.sel.delete(v); else this.sel.add(v);
+              this.render();
+            };
+          }
+        } else {
+          container.createEl("p", {
+            text: `No values in field "${this.mode}" — add it to the frontmatter of your contacts.`,
+            cls: "cg-hint",
+          });
         }
-      } else {
-        container.createEl("p", {
-          text: `No values in field "${this.mode}" — add it to the frontmatter of your contacts.`,
-          cls: "cg-hint",
-        });
       }
     }
 
@@ -230,8 +279,12 @@ class ContactGraphView extends ItemView {
     wrap.innerHTML = p.svg(center, notes, found, edges, {
       photos: p.settings.showPhotos,
       depth,
-      mode: this.mode,
-      sel: this.sel,
+      mode,
+      sel: tree ? new Set() : this.sel,
+      tree,
+      extended,
+      inlaws,
+      inlawsToggle: (tree && partnerName && partnerHasParents) ? partnerName : null,
     });
 
     /* Interaction */
@@ -243,12 +296,19 @@ class ContactGraphView extends ItemView {
         this.pinnedCenter = null;
         this.render();
       });
+      const inlawsToggle = svgEl.querySelector(".cg-inlaws-toggle");
+      if (inlawsToggle) {
+        inlawsToggle.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          this.inlaws = !inlaws;
+          this.render();
+        });
+      }
       p.attachGraphContextMenu(svgEl, { center, notes, found, edges });
       attachZoom(wrap, svgEl, p._zoomState || (p._zoomState = { z: 1 }));
+      attachGraphHover(svgEl);
       svgEl.querySelectorAll(".cg-node").forEach((node) => {
         const name = node.getAttribute("data-name");
-        node.addEventListener("mouseenter", () => this.highlight(svgEl, node));
-        node.addEventListener("mouseleave", () => this.clearHighlight(svgEl));
         node.addEventListener("click", () => {
           if (notes[name] && notes[name].ghost) {
             this.createGhost(name, notes);
@@ -282,18 +342,60 @@ class ContactGraphView extends ItemView {
       return;
     }
 
-    let source = null, field = null;
+    const relTypes = p.settings.relTypes || DEFAULT_REL_TYPES;
+    const rtByField = (f) => relTypes.find((r) => r.field === f) || null;
+    const MANUAL_INVERSE = {
+      parents: "children", children: "parents",
+      grandparents: "grandchildren", grandchildren: "grandparents",
+    };
+    const inverseOf = (f) => {
+      const rt = rtByField(f);
+      return rt ? (rt.inverse || rt.field) : (MANUAL_INVERSE[f] || f);
+    };
+    const fields = [...new Set(relTypes.map((r) => r.field).concat(["grandparents", "grandchildren"]))];
+
+    /* Every existing contact that references the placeholder, with the field */
+    const refs = [];
     for (const [n, data] of Object.entries(notes)) {
-      if (data.ghost) continue;
-      const fields = [...new Set((p.settings.relTypes || DEFAULT_REL_TYPES).map((r) => r.field))];
+      if (data.ghost || n === name) continue;
       for (const f of fields) {
-        if (asList(data.fm[f]).includes(name)) { source = n; field = f; break; }
+        if (asList(data.fm[f]).includes(name)) refs.push({ source: n, field: f });
       }
-      if (source) break;
+    }
+
+    /* Fill back-references on the new note (inverse of each reference) */
+    const relations = {};
+    for (const { source, field } of refs) {
+      const inv = inverseOf(field);
+      if (!relations[inv]) relations[inv] = [];
+      if (!relations[inv].includes(source)) relations[inv].push(source);
+    }
+
+    /* Relation to me + circle from the reference's relation group */
+    const SECTOR_RANK = { family: 0, friends: 1, work: 2, neighborhood: 3, acquaintances: 4, other: 5 };
+    const self = p.settings.selfNote;
+    let relation = "";
+    let relationRank = 99;
+    let circle = "";
+    let circleRank = 99;
+    for (const { source, field } of refs) {
+      const rt = rtByField(field);
+      if (!rt) continue;
+      const rank = SECTOR_RANK[rt.group] === undefined ? 4 : SECTOR_RANK[rt.group];
+      const structural = field === "parents" || field === "children" || field === "siblings";
+      if (source === self && !structural && rank < relationRank) {
+        relation = rt.n;
+        relationRank = rank;
+      }
+      if (rt.group && rt.group !== "other" && rank < circleRank) {
+        circle = rt.group;
+        circleRank = rank;
+      }
     }
 
     const today = new Date().toISOString().slice(0, 10);
-    const content = ghostFrontmatter(name, source, field, source ? notes[source].fm : {}, today);
+    const sections = (p.settings.sections || []).filter((s) => s && s.heading && s.enabled !== false);
+    const content = ghostFrontmatter(name, null, null, {}, today, { relations, relation, circle, sections });
     try {
       const file = await p.app.vault.create(path, content);
       new Notice(`Note "${name}" created`);
@@ -311,6 +413,7 @@ class ContactGraphView extends ItemView {
     if (!preset) return;
     this.pinnedCenter = preset.center || null;
     this.depth = preset.depth || p.settings.defaultDepth;
+    if (preset.extended !== undefined) this.extended = !!preset.extended;
     this.mode = preset.mode || "relation";
     this.sel = new Set(preset.sel || []);
     p.settings.showPhotos = !!preset.photos;
@@ -387,45 +490,6 @@ class ContactGraphView extends ItemView {
     if (f instanceof TFile) p.app.workspace.getLeaf(false).openFile(f);
   }
 
-  highlight(svgEl, node) {
-    this.clearHighlight(svgEl);
-    const path = (node.getAttribute("data-path") || "").split("|").filter(Boolean);
-    if (path.length < 2) return;
-    const set = new Set(path);
-    svgEl.classList.add("cg-hovering");
-    svgEl.querySelectorAll(".cg-node").forEach((n) => {
-      n.classList.toggle("cg-on-path", set.has(n.getAttribute("data-name")));
-    });
-    svgEl.querySelectorAll(".cg-edge").forEach((e) => {
-      const a = e.getAttribute("data-a"), b = e.getAttribute("data-b");
-      let on = false, step = 0;
-      for (let i = 0; i < path.length - 1; i++) {
-        if ((path[i] === a && path[i + 1] === b) || (path[i] === b && path[i + 1] === a)) { on = true; step = i; }
-      }
-      if (!on) return;
-      e.classList.add("cg-hl");
-      const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
-      t.setAttribute("class", "cg-edge-label");
-      const x1 = +e.getAttribute("x1"), y1 = +e.getAttribute("y1");
-      const x2 = +e.getAttribute("x2"), y2 = +e.getAttribute("y2");
-      t.setAttribute("x", ((x1 + x2) / 2).toFixed(1));
-      t.setAttribute("y", ((y1 + y2) / 2 - 5).toFixed(1));
-      t.setAttribute("text-anchor", "middle");
-      let label = e.getAttribute("data-label") || "";
-      if (e.getAttribute("data-kind") === "parent") {
-        label = path[step] === a ? "Child" : "Parent";
-      }
-      t.textContent = label;
-      svgEl.appendChild(t);
-    });
-  }
-
-  clearHighlight(svgEl) {
-    svgEl.classList.remove("cg-hovering");
-    svgEl.querySelectorAll(".cg-node").forEach((n) => n.classList.remove("cg-on-path"));
-    svgEl.querySelectorAll(".cg-edge").forEach((e) => e.classList.remove("cg-hl"));
-    svgEl.querySelectorAll(".cg-edge-label").forEach((t) => t.remove());
-  }
 }
 
 /* ------------------------------------------------------------------ */

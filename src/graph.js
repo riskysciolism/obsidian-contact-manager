@@ -1,5 +1,31 @@
-const { SECTORS, SECTOR_PRIO, DEFAULT_REL_TYPES, relTypeByValue, normalizeGroup, settingsTypeKey } = require("./constants");
+const { SECTORS, SECTOR_PRIO, DEFAULT_REL_TYPES, relTypeByValue, normalizeGroup, settingsTypeKey, FIELD_DIRECTION } = require("./constants");
 const { asList } = require("./util");
+
+/* Relations kept in family-tree mode: a clean pedigree (parents, children,
+   partners, siblings). Godparents/cousins/relatives are not part of it. */
+const TREE_KINDS = new Set(["spouses", "ex_spouses", "partner", "partner_ex", "parents", "children",
+  "step_parents", "step_children", "siblings", "step_siblings"]);
+
+/* How important a relation is for choosing a node's layout parent.
+   Lower number = more important = shorter (tree) edge. */
+const KIND_PRIORITY = {
+  parents: 1, children: 1,
+  spouses: 2,
+  partner: 3,
+  siblings: 4,
+  step_parents: 4, step_children: 4,
+  step_siblings: 5,
+  godparents: 6, godchildren: 6,
+  uncles: 6, nephews: 6,
+  relatives: 7,
+  cousins: 8,
+  friends: 9, ex_friends: 10,
+  work: 11, ex_colleagues: 12,
+  neighbors: 13, ex_neighbors: 14,
+  acquaintances: 15,
+  other: 16,
+  relation: 17,
+};
 
 function sectorOfField(field, relType) {
   const rt = relType ? relType(field) : null;
@@ -19,7 +45,7 @@ function sectorLayout({ center, found, edges, notes, relType, W, H }) {
 
   /* Which sector does an edge kind belong to? */
   const kindSector = (kind, other) => {
-    if (kind === "parent") return "family";
+    if (kind === "parent" || kind === "step_parent" || kind === "godparent") return "family";
     if (kind === "relation") {
       const v = (notes[other] && notes[other].fm && notes[other].fm.relation) || "";
       const rt = v ? (relTypeByValue(v) || (relType ? relType(String(v)) : null)) : null;
@@ -46,22 +72,31 @@ function sectorLayout({ center, found, edges, notes, relType, W, H }) {
     const info = found.get(n) || {};
     const path = info.path || [];
     const kinds = directKinds.get(n) || [];
-    let sec;
     if (path.length <= 1 && kinds.length) {
       /* direct: highest priority among all direct relations */
-      sec = "acquaintances";
+      let sec = "acquaintances";
       let bestKind = null;
       for (const k of kinds) {
         const s = kindSector(k, n);
         if (SECTOR_PRIO[s] < SECTOR_PRIO[sec]) { sec = s; bestKind = k; }
       }
+      sectorOf.set(n, sec);
       primaryKind.set(n, bestKind || kinds[kinds.length - 1]);
-    } else {
-      /* indirect: the first step decides, not deeper kinship */
-      sec = kindSector(path[0], n);
     }
+  }
 
-    sectorOf.set(n, sec);
+  /* Indirect nodes inherit the sector of their branch (their direct ancestor) */
+  const parentOf = (n) => { const info = found.get(n); return info ? info.parent : null; };
+  const rootOf = (n) => {
+    let cur = n, guard = 0;
+    while (cur && cur !== center && parentOf(cur) && parentOf(cur) !== center && guard++ < 5000) {
+      cur = parentOf(cur);
+    }
+    return cur;
+  };
+  for (const n of names) {
+    if (n === center || sectorOf.has(n)) continue;
+    sectorOf.set(n, sectorOf.get(rootOf(n)) || "acquaintances");
   }
 
   /* Angles: proportional to count, minimum size, remainder grows */
@@ -69,10 +104,10 @@ function sectorLayout({ center, found, edges, notes, relType, W, H }) {
   for (const n of names) if (n !== center) counts[sectorOf.get(n)]++;
   const present = SECTORS.filter((s) => counts[s.id] > 0);
   const minAngle = 0.55;
-  let total = present.reduce((a, s) => a + counts[s.id], 0) || 1;
-  let angles = {};
+  const total = present.reduce((a, s) => a + counts[s.id], 0) || 1;
+  const angles = {};
   if (!present.length) {
-    angles = { family: 2 * Math.PI };
+    angles.family = 2 * Math.PI;
   } else {
     let sum = 0;
     for (const s of present) {
@@ -92,21 +127,15 @@ function sectorLayout({ center, found, edges, notes, relType, W, H }) {
 
   const pos = new Map([[center, [cx, cy]]]);
 
-  /* Family: family tree — ancestors and descendants in separate halves,
-     generations outward. */
+  /* Family generations for ancestor/descendant ordering */
   const family = names.filter((n) => n !== center && sectorOf.get(n) === "family");
-  const famBounds = bounds.family || [0, 0];
-  const aMid = (famBounds[0] + famBounds[1]) / 2;
-  const ancBounds = [famBounds[0], aMid];
-  const descBounds = [aMid, famBounds[1]];
-
   const genOf = new Map();
   const famAdj = new Map();
   for (const n of [center, ...family]) famAdj.set(n, []);
   for (const e of edges.values()) {
     const a2 = e.from, b2 = e.to;
     if (!famAdj.has(a2) || !famAdj.has(b2)) continue;
-    if (e.kind === "parent") {
+    if (e.kind === "parent" || e.kind === "step_parent") {
       famAdj.get(a2).push([b2, 1]);   // parent -> child: +1
       famAdj.get(b2).push([a2, -1]);
     } else if (["partner", "partner_ex", "siblings", "step_siblings"].includes(e.kind)) {
@@ -126,56 +155,89 @@ function sectorLayout({ center, found, edges, notes, relType, W, H }) {
   }
   for (const n of family) if (!genOf.has(n)) genOf.set(n, 0);
 
-  const baseR = 260, stepR = 140;
-  const ancestors = family.filter((n) => genOf.get(n) < 0).sort((x, y) => genOf.get(y) - genOf.get(x));
-  const descendants = family.filter((n) => genOf.get(n) > 0).sort((x, y) => genOf.get(x) - genOf.get(y));
-  const same = family.filter((n) => genOf.get(n) === 0);
+  /* Radial tree: children are fanned inside their parent's angular slice and
+     radius encodes graph degree, so each branch stays close to its parent. */
+  const children = new Map();
+  for (const n of names) {
+    if (n === center) continue;
+    const p = parentOf(n);
+    if (!p) continue;
+    if (!children.has(p)) children.set(p, []);
+    children.get(p).push(n);
+  }
+  const subCount = new Map();
+  const countSub = (n) => {
+    if (subCount.has(n)) return subCount.get(n);
+    let c = 1;
+    for (const ch of children.get(n) || []) c += countSub(ch);
+    subCount.set(n, c);
+    return c;
+  };
+  for (const n of names) countSub(n);
 
-  const placeArc = (list, bounds2, rOffset) => {
-    if (!list.length) return;
-    const gens = [...new Set(list.map((n) => Math.abs(genOf.get(n))))].sort((x, y) => x - y);
-    let idx = 0;
-    for (const g of gens) {
-      const group = list.filter((n) => Math.abs(genOf.get(n)) === g);
-      const r = baseR + (g - 1) * stepR + (rOffset || 0);
-      const span = bounds2[1] - bounds2[0];
-      group.forEach((n, i) => {
-        const ang = bounds2[0] + (span * (i + 1)) / (group.length + 1);
-        pos.set(n, [cx + r * Math.cos(ang), cy + r * Math.sin(ang)]);
-      });
-      idx += group.length;
+  const R1 = 210, RING = 140;
+  const famCat = (n) => {
+    const g = genOf.get(n) || 0;
+    return g < 0 ? 0 : g > 0 ? 2 : 1;
+  };
+
+  const placeSubtree = (n, a0, a1, depth) => {
+    const ang = (a0 + a1) / 2;
+    const r = R1 + (depth - 1) * RING;
+    pos.set(n, [cx + r * Math.cos(ang), cy + r * Math.sin(ang)]);
+    const kids = (children.get(n) || []).slice().sort((x, y) => x.localeCompare(y));
+    if (!kids.length) return;
+    const sum = kids.reduce((s, k) => s + countSub(k), 0) || 1;
+    let cursor = a0;
+    for (const k of kids) {
+      const w = (a1 - a0) * (countSub(k) / sum);
+      placeSubtree(k, cursor, cursor + w, depth + 1);
+      cursor += w;
     }
   };
-  placeArc(ancestors, ancBounds, 0);
-  placeArc(descendants, descBounds, 75);
-  /* Partner/siblings without generation: at the reference person's level, edge of the sector */
-  same.forEach((n, i) => {
-    const span = famBounds[1] - famBounds[0];
-    const ang = famBounds[0] + (span * (i + 1)) / (same.length + 1);
-    pos.set(n, [cx + 120 * Math.cos(ang), cy + 120 * Math.sin(ang)]);
-  });
 
-  /* Other sectors: mesh in the sector — bands by arc length, thus collision-free */
+  const centerKids = (children.get(center) || []).slice();
   for (const sec of SECTORS) {
-    if (sec.id === "family") continue;
-    const list = names.filter((n) => n !== center && sectorOf.get(n) === sec.id);
+    const list = centerKids.filter((n) => sectorOf.get(n) === sec.id);
     if (!list.length) continue;
     const [a0, a1] = bounds[sec.id];
-    const span = a1 - a0;
-    const minArc = 130;
-    let idx = 0;
-    let band = 0;
-    while (idx < list.length) {
-      const r = 170 + band * 120;
-      const capacity = Math.max(1, Math.floor((span * r) / minArc));
-      const take = Math.min(capacity, list.length - idx);
-      for (let i = 0; i < take; i++) {
-        const ang = a0 + (span * (i + 0.5)) / take;
-        const rr = r + ((i % 2) ? 24 : -24);
-        pos.set(list[idx + i], [cx + rr * Math.cos(ang), cy + rr * Math.sin(ang)]);
+
+    if (sec.id === "family") {
+      /* Real family tree: past (ancestors) on one side, present (partner and
+         siblings) in the middle, future (descendants) on the other side. */
+      const anc = [], same = [], desc = [];
+      for (const k of list) {
+        const cat = famCat(k);
+        (cat === 0 ? anc : cat === 1 ? same : desc).push(k);
       }
-      idx += take;
-      band++;
+      for (const g of [anc, same, desc]) g.sort((x, y) => x.localeCompare(y));
+      const groups = [anc, same, desc];
+      const weights = groups.map((g) => g.reduce((s, k) => s + countSub(k), 0));
+      const totalW = weights.reduce((s, w) => s + w, 0) || 1;
+      let cursor = a0;
+      for (let gi = 0; gi < groups.length; gi++) {
+        const g = groups[gi];
+        if (!g.length) continue;
+        const span = (a1 - a0) * (weights[gi] / totalW);
+        const sum = weights[gi] || 1;
+        let c2 = cursor;
+        for (const k of g) {
+          const w = span * (countSub(k) / sum);
+          placeSubtree(k, c2, c2 + w, 1);
+          c2 += w;
+        }
+        cursor += span;
+      }
+      continue;
+    }
+
+    list.sort((x, y) => x.localeCompare(y));
+    const sum = list.reduce((s, k) => s + countSub(k), 0) || 1;
+    let cursor = a0;
+    for (const k of list) {
+      const w = (a1 - a0) * (countSub(k) / sum);
+      placeSubtree(k, cursor, cursor + w, 1);
+      cursor += w;
     }
   }
 
@@ -218,6 +280,258 @@ function sectorLayout({ center, found, edges, notes, relType, W, H }) {
   let maxR = 0;
   for (const p of pos.values()) maxR = Math.max(maxR, Math.hypot(p[0] - cx, p[1] - cy));
   return { pos, cx, cy, bounds, sectorOf, primaryKind, counts, maxR };
+}
+
+/* Family-tree layout: generations stack vertically (ancestors up, descendants
+   down), horizontal order follows family closeness via barycenter sweeps. */
+function treeLayout({ center, found, edges, extended, inlaws }) {
+  const has = (n) => found.has(n);
+  const parentsOf = new Map(), childrenOf = new Map();
+  const spouseOf = new Map(), partnerOf = new Map(), exOf = new Map();
+  const push = (m, k, v) => {
+    if (!m.has(k)) m.set(k, []);
+    if (!m.get(k).includes(v)) m.get(k).push(v);
+  };
+  const linkPair = (m, a, b) => {
+    if (!m.has(a)) m.set(a, b);
+    if (!m.has(b)) m.set(b, a);
+  };
+  for (const e of edges.values()) {
+    if (!has(e.from) || !has(e.to)) continue;
+    if (e.kind === "parent" || e.kind === "step_parent") {
+      push(childrenOf, e.from, e.to);
+      push(parentsOf, e.to, e.from);
+    } else if (e.kind === "spouses") {
+      linkPair(spouseOf, e.from, e.to);
+    } else if (e.kind === "partner") {
+      linkPair(partnerOf, e.from, e.to);
+    } else if (e.kind === "ex_spouses" || e.kind === "partner_ex") {
+      push(exOf, e.from, e.to);
+      push(exOf, e.to, e.from);
+    }
+  }
+  /* Current couple: spouse first, then partner */
+  const coupleOf = (n) => spouseOf.get(n) || partnerOf.get(n) || null;
+
+  /* Slot units (x in "slots", y in generations). Tidy tree (Reingold–Tilford
+     style): a couple/unit width = max(member count, sum of child widths),
+     parents are centred over their children. */
+  const SLOT = 200, VROW = 190;
+  const pos = new Map(); // name -> [slot, row]
+
+  const descSeen = new Set();
+  const buildDesc = (anchor) => {
+    if (!has(anchor) || descSeen.has(anchor)) return null;
+    descSeen.add(anchor);
+    const members = [anchor];
+    const pa = coupleOf(anchor);
+    if (pa && has(pa) && !descSeen.has(pa)) { descSeen.add(pa); members.push(pa); }
+    members.sort((a, b) => a.localeCompare(b));
+    const kids = [];
+    const kidSeen = new Set();
+    for (const m of members) {
+      for (const c of childrenOf.get(m) || []) {
+        if (descSeen.has(c) || kidSeen.has(c)) continue;
+        kidSeen.add(c);
+        const u = buildDesc(c);
+        if (u) kids.push(u);
+      }
+    }
+    return { members, kids };
+  };
+  const descWidth = (u) => Math.max(u.members.length, u.kids.reduce((s, k) => s + descWidth(k), 0));
+  const placeDesc = (u, x0, row) => {
+    const w = descWidth(u);
+    const mid = x0 + w / 2;
+    const k = u.members.length;
+    u.members.forEach((m, i) => pos.set(m, [mid + (i - (k - 1) / 2), row]));
+    const kidW = u.kids.reduce((s, c) => s + descWidth(c), 0);
+    let cx = x0 + (w - kidW) / 2;
+    for (const c of u.kids) { placeDesc(c, cx, row + 1); cx += descWidth(c); }
+  };
+  const root = buildDesc(center);
+  if (root) placeDesc(root, 0, 0);
+  const focusSlot = (pos.get(center) || [0, 0])[0];
+
+  /* Symmetric ancestry around the SELECTED node; in-laws go above the partner. */
+  const ancW = new Map();
+  const computing = new Set();
+  const ancWidth = (p) => {
+    if (ancW.has(p)) return ancW.get(p);
+    if (computing.has(p)) return 1;
+    computing.add(p);
+    const ps = (parentsOf.get(p) || []).filter(has).slice(0, 2);
+    let w = 1;
+    if (ps.length === 1) w = Math.max(1, ancWidth(ps[0]));
+    else if (ps.length >= 2) w = Math.max(1, 2 * Math.max(ancWidth(ps[0]), ancWidth(ps[1])));
+    computing.delete(p);
+    ancW.set(p, w);
+    return w;
+  };
+  const ancPlaced = new Set();
+  const placeAnc = (p, cx, rowP) => {
+    const ps = (parentsOf.get(p) || []).filter((q) => has(q) && !ancPlaced.has(q))
+      .slice(0, 2).sort((a, b) => a.localeCompare(b));
+    if (!ps.length) return;
+    if (ps.length === 1) {
+      pos.set(ps[0], [cx, rowP - 1]);
+      ancPlaced.add(ps[0]);
+      placeAnc(ps[0], cx, rowP - 1);
+      return;
+    }
+    const half = Math.max(1, ancWidth(ps[0]), ancWidth(ps[1]));
+    pos.set(ps[0], [cx - half / 2, rowP - 1]);
+    pos.set(ps[1], [cx + half / 2, rowP - 1]);
+    ancPlaced.add(ps[0]); ancPlaced.add(ps[1]);
+    placeAnc(ps[0], cx - half / 2, rowP - 1);
+    placeAnc(ps[1], cx + half / 2, rowP - 1);
+  };
+
+  const centerRow = (pos.get(center) || [0, 0])[1];
+  placeAnc(center, focusSlot, centerRow);
+  const selPartner = coupleOf(center);
+  const partnerRight = !!(selPartner && has(selPartner) && pos.has(selPartner) && pos.get(selPartner)[0] > focusSlot);
+
+  /* Siblings of the focus couple, on the focus row beside the couple */
+  const couple = root ? root.members : [center];
+  const coupleSlots = couple.map((m) => (pos.get(m) || [focusSlot, 0])[0]);
+  let leftCursor = Math.min(...coupleSlots) - 1.4;
+  let rightCursor = Math.max(...coupleSlots) + 1.4;
+  const placeSibs = (person, dir) => {
+    const list = [];
+    for (const p of parentsOf.get(person) || []) {
+      for (const c of childrenOf.get(p) || []) {
+        if (c !== person && has(c) && !pos.has(c) && !list.includes(c)) list.push(c);
+      }
+    }
+    for (const s of list.sort((a, b) => a.localeCompare(b))) {
+      if (pos.has(s)) continue;
+      const members = [s];
+      const pa = coupleOf(s);
+      if (pa && has(pa) && !pos.has(pa) && !couple.includes(pa)) members.push(pa);
+      if (dir > 0) {
+        members.forEach((m, i) => { if (!pos.has(m)) pos.set(m, [rightCursor + i, 0]); });
+        rightCursor += members.length + 0.4;
+      } else {
+        members.forEach((m, i) => { if (!pos.has(m)) pos.set(m, [leftCursor - i, 0]); });
+        leftCursor -= members.length + 0.4;
+      }
+    }
+  };
+  placeSibs(center, partnerRight ? -1 : 1);
+
+  /* Extended collateral relatives OUTWARD from their branch */
+  const placeCollateral = () => {
+    const outer = new Map();
+    for (let iter = 0; iter < 12; iter++) {
+      let changed = false;
+      for (const n of found.keys()) {
+        if (pos.has(n)) continue;
+        const ps = (parentsOf.get(n) || []).filter((p) => pos.has(p));
+        if (!ps.length) continue;
+        const row = Math.max(...ps.map((p) => pos.get(p)[1])) + 1;
+        const pk = ps.slice().sort().join("|");
+        let ref = null;
+        for (const p of ps) {
+          for (const s of childrenOf.get(p) || []) {
+            if (s !== n && pos.has(s) && Math.round(pos.get(s)[1]) === Math.round(row)) { ref = pos.get(s)[0]; break; }
+          }
+          if (ref !== null) break;
+        }
+        let slot;
+        if (ref !== null) {
+          const side = ref < focusSlot ? -1 : 1;
+          const key = pk + ":" + side;
+          let cur = outer.get(key);
+          if (cur === undefined) cur = ref + side * 1.1;
+          slot = cur;
+          outer.set(key, cur + side * 1.1);
+        } else {
+          slot = ps.reduce((s, p) => s + pos.get(p)[0], 0) / ps.length;
+        }
+        pos.set(n, [slot, row]);
+        changed = true;
+      }
+      if (!changed) break;
+    }
+  };
+  if (extended) placeCollateral();
+
+  /* In-laws: collapsed by default. When expanded, a separate block to the
+     right of the whole blood tree (never between blood relatives). */
+  if (inlaws && selPartner && has(selPartner) && pos.has(selPartner)
+      && (parentsOf.get(selPartner) || []).some(has)) {
+    const prow = pos.get(selPartner)[1];
+    const vals = [...pos.values()].map((v) => v[0]);
+    const w = Math.max(2, ancWidth(selPartner));
+    /* Put the in-law block on the partner's side (left if the partner is left) */
+    const cx = partnerRight
+      ? Math.max(...vals) + 1 + w / 2
+      : Math.min(...vals) - 1 - w / 2;
+    placeAnc(selPartner, cx, prow);
+    if (partnerRight) {
+      rightCursor = Math.max(rightCursor, cx + w / 2 + 1.4);
+      placeSibs(selPartner, 1);
+    } else {
+      leftCursor = Math.min(leftCursor, cx - w / 2 - 1.4);
+      placeSibs(selPartner, -1);
+    }
+    if (extended) placeCollateral();
+  }
+
+  /* Partners of placed relatives sit on the same (outer) side */
+  if (extended || inlaws) {
+    for (const n of [...pos.keys()]) {
+      const pa = coupleOf(n);
+      if (!pa || !has(pa) || pos.has(pa)) continue;
+      const x = pos.get(n)[0];
+      pos.set(pa, [x + (x < focusSlot ? -0.9 : 0.9), pos.get(n)[1]]);
+    }
+  }
+
+  /* Ex-spouses / ex-partners: small side nodes next to their person */
+  for (const [n, exs] of exOf) {
+    if (!pos.has(n)) continue;
+    for (const ex of exs) {
+      if (!has(ex) || pos.has(ex)) continue;
+      const [x, r] = pos.get(n);
+      const dir = x < focusSlot ? -1 : 1;
+      let sx = x + dir * 1.1;
+      const used = new Set([...pos.values()]
+        .filter((v) => Math.round(v[1]) === Math.round(r)).map((v) => Math.round(v[0])));
+      while (used.has(Math.round(sx))) sx += dir * 0.9;
+      pos.set(ex, [sx, r]);
+    }
+  }
+
+  /* Guarantee no horizontal overlap within a row: enforce a minimum gap. */
+  const rows = new Map();
+  for (const [n, [s, r]] of pos) {
+    const key = Math.round(r);
+    if (!rows.has(key)) rows.set(key, []);
+    rows.get(key).push([n, s]);
+  }
+  for (const [r, list] of rows) {
+    list.sort((a, b) => a[1] - b[1]);
+    let minSlot = -Infinity;
+    for (const [n, s] of list) {
+      const ns = Math.max(s, minSlot);
+      if (ns !== s) pos.set(n, [ns, r]);
+      minSlot = ns + 1;
+    }
+  }
+
+  /* Convert slots/rows to pixel coordinates, centring the SELECTED node */
+  const midS = focusSlot, midR = centerRow;
+  const out = new Map();
+  let maxAbs = 0;
+  for (const [n, [s, r]] of pos) {
+    const x = (s - midS) * SLOT;
+    const y = (r - midR) * VROW;
+    out.set(n, [x, y]);
+    maxAbs = Math.max(maxAbs, Math.abs(x), Math.abs(y));
+  }
+  return { pos: out, maxR: Math.max(200, maxAbs + 120) };
 }
 
 /* Zoom for the graph: buttons, trackpad pinch (Ctrl+wheel) and two-finger.
@@ -302,13 +616,33 @@ class GraphBuilder {
       if (v) link(self, name, "relation", "relation");
     }
 
+    /* When the same pair is stored both directly and as a refinement (step
+       parent/child/sibling, spouse vs. partner), keep the refined relation.
+       Otherwise the graph would draw two parallel lines for one relationship. */
+    const REFINED_OVER = [
+      ["step_parents", "parents"], ["step_children", "children"],
+      ["step_siblings", "siblings"], ["spouses", "partner"], ["ex_spouses", "partner_ex"],
+    ];
+    const directInv = (f) => f === "parents" ? "children" : f === "children" ? "parents" : f;
+    for (const name of Object.keys(rel)) {
+      for (const [ref, direct] of REFINED_OVER) {
+        if (!(rel[name][ref] || []).length) continue;
+        for (const other of rel[name][ref]) {
+          if (rel[name][direct]) rel[name][direct] = rel[name][direct].filter((x) => x !== other);
+          if (rel[other] && rel[other][directInv(direct)]) {
+            rel[other][directInv(direct)] = rel[other][directInv(direct)].filter((x) => x !== name);
+          }
+        }
+      }
+    }
+
     this._cache = { notes, rel, self };
     this._cacheAt = Date.now();
     return this._cache;
   }
-  walk(rel, notes, center, depth, familyOnly) {
-    const FAMILY = new Set(["partner", "partner_ex", "parents", "children", "siblings",
-      "step_parents", "step_children", "step_siblings", "relatives", "grandparents",
+  walk(rel, notes, center, depth, familyOnly, treeOnly) {
+    const FAMILY = new Set(["spouses", "ex_spouses", "partner", "partner_ex", "parents", "children", "siblings",
+      "step_parents", "step_children", "step_siblings", "uncles", "nephews", "relatives", "grandparents",
       "cousins", "godparents", "godchildren"]);
     const famOnly = familyOnly === undefined
       ? this.settings.expandFamily !== false
@@ -321,12 +655,13 @@ class GraphBuilder {
     const addEdge = (a, b, kind) => {
       if (!a || !b || a === b) return;
       let key, from = a, to = b, type = kind;
-      if (kind === "parents" || kind === "children") {
-        // Parent-child always in one direction: parent -> child
-        const parent = kind === "parents" ? b : a;
-        const child = kind === "children" ? b : a;
-        from = parent; to = child; type = "parent";
-        key = `parent:${parent}|${child}`;
+      const dir = FIELD_DIRECTION[kind];
+      if (dir) {
+        // Directional pair (parent/child, step, godparent): one edge, senior -> junior
+        const senior = dir.lister === "parent" ? a : b;
+        const junior = dir.lister === "parent" ? b : a;
+        from = senior; to = junior; type = dir.canonical;
+        key = `${type}:${senior}|${junior}`;
       } else {
         const s = [a, b].sort();
         key = `${kind}:${s[0]}|${s[1]}`;
@@ -339,28 +674,41 @@ class GraphBuilder {
 
     let frontier = [center];
     for (let d = 1; d <= depth; d++) {
-      const next = [];
+      /* Gather candidates per node, then pick the most important relation as
+         the layout parent so important links become the short tree edge. */
+      const best = new Map();
       for (const name of frontier) {
-        // The self note is a terminal: its relation label does not lead into its family
-        if (name === this.settings.selfNote && center !== this.settings.selfNote) continue;
         // Only resolve family branches further — friends and colleagues are terminals
         if (famOnly && !familyReach.get(name)) continue;
+        // The self note may be passed through (e.g. a grandchild reaching the
+        // grandparents via its parent), so its real family edges are followed.
+        // Only its generic "relation" label — which links it to everyone — is
+        // not used as a hub, otherwise any graph would fan out to all contacts.
+        const selfGateway = name === this.settings.selfNote && center !== this.settings.selfNote;
         const data = rel[name] || {};
         const kinds = (this.settings.relTypes || DEFAULT_REL_TYPES).map((r) => r.field).concat(["relation"]);
         for (const kind of kinds) {
+          if (treeOnly && !TREE_KINDS.has(kind)) continue;
+          if (selfGateway && kind === "relation") continue;
           for (const other of data[kind] || []) {
             if (other === name || !(other in notes)) continue;
             const famNext = !!familyReach.get(name) && FAMILY.has(kind);
             const allowed = !famOnly || famNext || d === 1;
             if (!allowed) continue;
             addEdge(name, other, kind);
-            if (!found.has(other)) {
-              found.set(other, { depth: d, path: [...found.get(name).path, kind], parent: name });
-              familyReach.set(other, famNext);
-              next.push(other);
-            }
+            if (found.has(other)) continue;
+            const prio = KIND_PRIORITY[kind] || 999;
+            const cur = best.get(other);
+            if (!cur || prio < cur.prio) best.set(other, { parent: name, kind, famNext, prio });
           }
         }
+      }
+      const next = [];
+      for (const [other, c] of best) {
+        if (found.has(other)) continue;
+        found.set(other, { depth: d, path: [...found.get(c.parent).path, c.kind], parent: c.parent });
+        familyReach.set(other, c.famNext);
+        next.push(other);
       }
       frontier = next;
       if (!frontier.length) break;
@@ -415,6 +763,15 @@ class GraphBuilder {
           if (!know(sib)) continue;
           for (const p of want[name].parents) if (addTo(sib, "parents", p)) changed = true;
           for (const p of want[sib].parents) if (addTo(name, "parents", p)) changed = true;
+        }
+        /* uncles/aunts are siblings of a parent; nephews/nieces are children of a sibling */
+        for (const p of [...want[name].parents]) {
+          if (!want[p]) continue;
+          for (const s of want[p].siblings) if (addTo(name, "uncles", s)) changed = true;
+        }
+        for (const sib of [...want[name].siblings]) {
+          if (!want[sib]) continue;
+          for (const c of want[sib].children) if (addTo(name, "nephews", c)) changed = true;
         }
       }
       if (!changed) break;
@@ -592,4 +949,4 @@ class GraphBuilder {
   }
 }
 
-module.exports = { sectorOfField, sectorLayout, GraphBuilder };
+module.exports = { sectorOfField, sectorLayout, treeLayout, GraphBuilder };

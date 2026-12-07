@@ -53,3 +53,28 @@ test("Großeltern werden aus den Eltern abgeleitet", () => {
   assert.ok(forMe, "Ich sollte Großeltern bekommen");
   assert.deepEqual(forMe.add, ["Gisela Beispiel", "Gustav Beispiel"]);
 });
+
+test("Onkel und Neffen werden abgeleitet und in die Notiz geschrieben", async () => {
+  const kind = (extra) => `---\ntype: contact\n${extra || ""}---\n`;
+  const files = new Map([
+    [`${CONTACT_FOLDER}/Kind Test.md`, kind(`parents:\n  - "[[Vater Test]]"\nsiblings:\n  - "[[Schwester Test]]"\n`)],
+    [`${CONTACT_FOLDER}/Vater Test.md`, kind(`siblings:\n  - "[[Onkel Test]]"\n`)],
+    [`${CONTACT_FOLDER}/Schwester Test.md`, kind(`children:\n  - "[[Neffe Test]]"\n`)],
+    [`${CONTACT_FOLDER}/Onkel Test.md`, kind()],
+    [`${CONTACT_FOLDER}/Neffe Test.md`, kind()],
+  ]);
+  const { plugin, vault } = loadPlugin({ settings: { selfNote: "Kind Test", folder: CONTACT_FOLDER }, files });
+  const plan = relationsOnly(plugin.planCompletion());
+  const uncles = plan.find((p) => p.name === "Kind Test" && p.field === "uncles");
+  const nephews = plan.find((p) => p.name === "Kind Test" && p.field === "nephews");
+  assert.ok(uncles && uncles.add.includes("Onkel Test"), "Onkel von Kind fehlt");
+  assert.ok(nephews && nephews.add.includes("Neffe Test"), "Neffe von Kind fehlt");
+  assert.ok(plan.some((p) => p.name === "Onkel Test" && p.field === "nephews" && p.add.includes("Kind Test")),
+    "Gegenrichtung Onkel -> Neffe fehlt");
+
+  await plugin.applyCompletion(plan.filter((p) => p.name === "Kind Test"));
+  plugin.refresh();
+  const fm = parseFrontmatter(vault.files.get(`${CONTACT_FOLDER}/Kind Test.md`));
+  assert.ok(fm.uncles && fm.uncles.includes("[[Onkel Test]]"), "uncles wurde nicht geschrieben");
+  assert.ok(fm.nephews && fm.nephews.includes("[[Neffe Test]]"), "nephews wurde nicht geschrieben");
+});

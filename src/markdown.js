@@ -1,15 +1,53 @@
-function ghostFrontmatter(name, source, field, sourceFm, today) {
-  const back = field === "children" ? "parents" : field === "parents" ? "children" : (field || null);
+/* Inverse field for a relation when seeding a placeholder. */
+const GHOST_INVERSE = {
+  parents: "children", children: "parents",
+  grandparents: "grandchildren", grandchildren: "grandparents",
+};
+
+/* Build a new contact note from a placeholder reference. Everything that can be
+   derived from the graph is filled in: identity, back-references (inverse
+   relation fields), relation to the self note, circle, plus the contact card
+   and the usual sections so the note renders like any other contact. */
+function ghostFrontmatter(name, source, field, sourceFm, today, extra) {
+  extra = extra || {};
+  const back = field ? (GHOST_INVERSE[field] || field) : null;
   const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
   const firstName = parts[0] || "";
   const lastName = parts.length > 1 ? parts[parts.length - 1] : "";
   const middleNames = parts.length > 2 ? parts.slice(1, -1).join(" ") : "";
-  const lines = ["---", `created: ${today}`, `updated: ${today}`];
+
+  const rels = {};
+  const addRel = (f, n) => {
+    if (!f || !n) return;
+    if (!rels[f]) rels[f] = [];
+    if (!rels[f].includes(n)) rels[f].push(n);
+  };
+  if (source && back) addRel(back, source);
+  for (const [f, list] of Object.entries(extra.relations || {})) {
+    for (const n of list || []) addRel(f, n);
+  }
+
+  const lines = ["---", "type: contact", `created: ${today}`, `updated: ${today}`];
   if (firstName) lines.push(`first_name: ${firstName}`);
   if (lastName) lines.push(`last_name: ${lastName}`);
   if (middleNames) lines.push(`aliases: ${middleNames}`);
-  if (source && back) lines.push(`${back}: "[[${source}]]"`);
-  lines.push("gender:", "relation:", "met:", "image:", "---", "", `# ${name}`, "");
+  if (extra.relation) lines.push(`relation: ${extra.relation}`);
+  if (extra.circle) lines.push(`circle: ${extra.circle}`);
+  for (const f of Object.keys(rels).sort()) {
+    const list = rels[f];
+    if (list.length === 1) lines.push(`${f}: "[[${list[0]}]]"`);
+    else {
+      lines.push(`${f}:`);
+      for (const n of list) lines.push(`  - "[[${n}]]"`);
+    }
+  }
+  lines.push("gender:", "met:", "image:", "---", "", "```contact-card", "```", "");
+  const sections = extra.sections || [];
+  if (sections.length) {
+    lines.push("---", "");
+    for (const sec of sections) lines.push(`## ${sec.heading}`);
+    lines.push("");
+  }
   return lines.join("\n");
 }
 

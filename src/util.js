@@ -25,6 +25,29 @@ function attachGraphHover(svgEl) {
     svgEl.querySelectorAll(".cg-edge").forEach((e) => e.classList.remove("cg-hl"));
     svgEl.querySelectorAll(".cg-edge-label").forEach((t) => t.remove());
   };
+
+  /* Label anchor: the curve's apex if known, else the straight midpoint */
+  const labelPoint = (edgeEl) => {
+    const lx = edgeEl.getAttribute("data-lx");
+    const ly = edgeEl.getAttribute("data-ly");
+    if (lx != null && ly != null) return [+lx, +ly];
+    const x1 = +edgeEl.getAttribute("x1"), y1 = +edgeEl.getAttribute("y1");
+    const x2 = +edgeEl.getAttribute("x2"), y2 = +edgeEl.getAttribute("y2");
+    return [(x1 + x2) / 2, (y1 + y2) / 2];
+  };
+
+  const addLabel = (edgeEl, label) => {
+    const [lx, ly] = labelPoint(edgeEl);
+    const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    t.setAttribute("class", "cg-edge-label");
+    t.setAttribute("x", lx.toFixed(1));
+    t.setAttribute("y", (ly - 5).toFixed(1));
+    t.setAttribute("text-anchor", "middle");
+    t.textContent = label;
+    svgEl.appendChild(t);
+  };
+
+  /* Node hover: highlight the path to the center */
   svgEl.querySelectorAll(".cg-node").forEach((node) => {
     node.addEventListener("mouseenter", () => {
       clear();
@@ -40,28 +63,65 @@ function attachGraphHover(svgEl) {
       svgEl.querySelectorAll(".cg-node").forEach((n) => {
         n.classList.toggle("cg-on-path", set.has(n.getAttribute("data-name")));
       });
-      svgEl.querySelectorAll(".cg-edge").forEach((e) => {
-        const a = e.getAttribute("data-a"), b = e.getAttribute("data-b");
-        let on = false, step = 0;
+      if (svgEl.classList.contains("cg-tree")) {
+        /* Family tree: highlight orthogonal connectors along the whole path,
+           including sibling hops (via the shared parent couple). */
+        const elbows = [...svgEl.querySelectorAll(".cg-elbow")];
+        const parentsOf = (el) => (el.getAttribute("data-parents") || "").split("|").filter(Boolean);
         for (let i = 0; i < path.length - 1; i++) {
-          if ((path[i] === a && path[i + 1] === b) || (path[i] === b && path[i + 1] === a)) { on = true; step = i; }
+          const x = path[i], y = path[i + 1];
+          svgEl.querySelectorAll(".cg-edge:not(.cg-elbow)").forEach((e) => {
+            const a = e.getAttribute("data-a"), b = e.getAttribute("data-b");
+            if ((a === x && b === y) || (a === y && b === x)) e.classList.add("cg-hl");
+          });
+          for (const el of elbows) {
+            const b = el.getAttribute("data-b");
+            const ps = parentsOf(el);
+            if ((b === y && ps.includes(x)) || (b === x && ps.includes(y))) el.classList.add("cg-hl");
+          }
+          const ex = elbows.filter((el) => el.getAttribute("data-b") === x);
+          const ey = elbows.filter((el) => el.getAttribute("data-b") === y);
+          for (const e1 of ex) {
+            for (const e2 of ey) {
+              const p1 = parentsOf(e1).join("|");
+              if (p1 && p1 === parentsOf(e2).join("|")) { e1.classList.add("cg-hl"); e2.classList.add("cg-hl"); }
+            }
+          }
         }
-        if (!on) return;
-        e.classList.add("cg-hl");
-        const x1 = +e.getAttribute("x1"), y1 = +e.getAttribute("y1");
-        const x2 = +e.getAttribute("x2"), y2 = +e.getAttribute("y2");
-        const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
-        t.setAttribute("class", "cg-edge-label");
-        t.setAttribute("x", ((x1 + x2) / 2).toFixed(1));
-        t.setAttribute("y", ((y1 + y2) / 2 - 5).toFixed(1));
-        t.setAttribute("text-anchor", "middle");
-        let label = e.getAttribute("data-label") || "";
-        if (e.getAttribute("data-kind") === "parent") label = path[step] === a ? "Child" : "Parent";
-        t.textContent = label;
-        svgEl.appendChild(t);
-      });
+      } else {
+        svgEl.querySelectorAll(".cg-edge").forEach((e) => {
+          const a = e.getAttribute("data-a"), b = e.getAttribute("data-b");
+          let on = false;
+          for (let i = 0; i < path.length - 1; i++) {
+            if ((path[i] === a && path[i + 1] === b) || (path[i] === b && path[i + 1] === a)) { on = true; }
+          }
+          if (!on) return;
+          e.classList.add("cg-hl");
+          addLabel(e, e.getAttribute("data-label") || "");
+        });
+      }
     });
     node.addEventListener("mouseleave", clear);
+  });
+
+  /* Edge hover: highlight both endpoints and the relation itself */
+  svgEl.querySelectorAll(".cg-edge-hit").forEach((hit) => {
+    hit.addEventListener("mouseenter", () => {
+      clear();
+      const a = hit.getAttribute("data-a"), b = hit.getAttribute("data-b");
+      const kind = hit.getAttribute("data-kind");
+      svgEl.classList.add("cg-hovering");
+      svgEl.querySelectorAll(".cg-node").forEach((n) => {
+        const name = n.getAttribute("data-name");
+        n.classList.toggle("cg-on-path", name === a || name === b);
+      });
+      svgEl.querySelectorAll(".cg-edge").forEach((e) => {
+        if (e.getAttribute("data-a") === a && e.getAttribute("data-b") === b
+          && e.getAttribute("data-kind") === kind) e.classList.add("cg-hl");
+      });
+      addLabel(hit, hit.getAttribute("data-label") || "");
+    });
+    hit.addEventListener("mouseleave", clear);
   });
 }
 

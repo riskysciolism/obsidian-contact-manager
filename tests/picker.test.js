@@ -40,6 +40,12 @@ async function openPicker(env) {
 
 const btn = (modal, re) => [...modal.contentEl.querySelectorAll("button")].find((b) => re.test(b.textContent));
 
+const pickRow = (modal, text) => {
+  const row = [...modal.contentEl.querySelectorAll(".cg-pick-row")].find((r) => r.textContent.includes(text));
+  assert.ok(row, `Zeile für ${text} fehlt`);
+  row.onclick();
+};
+
 test("Der Anlegen-Schalter ist ein Schalter, kein Knopf", async () => {
   const env = setup();
   const modal = await openPicker(env);
@@ -55,6 +61,7 @@ test("Nur verknüpfen erzeugt die Verknüpfung ohne Notiz", async () => {
   const search = modal.contentEl.querySelector('input[type="text"]');
   search.value = "Neue Person";
   search.oninput();
+  pickRow(modal, "Neue Person");
 
   await btn(modal, /^Hinzufügen/).onclick();
   await new Promise((r) => setTimeout(r, 30));
@@ -73,6 +80,7 @@ test("Schalter an legt die Notiz an und verknüpft", async () => {
   const box = modal.contentEl.querySelector(".cg-switch");
   box.checked = true;
   box.onchange();
+  pickRow(modal, "Neue Person");
 
   await btn(modal, /^Hinzufügen/).onclick();
   await new Promise((r) => setTimeout(r, 30));
@@ -93,9 +101,10 @@ test("Ausgewählte Kontakte und getippter Name gehen in einem Zug", async () => 
 
   search.value = "Dritte Person";
   search.oninput();
+  pickRow(modal, "Dritte Person");
 
   const apply = btn(modal, /^Hinzufügen/);
-  assert.match(apply.textContent, /1/, "Zähler fehlt");
+  assert.match(apply.textContent, /2/, "Zähler fehlt");
   await apply.onclick();
   await new Promise((r) => setTimeout(r, 30));
 
@@ -105,6 +114,24 @@ test("Ausgewählte Kontakte und getippter Name gehen in einem Zug", async () => 
 
   const bert = env.vault.files.get(`${CONTACT_FOLDER}/Bert Beispiel.md`);
   assert.match(bert, /\[\[Anna Beispiel\]\]/, "Gegenrichtung fehlt");
+});
+
+test("Suchtext ohne Auswahl wird nicht als Kontakt übernommen", async () => {
+  const env = setup();
+  const modal = await openPicker(env);
+  const search = modal.contentEl.querySelector('input[type="text"]');
+  search.value = "Bert";
+  search.oninput();
+  const row = [...modal.contentEl.querySelectorAll(".cg-pick-row")].find((r) => r.textContent.includes("Bert Beispiel"));
+  assert.ok(row, "Bert Beispiel fehlt");
+  row.onclick();
+
+  await btn(modal, /^Hinzufügen/).onclick();
+  await new Promise((r) => setTimeout(r, 30));
+
+  const content = env.vault.files.get(`${CONTACT_FOLDER}/Anna Beispiel.md`);
+  assert.match(content, /\[\[Bert Beispiel\]\]/, "ausgewählter Kontakt fehlt");
+  assert.doesNotMatch(content, /\[\[Bert\]\]/, "Suchtext wurde als Kontakt übernommen");
 });
 
 test("Vorgegebene Kategorie ist ausgewählt und gesperrt", async () => {

@@ -13,6 +13,8 @@ var require_de = __commonJS({
   "src/locales/de.js"(exports2, module2) {
     module2.exports = {
       relations: {
+        spouse: { n: "Ehepartner", m: "Ehemann", w: "Ehefrau", pl: "Ehepartner" },
+        ex_spouse: { n: "Ex-Ehepartner", m: "Ex-Ehemann", w: "Ex-Ehefrau", pl: "Ex-Ehepartner" },
         partner: { n: "Partner", m: "Partner", w: "Partnerin", pl: "Partner" },
         ex_partner: { n: "Ex-Partner", m: "Ex-Partner", w: "Ex-Partnerin", pl: "Ex-Partner" },
         parent: { n: "Elternteil", m: "Vater", w: "Mutter", pl: "Eltern" },
@@ -89,6 +91,7 @@ var require_de = __commonJS({
         "section.allFilled": "Alle Abschnitte sind gef\xFCllt.",
         "section.removeConfirm": "Abschnitt \u201E{title}\u201C entfernen?",
         "section.removeHint": "\xDCberschrift und Inhalt werden aus der Notiz gel\xF6scht.",
+        "section.placeholder": "Hier schreiben \u2026",
         "journal.empty": "Noch keine Eintr\xE4ge.",
         "journal.emptyFiltered": "Noch keine Eintr\xE4ge ({filter}).",
         "journal.add": "Eintrag",
@@ -122,6 +125,10 @@ var require_de = __commonJS({
         "settings.exclude.desc": "Dateinamen mit diesem Text werden ignoriert (z. B. conflict).",
         "settings.fields.name": "Merkmalsfelder",
         "settings.fields.desc": "z. B. geschlecht, verhaeltnis, kennengelernt, tags \u2014 nachname ist immer verf\xFCgbar.",
+        "settings.treeMode.name": "Stammbaum-Modus",
+        "settings.treeMode.desc": "Nur famili\xE4re Beziehungen als Stammbaum von oben nach unten zeigen. Neue Graph-Ansichten starten in diesem Modus.",
+        "settings.extendedFamily.name": "Erweiterte Verwandtschaft",
+        "settings.extendedFamily.desc": "Im Stammbaum-Modus auch Geschwister von Eltern und Gro\xDFeltern (Onkel, Tanten, Cousins) zeigen. Macht den Baum breiter.",
         "settings.familyOnly.name": "Nur Familienzweige weiter aufl\xF6sen",
         "settings.themeColors.name": "Themenfarben",
         "settings.themeColors.desc": "Farben aus dem aktiven Obsidian-Theme statt fester Werte. Wirkt f\xFCr Kanten, Blobs, Mitte und Platzhalter \u2014 hell und dunkel.",
@@ -296,6 +303,29 @@ var require_de = __commonJS({
         "ui.relationDeleted": "Beziehung gel\xF6scht",
         "ui.relationChanged": "Beziehung ge\xE4ndert",
         "ui.relationAdded": "Beziehung hinzugef\xFCgt",
+        "ui.depth.direct": "direkt",
+        "ui.depth.second": "2. Grad",
+        "ui.depth.third": "3. Grad",
+        "ui.subContacts": "{count} Kontakte",
+        "ui.subPlaceholders": "{count} Platzhalter",
+        "ui.degreeBreakdown": "{direct} direkt \xB7 {second} 2. Grad \xB7 {third} 3. Grad",
+        "ui.treeMode": "Stammbaum",
+        "ui.extended": "Erweitert",
+        "ui.inlaws": "Familie des Partners ein-/ausblenden",
+        "ui.since": "seit {date}",
+        "settings.dateFormat.name": "Datumsformat",
+        "settings.dateFormat.desc": "Wie Datumsangaben angezeigt werden (gespeichert wird weiterhin YYYY-MM-DD).",
+        "settings.showRings.name": "Ehe-Ringe",
+        "settings.showRings.desc": "Ringe an Ehepartner-Verbindungen zeichnen (durchgestrichen bei Scheidung).",
+        "settings.showRelationDates.name": "Beziehungs-Daten",
+        "settings.showRelationDates.desc": "Hochzeits-, Scheidungs-, Zusammen-seit- und Enddatum unter den Verbindungen zeigen.",
+        "settings.showLifeDates.name": "Geburts-/Sterbedatum in den Nodes",
+        "settings.showLifeDates.desc": "Geburts- und Sterbejahr innerhalb der Kontakt-Nodes zeigen.",
+        "field.deathday": "Sterbedatum",
+        "field.marriedOn": "Hochzeitsdatum",
+        "field.divorcedOn": "Scheidungsdatum",
+        "field.partnerSince": "Zusammen seit",
+        "field.relationshipEnd": "Beziehungsende",
         "ui.createNewContact": "Neue Kontakte anlegen",
         "ui.createNewHint": "Aus: nur verkn\xFCpfen \u2014 die Notiz entsteht sp\xE4ter.",
         "ui.createNewOn": "An: fehlende Kontakte werden als Notiz angelegt.",
@@ -342,6 +372,8 @@ var require_en = __commonJS({
   "src/locales/en.js"(exports2, module2) {
     module2.exports = {
       relations: {
+        spouse: { n: "Spouse", m: "Husband", w: "Wife", pl: "Spouses" },
+        ex_spouse: { n: "Ex-spouse", m: "Ex-husband", w: "Ex-wife", pl: "Ex-spouses" },
         partner: { n: "Partner", m: "Partner", w: "Partner", pl: "Partners" },
         ex_partner: { n: "Ex-partner", m: "Ex-partner", w: "Ex-partner", pl: "Ex-partners" },
         parent: { n: "Parent", m: "Father", w: "Mother", pl: "Parents" },
@@ -418,6 +450,7 @@ var require_en = __commonJS({
         "section.allFilled": "All sections are filled.",
         "section.removeConfirm": "Remove section \u201C{title}\u201D?",
         "section.removeHint": "Heading and content will be deleted from the note.",
+        "section.placeholder": "Write here \u2026",
         "journal.empty": "No entries yet.",
         "journal.emptyFiltered": "No entries yet ({filter}).",
         "journal.add": "Entry",
@@ -451,6 +484,10 @@ var require_en = __commonJS({
         "settings.exclude.desc": "File names containing this text are ignored (e.g. conflict).",
         "settings.fields.name": "Attribute fields",
         "settings.fields.desc": "e.g. geschlecht, verhaeltnis, kennengelernt, tags \u2014 nachname is always available.",
+        "settings.treeMode.name": "Family tree mode",
+        "settings.treeMode.desc": "Show only family relations in a top-down family tree. New graph views start in this mode.",
+        "settings.extendedFamily.name": "Extended family",
+        "settings.extendedFamily.desc": "In family-tree mode also show siblings of parents and grandparents (aunts, uncles, cousins). Makes the tree wider.",
         "settings.familyOnly.name": "Resolve family branches only",
         "settings.themeColors.name": "Theme colours",
         "settings.themeColors.desc": "Colours from the active Obsidian theme instead of fixed values. Applies to edges, blobs, center and placeholders \u2014 light and dark.",
@@ -625,6 +662,29 @@ var require_en = __commonJS({
         "ui.relationDeleted": "Relation deleted",
         "ui.relationChanged": "Relation updated",
         "ui.relationAdded": "Relation added",
+        "ui.depth.direct": "direct",
+        "ui.depth.second": "2nd degree",
+        "ui.depth.third": "3rd degree",
+        "ui.subContacts": "{count} contacts",
+        "ui.subPlaceholders": "{count} placeholders",
+        "ui.degreeBreakdown": "{direct} direct \xB7 {second} 2nd \xB7 {third} 3rd",
+        "ui.treeMode": "Family tree",
+        "ui.extended": "Extended",
+        "ui.inlaws": "Show/hide partner's family",
+        "ui.since": "since {date}",
+        "settings.dateFormat.name": "Date format",
+        "settings.dateFormat.desc": "How dates are displayed (storage stays YYYY-MM-DD).",
+        "settings.showRings.name": "Marriage rings",
+        "settings.showRings.desc": "Draw rings on spouse links (crossed for divorced).",
+        "settings.showRelationDates.name": "Relation dates",
+        "settings.showRelationDates.desc": "Show wedding, divorce, together-since and end dates under the links.",
+        "settings.showLifeDates.name": "Birth/death in nodes",
+        "settings.showLifeDates.desc": "Show birth and death years inside the contact nodes.",
+        "field.deathday": "Date of death",
+        "field.marriedOn": "Wedding date",
+        "field.divorcedOn": "Divorce date",
+        "field.partnerSince": "Together since",
+        "field.relationshipEnd": "Relationship end",
         "ui.createNewContact": "Create new contacts",
         "ui.createNewHint": "Off: link only \u2014 the note is created later.",
         "ui.createNewOn": "On: missing contacts are created as notes.",
@@ -760,7 +820,13 @@ var require_constants = __commonJS({
       blobPad: 46,
       presets: [],
       themeColors: true,
-      expandFamily: true,
+      expandFamily: false,
+      treeMode: false,
+      extendedFamily: false,
+      showRings: true,
+      showRelationDates: true,
+      showLifeDates: true,
+      dateFormat: "DD.MM.YYYY",
       sections: [
         { id: "links", heading: "cg-links", type: "text" },
         { id: "details", heading: "cg-details", type: "text" },
@@ -888,6 +954,14 @@ var require_constants = __commonJS({
     };
     var DEFAULT_REL_TYPES = [
       /* family */
+      rel("spouses", "spouse", "family", "spouses"),
+      rel(
+        "ex_spouses",
+        "ex_spouse",
+        "family",
+        "ex_spouses",
+        ["ex-ehepartner", "ex-ehemann", "ex-ehefrau", "geschieden", "geschiedener ehemann", "geschiedene ehefrau"]
+      ),
       rel("partner", "partner", "family", "partner"),
       rel(
         "partner_ex",
@@ -902,6 +976,20 @@ var require_constants = __commonJS({
       rel("step_children", "step_child", "family", "step_parents"),
       rel("siblings", "sibling", "family", "siblings"),
       rel("step_siblings", "step_sibling", "family", "step_siblings"),
+      rel(
+        "uncles",
+        "uncle_aunt",
+        "family",
+        "nephews",
+        ["onkel", "tante", "onkel/tante", "uncle", "aunt"]
+      ),
+      rel(
+        "nephews",
+        "nephew_niece",
+        "family",
+        "uncles",
+        ["neffe", "nichte", "neffe/nichte", "nephew", "niece"]
+      ),
       rel("relatives", "relative", "family", "relatives"),
       rel(
         "cousins",
@@ -955,6 +1043,22 @@ var require_constants = __commonJS({
       rel("acquaintances", "acquaintance", "acquaintances", "acquaintances"),
       rel("other", "other", "other", "other")
     ];
+    var FIELD_DIRECTION = {
+      parents: { canonical: "parent", lister: "child" },
+      children: { canonical: "parent", lister: "parent" },
+      step_parents: { canonical: "step_parent", lister: "child" },
+      step_children: { canonical: "step_parent", lister: "parent" },
+      godparents: { canonical: "godparent", lister: "child" },
+      godchildren: { canonical: "godparent", lister: "parent" },
+      uncles: { canonical: "uncles", lister: "child" },
+      nephews: { canonical: "uncles", lister: "parent" }
+    };
+    var DIRECTIONAL_KINDS = {
+      parent: { parentField: "parents", childField: "children" },
+      step_parent: { parentField: "step_parents", childField: "step_children" },
+      godparent: { parentField: "godparents", childField: "godchildren" },
+      uncles: { parentField: "uncles", childField: "nephews" }
+    };
     var circleDefaultValues = () => ["Familie", "Arbeit", "Freunde", "Nachbarn", "Verein"];
     var SETTINGS_TYPE_KEY = {
       partner: "partner",
@@ -963,6 +1067,8 @@ var require_constants = __commonJS({
       parent: "parent",
       step_parents: "parent",
       step_children: "parent",
+      step_parent: "parent",
+      godparent: "parent",
       siblings: "sibling",
       step_siblings: "sibling",
       relation: "relation",
@@ -1081,6 +1187,8 @@ var require_constants = __commonJS({
       THEME_GROUP_COLOR,
       THEME_KIND,
       DEFAULT_REL_TYPES,
+      FIELD_DIRECTION,
+      DIRECTIONAL_KINDS,
       circleDefaultValues,
       settingsTypeKey,
       migrateTypes,
@@ -1112,13 +1220,31 @@ var require_util = __commonJS({
       if (s === "." || s === "..") s = "-";
       return s;
     }
-    function attachGraphHover(svgEl) {
+    function attachGraphHover2(svgEl) {
       const clear = () => {
         svgEl.classList.remove("cg-hovering");
         svgEl.querySelectorAll(".cg-sector, .cg-sector-label").forEach((s) => s.classList.remove("cg-on"));
         svgEl.querySelectorAll(".cg-node").forEach((n) => n.classList.remove("cg-on-path"));
         svgEl.querySelectorAll(".cg-edge").forEach((e) => e.classList.remove("cg-hl"));
         svgEl.querySelectorAll(".cg-edge-label").forEach((t) => t.remove());
+      };
+      const labelPoint = (edgeEl) => {
+        const lx = edgeEl.getAttribute("data-lx");
+        const ly = edgeEl.getAttribute("data-ly");
+        if (lx != null && ly != null) return [+lx, +ly];
+        const x1 = +edgeEl.getAttribute("x1"), y1 = +edgeEl.getAttribute("y1");
+        const x2 = +edgeEl.getAttribute("x2"), y2 = +edgeEl.getAttribute("y2");
+        return [(x1 + x2) / 2, (y1 + y2) / 2];
+      };
+      const addLabel = (edgeEl, label) => {
+        const [lx, ly] = labelPoint(edgeEl);
+        const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        t.setAttribute("class", "cg-edge-label");
+        t.setAttribute("x", lx.toFixed(1));
+        t.setAttribute("y", (ly - 5).toFixed(1));
+        t.setAttribute("text-anchor", "middle");
+        t.textContent = label;
+        svgEl.appendChild(t);
       };
       svgEl.querySelectorAll(".cg-node").forEach((node) => {
         node.addEventListener("mouseenter", () => {
@@ -1134,31 +1260,65 @@ var require_util = __commonJS({
           svgEl.querySelectorAll(".cg-node").forEach((n) => {
             n.classList.toggle("cg-on-path", set.has(n.getAttribute("data-name")));
           });
-          svgEl.querySelectorAll(".cg-edge").forEach((e) => {
-            const a = e.getAttribute("data-a"), b = e.getAttribute("data-b");
-            let on = false, step = 0;
+          if (svgEl.classList.contains("cg-tree")) {
+            const elbows = [...svgEl.querySelectorAll(".cg-elbow")];
+            const parentsOf = (el) => (el.getAttribute("data-parents") || "").split("|").filter(Boolean);
             for (let i = 0; i < path.length - 1; i++) {
-              if (path[i] === a && path[i + 1] === b || path[i] === b && path[i + 1] === a) {
-                on = true;
-                step = i;
+              const x = path[i], y = path[i + 1];
+              svgEl.querySelectorAll(".cg-edge:not(.cg-elbow)").forEach((e) => {
+                const a = e.getAttribute("data-a"), b = e.getAttribute("data-b");
+                if (a === x && b === y || a === y && b === x) e.classList.add("cg-hl");
+              });
+              for (const el of elbows) {
+                const b = el.getAttribute("data-b");
+                const ps = parentsOf(el);
+                if (b === y && ps.includes(x) || b === x && ps.includes(y)) el.classList.add("cg-hl");
+              }
+              const ex = elbows.filter((el) => el.getAttribute("data-b") === x);
+              const ey = elbows.filter((el) => el.getAttribute("data-b") === y);
+              for (const e1 of ex) {
+                for (const e2 of ey) {
+                  const p1 = parentsOf(e1).join("|");
+                  if (p1 && p1 === parentsOf(e2).join("|")) {
+                    e1.classList.add("cg-hl");
+                    e2.classList.add("cg-hl");
+                  }
+                }
               }
             }
-            if (!on) return;
-            e.classList.add("cg-hl");
-            const x1 = +e.getAttribute("x1"), y1 = +e.getAttribute("y1");
-            const x2 = +e.getAttribute("x2"), y2 = +e.getAttribute("y2");
-            const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
-            t.setAttribute("class", "cg-edge-label");
-            t.setAttribute("x", ((x1 + x2) / 2).toFixed(1));
-            t.setAttribute("y", ((y1 + y2) / 2 - 5).toFixed(1));
-            t.setAttribute("text-anchor", "middle");
-            let label = e.getAttribute("data-label") || "";
-            if (e.getAttribute("data-kind") === "parent") label = path[step] === a ? "Child" : "Parent";
-            t.textContent = label;
-            svgEl.appendChild(t);
-          });
+          } else {
+            svgEl.querySelectorAll(".cg-edge").forEach((e) => {
+              const a = e.getAttribute("data-a"), b = e.getAttribute("data-b");
+              let on = false;
+              for (let i = 0; i < path.length - 1; i++) {
+                if (path[i] === a && path[i + 1] === b || path[i] === b && path[i + 1] === a) {
+                  on = true;
+                }
+              }
+              if (!on) return;
+              e.classList.add("cg-hl");
+              addLabel(e, e.getAttribute("data-label") || "");
+            });
+          }
         });
         node.addEventListener("mouseleave", clear);
+      });
+      svgEl.querySelectorAll(".cg-edge-hit").forEach((hit) => {
+        hit.addEventListener("mouseenter", () => {
+          clear();
+          const a = hit.getAttribute("data-a"), b = hit.getAttribute("data-b");
+          const kind = hit.getAttribute("data-kind");
+          svgEl.classList.add("cg-hovering");
+          svgEl.querySelectorAll(".cg-node").forEach((n) => {
+            const name = n.getAttribute("data-name");
+            n.classList.toggle("cg-on-path", name === a || name === b);
+          });
+          svgEl.querySelectorAll(".cg-edge").forEach((e) => {
+            if (e.getAttribute("data-a") === a && e.getAttribute("data-b") === b && e.getAttribute("data-kind") === kind) e.classList.add("cg-hl");
+          });
+          addLabel(hit, hit.getAttribute("data-label") || "");
+        });
+        hit.addEventListener("mouseleave", clear);
       });
     }
     function attachZoom(container, svgEl, state) {
@@ -1298,7 +1458,7 @@ var require_util = __commonJS({
       return d + " Z";
     }
     var esc2 = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    module2.exports = { iconButton, setButtonIcon, textIconButton, clean, asList, sanitizeFileName, esc: esc2, hull, blobPath, attachGraphHover, attachZoom };
+    module2.exports = { iconButton, setButtonIcon, textIconButton, clean, asList, sanitizeFileName, esc: esc2, hull, blobPath, attachGraphHover: attachGraphHover2, attachZoom };
     function iconButton(parent, icon, title, onClick, cls) {
       const btn = parent.createEl("button", {
         cls: `cg-icon-btn ${cls || ""}`.trim(),
@@ -1343,18 +1503,50 @@ var require_util = __commonJS({
 // src/markdown.js
 var require_markdown = __commonJS({
   "src/markdown.js"(exports2, module2) {
-    function ghostFrontmatter2(name, source, field, sourceFm, today) {
-      const back = field === "children" ? "parents" : field === "parents" ? "children" : field || null;
+    var GHOST_INVERSE = {
+      parents: "children",
+      children: "parents",
+      grandparents: "grandchildren",
+      grandchildren: "grandparents"
+    };
+    function ghostFrontmatter2(name, source, field, sourceFm, today, extra) {
+      extra = extra || {};
+      const back = field ? GHOST_INVERSE[field] || field : null;
       const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
       const firstName = parts[0] || "";
       const lastName = parts.length > 1 ? parts[parts.length - 1] : "";
       const middleNames = parts.length > 2 ? parts.slice(1, -1).join(" ") : "";
-      const lines = ["---", `created: ${today}`, `updated: ${today}`];
+      const rels = {};
+      const addRel = (f, n) => {
+        if (!f || !n) return;
+        if (!rels[f]) rels[f] = [];
+        if (!rels[f].includes(n)) rels[f].push(n);
+      };
+      if (source && back) addRel(back, source);
+      for (const [f, list] of Object.entries(extra.relations || {})) {
+        for (const n of list || []) addRel(f, n);
+      }
+      const lines = ["---", "type: contact", `created: ${today}`, `updated: ${today}`];
       if (firstName) lines.push(`first_name: ${firstName}`);
       if (lastName) lines.push(`last_name: ${lastName}`);
       if (middleNames) lines.push(`aliases: ${middleNames}`);
-      if (source && back) lines.push(`${back}: "[[${source}]]"`);
-      lines.push("gender:", "relation:", "met:", "image:", "---", "", `# ${name}`, "");
+      if (extra.relation) lines.push(`relation: ${extra.relation}`);
+      if (extra.circle) lines.push(`circle: ${extra.circle}`);
+      for (const f of Object.keys(rels).sort()) {
+        const list = rels[f];
+        if (list.length === 1) lines.push(`${f}: "[[${list[0]}]]"`);
+        else {
+          lines.push(`${f}:`);
+          for (const n of list) lines.push(`  - "[[${n}]]"`);
+        }
+      }
+      lines.push("gender:", "met:", "image:", "---", "", "```contact-card", "```", "");
+      const sections = extra.sections || [];
+      if (sections.length) {
+        lines.push("---", "");
+        for (const sec of sections) lines.push(`## ${sec.heading}`);
+        lines.push("");
+      }
       return lines.join("\n");
     }
     function scanSections(content) {
@@ -1579,6 +1771,20 @@ var require_store = __commonJS({
         const ok1 = await strip(source, field, target);
         const ok2 = await strip(target, inverse, source);
         return ok1 || ok2;
+      }
+      /* Remove only the inverse side (source side already rewritten) */
+      async removeInverseRelation(source, field, target) {
+        const type = this.resolveType(field);
+        const inverse = type && type.inverse ? type.inverse : field;
+        return this.patchFrontmatter(target, (fm) => {
+          if (fm[inverse] === void 0) return;
+          const cur = fm[inverse];
+          const flat = Array.isArray(cur) ? cur.flat(Infinity) : cur === null || cur === "" ? [] : [cur];
+          const arr = flat.map((x) => String(x));
+          const next = arr.filter((x) => clean(x) !== source);
+          if (next.length) fm[inverse] = next;
+          else delete fm[inverse];
+        });
       }
       /* Fill in relation and circle when empty */
       async applyAutoMeta(target, field) {
@@ -1835,8 +2041,45 @@ ${body ? "\n" + body + "\n" : ""}`;
 // src/graph.js
 var require_graph = __commonJS({
   "src/graph.js"(exports2, module2) {
-    var { SECTORS, SECTOR_PRIO, DEFAULT_REL_TYPES, relTypeByValue, normalizeGroup, settingsTypeKey } = require_constants();
+    var { SECTORS, SECTOR_PRIO, DEFAULT_REL_TYPES, relTypeByValue, normalizeGroup, settingsTypeKey, FIELD_DIRECTION } = require_constants();
     var { asList } = require_util();
+    var TREE_KINDS = /* @__PURE__ */ new Set([
+      "spouses",
+      "ex_spouses",
+      "partner",
+      "partner_ex",
+      "parents",
+      "children",
+      "step_parents",
+      "step_children",
+      "siblings",
+      "step_siblings"
+    ]);
+    var KIND_PRIORITY = {
+      parents: 1,
+      children: 1,
+      spouses: 2,
+      partner: 3,
+      siblings: 4,
+      step_parents: 4,
+      step_children: 4,
+      step_siblings: 5,
+      godparents: 6,
+      godchildren: 6,
+      uncles: 6,
+      nephews: 6,
+      relatives: 7,
+      cousins: 8,
+      friends: 9,
+      ex_friends: 10,
+      work: 11,
+      ex_colleagues: 12,
+      neighbors: 13,
+      ex_neighbors: 14,
+      acquaintances: 15,
+      other: 16,
+      relation: 17
+    };
     function sectorOfField(field, relType) {
       const rt = relType ? relType(field) : null;
       const g = rt ? rt.group : null;
@@ -1850,7 +2093,7 @@ var require_graph = __commonJS({
       const names = [...found.keys()];
       const sectorOf = /* @__PURE__ */ new Map([[center, "family"]]);
       const kindSector = (kind, other) => {
-        if (kind === "parent") return "family";
+        if (kind === "parent" || kind === "step_parent" || kind === "godparent") return "family";
         if (kind === "relation") {
           const v = notes[other] && notes[other].fm && notes[other].fm.relation || "";
           const rt2 = v ? relTypeByValue(v) || (relType ? relType(String(v)) : null) : null;
@@ -1873,9 +2116,8 @@ var require_graph = __commonJS({
         const info = found.get(n) || {};
         const path = info.path || [];
         const kinds = directKinds.get(n) || [];
-        let sec;
         if (path.length <= 1 && kinds.length) {
-          sec = "acquaintances";
+          let sec = "acquaintances";
           let bestKind = null;
           for (const k of kinds) {
             const s = kindSector(k, n);
@@ -1884,20 +2126,33 @@ var require_graph = __commonJS({
               bestKind = k;
             }
           }
+          sectorOf.set(n, sec);
           primaryKind.set(n, bestKind || kinds[kinds.length - 1]);
-        } else {
-          sec = kindSector(path[0], n);
         }
-        sectorOf.set(n, sec);
+      }
+      const parentOf = (n) => {
+        const info = found.get(n);
+        return info ? info.parent : null;
+      };
+      const rootOf = (n) => {
+        let cur = n, guard = 0;
+        while (cur && cur !== center && parentOf(cur) && parentOf(cur) !== center && guard++ < 5e3) {
+          cur = parentOf(cur);
+        }
+        return cur;
+      };
+      for (const n of names) {
+        if (n === center || sectorOf.has(n)) continue;
+        sectorOf.set(n, sectorOf.get(rootOf(n)) || "acquaintances");
       }
       const counts = { family: 0, friends: 0, work: 0, acquaintances: 0 };
       for (const n of names) if (n !== center) counts[sectorOf.get(n)]++;
       const present = SECTORS.filter((s) => counts[s.id] > 0);
       const minAngle = 0.55;
-      let total = present.reduce((a2, s) => a2 + counts[s.id], 0) || 1;
-      let angles = {};
+      const total = present.reduce((a2, s) => a2 + counts[s.id], 0) || 1;
+      const angles = {};
       if (!present.length) {
-        angles = { family: 2 * Math.PI };
+        angles.family = 2 * Math.PI;
       } else {
         let sum = 0;
         for (const s of present) {
@@ -1916,17 +2171,13 @@ var require_graph = __commonJS({
       }
       const pos = /* @__PURE__ */ new Map([[center, [cx, cy]]]);
       const family = names.filter((n) => n !== center && sectorOf.get(n) === "family");
-      const famBounds = bounds.family || [0, 0];
-      const aMid = (famBounds[0] + famBounds[1]) / 2;
-      const ancBounds = [famBounds[0], aMid];
-      const descBounds = [aMid, famBounds[1]];
       const genOf = /* @__PURE__ */ new Map();
       const famAdj = /* @__PURE__ */ new Map();
       for (const n of [center, ...family]) famAdj.set(n, []);
       for (const e of edges.values()) {
         const a2 = e.from, b2 = e.to;
         if (!famAdj.has(a2) || !famAdj.has(b2)) continue;
-        if (e.kind === "parent") {
+        if (e.kind === "parent" || e.kind === "step_parent") {
           famAdj.get(a2).push([b2, 1]);
           famAdj.get(b2).push([a2, -1]);
         } else if (["partner", "partner_ex", "siblings", "step_siblings"].includes(e.kind)) {
@@ -1945,52 +2196,80 @@ var require_graph = __commonJS({
         }
       }
       for (const n of family) if (!genOf.has(n)) genOf.set(n, 0);
-      const baseR = 260, stepR = 140;
-      const ancestors = family.filter((n) => genOf.get(n) < 0).sort((x, y) => genOf.get(y) - genOf.get(x));
-      const descendants = family.filter((n) => genOf.get(n) > 0).sort((x, y) => genOf.get(x) - genOf.get(y));
-      const same = family.filter((n) => genOf.get(n) === 0);
-      const placeArc = (list, bounds2, rOffset) => {
-        if (!list.length) return;
-        const gens = [...new Set(list.map((n) => Math.abs(genOf.get(n))))].sort((x, y) => x - y);
-        let idx = 0;
-        for (const g of gens) {
-          const group = list.filter((n) => Math.abs(genOf.get(n)) === g);
-          const r = baseR + (g - 1) * stepR + (rOffset || 0);
-          const span = bounds2[1] - bounds2[0];
-          group.forEach((n, i) => {
-            const ang = bounds2[0] + span * (i + 1) / (group.length + 1);
-            pos.set(n, [cx + r * Math.cos(ang), cy + r * Math.sin(ang)]);
-          });
-          idx += group.length;
+      const children = /* @__PURE__ */ new Map();
+      for (const n of names) {
+        if (n === center) continue;
+        const p = parentOf(n);
+        if (!p) continue;
+        if (!children.has(p)) children.set(p, []);
+        children.get(p).push(n);
+      }
+      const subCount = /* @__PURE__ */ new Map();
+      const countSub = (n) => {
+        if (subCount.has(n)) return subCount.get(n);
+        let c = 1;
+        for (const ch of children.get(n) || []) c += countSub(ch);
+        subCount.set(n, c);
+        return c;
+      };
+      for (const n of names) countSub(n);
+      const R1 = 210, RING = 140;
+      const famCat = (n) => {
+        const g = genOf.get(n) || 0;
+        return g < 0 ? 0 : g > 0 ? 2 : 1;
+      };
+      const placeSubtree = (n, a0, a1, depth) => {
+        const ang = (a0 + a1) / 2;
+        const r = R1 + (depth - 1) * RING;
+        pos.set(n, [cx + r * Math.cos(ang), cy + r * Math.sin(ang)]);
+        const kids = (children.get(n) || []).slice().sort((x, y) => x.localeCompare(y));
+        if (!kids.length) return;
+        const sum = kids.reduce((s, k) => s + countSub(k), 0) || 1;
+        let cursor = a0;
+        for (const k of kids) {
+          const w = (a1 - a0) * (countSub(k) / sum);
+          placeSubtree(k, cursor, cursor + w, depth + 1);
+          cursor += w;
         }
       };
-      placeArc(ancestors, ancBounds, 0);
-      placeArc(descendants, descBounds, 75);
-      same.forEach((n, i) => {
-        const span = famBounds[1] - famBounds[0];
-        const ang = famBounds[0] + span * (i + 1) / (same.length + 1);
-        pos.set(n, [cx + 120 * Math.cos(ang), cy + 120 * Math.sin(ang)]);
-      });
+      const centerKids = (children.get(center) || []).slice();
       for (const sec of SECTORS) {
-        if (sec.id === "family") continue;
-        const list = names.filter((n) => n !== center && sectorOf.get(n) === sec.id);
+        const list = centerKids.filter((n) => sectorOf.get(n) === sec.id);
         if (!list.length) continue;
         const [a0, a1] = bounds[sec.id];
-        const span = a1 - a0;
-        const minArc = 130;
-        let idx = 0;
-        let band = 0;
-        while (idx < list.length) {
-          const r = 170 + band * 120;
-          const capacity = Math.max(1, Math.floor(span * r / minArc));
-          const take = Math.min(capacity, list.length - idx);
-          for (let i = 0; i < take; i++) {
-            const ang = a0 + span * (i + 0.5) / take;
-            const rr = r + (i % 2 ? 24 : -24);
-            pos.set(list[idx + i], [cx + rr * Math.cos(ang), cy + rr * Math.sin(ang)]);
+        if (sec.id === "family") {
+          const anc = [], same = [], desc = [];
+          for (const k of list) {
+            const cat = famCat(k);
+            (cat === 0 ? anc : cat === 1 ? same : desc).push(k);
           }
-          idx += take;
-          band++;
+          for (const g of [anc, same, desc]) g.sort((x, y) => x.localeCompare(y));
+          const groups = [anc, same, desc];
+          const weights = groups.map((g) => g.reduce((s, k) => s + countSub(k), 0));
+          const totalW = weights.reduce((s, w) => s + w, 0) || 1;
+          let cursor2 = a0;
+          for (let gi = 0; gi < groups.length; gi++) {
+            const g = groups[gi];
+            if (!g.length) continue;
+            const span = (a1 - a0) * (weights[gi] / totalW);
+            const sum2 = weights[gi] || 1;
+            let c2 = cursor2;
+            for (const k of g) {
+              const w = span * (countSub(k) / sum2);
+              placeSubtree(k, c2, c2 + w, 1);
+              c2 += w;
+            }
+            cursor2 += span;
+          }
+          continue;
+        }
+        list.sort((x, y) => x.localeCompare(y));
+        const sum = list.reduce((s, k) => s + countSub(k), 0) || 1;
+        let cursor = a0;
+        for (const k of list) {
+          const w = (a1 - a0) * (countSub(k) / sum);
+          placeSubtree(k, cursor, cursor + w, 1);
+          cursor += w;
         }
       }
       const minD = 115;
@@ -2035,6 +2314,239 @@ var require_graph = __commonJS({
       let maxR = 0;
       for (const p of pos.values()) maxR = Math.max(maxR, Math.hypot(p[0] - cx, p[1] - cy));
       return { pos, cx, cy, bounds, sectorOf, primaryKind, counts, maxR };
+    }
+    function treeLayout({ center, found, edges, extended, inlaws }) {
+      const has = (n) => found.has(n);
+      const parentsOf = /* @__PURE__ */ new Map(), childrenOf = /* @__PURE__ */ new Map();
+      const spouseOf = /* @__PURE__ */ new Map(), partnerOf = /* @__PURE__ */ new Map(), exOf = /* @__PURE__ */ new Map();
+      const push = (m, k, v) => {
+        if (!m.has(k)) m.set(k, []);
+        if (!m.get(k).includes(v)) m.get(k).push(v);
+      };
+      const linkPair = (m, a, b) => {
+        if (!m.has(a)) m.set(a, b);
+        if (!m.has(b)) m.set(b, a);
+      };
+      for (const e of edges.values()) {
+        if (!has(e.from) || !has(e.to)) continue;
+        if (e.kind === "parent" || e.kind === "step_parent") {
+          push(childrenOf, e.from, e.to);
+          push(parentsOf, e.to, e.from);
+        } else if (e.kind === "spouses") {
+          linkPair(spouseOf, e.from, e.to);
+        } else if (e.kind === "partner") {
+          linkPair(partnerOf, e.from, e.to);
+        } else if (e.kind === "ex_spouses" || e.kind === "partner_ex") {
+          push(exOf, e.from, e.to);
+          push(exOf, e.to, e.from);
+        }
+      }
+      const coupleOf = (n) => spouseOf.get(n) || partnerOf.get(n) || null;
+      const SLOT = 200, VROW = 190;
+      const pos = /* @__PURE__ */ new Map();
+      const descSeen = /* @__PURE__ */ new Set();
+      const buildDesc = (anchor) => {
+        if (!has(anchor) || descSeen.has(anchor)) return null;
+        descSeen.add(anchor);
+        const members = [anchor];
+        const pa = coupleOf(anchor);
+        if (pa && has(pa) && !descSeen.has(pa)) {
+          descSeen.add(pa);
+          members.push(pa);
+        }
+        members.sort((a, b) => a.localeCompare(b));
+        const kids = [];
+        const kidSeen = /* @__PURE__ */ new Set();
+        for (const m of members) {
+          for (const c of childrenOf.get(m) || []) {
+            if (descSeen.has(c) || kidSeen.has(c)) continue;
+            kidSeen.add(c);
+            const u = buildDesc(c);
+            if (u) kids.push(u);
+          }
+        }
+        return { members, kids };
+      };
+      const descWidth = (u) => Math.max(u.members.length, u.kids.reduce((s, k) => s + descWidth(k), 0));
+      const placeDesc = (u, x0, row) => {
+        const w = descWidth(u);
+        const mid = x0 + w / 2;
+        const k = u.members.length;
+        u.members.forEach((m, i) => pos.set(m, [mid + (i - (k - 1) / 2), row]));
+        const kidW = u.kids.reduce((s, c) => s + descWidth(c), 0);
+        let cx = x0 + (w - kidW) / 2;
+        for (const c of u.kids) {
+          placeDesc(c, cx, row + 1);
+          cx += descWidth(c);
+        }
+      };
+      const root = buildDesc(center);
+      if (root) placeDesc(root, 0, 0);
+      const focusSlot = (pos.get(center) || [0, 0])[0];
+      const ancW = /* @__PURE__ */ new Map();
+      const computing = /* @__PURE__ */ new Set();
+      const ancWidth = (p) => {
+        if (ancW.has(p)) return ancW.get(p);
+        if (computing.has(p)) return 1;
+        computing.add(p);
+        const ps = (parentsOf.get(p) || []).filter(has).slice(0, 2);
+        let w = 1;
+        if (ps.length === 1) w = Math.max(1, ancWidth(ps[0]));
+        else if (ps.length >= 2) w = Math.max(1, 2 * Math.max(ancWidth(ps[0]), ancWidth(ps[1])));
+        computing.delete(p);
+        ancW.set(p, w);
+        return w;
+      };
+      const ancPlaced = /* @__PURE__ */ new Set();
+      const placeAnc = (p, cx, rowP) => {
+        const ps = (parentsOf.get(p) || []).filter((q) => has(q) && !ancPlaced.has(q)).slice(0, 2).sort((a, b) => a.localeCompare(b));
+        if (!ps.length) return;
+        if (ps.length === 1) {
+          pos.set(ps[0], [cx, rowP - 1]);
+          ancPlaced.add(ps[0]);
+          placeAnc(ps[0], cx, rowP - 1);
+          return;
+        }
+        const half = Math.max(1, ancWidth(ps[0]), ancWidth(ps[1]));
+        pos.set(ps[0], [cx - half / 2, rowP - 1]);
+        pos.set(ps[1], [cx + half / 2, rowP - 1]);
+        ancPlaced.add(ps[0]);
+        ancPlaced.add(ps[1]);
+        placeAnc(ps[0], cx - half / 2, rowP - 1);
+        placeAnc(ps[1], cx + half / 2, rowP - 1);
+      };
+      const centerRow = (pos.get(center) || [0, 0])[1];
+      placeAnc(center, focusSlot, centerRow);
+      const selPartner = coupleOf(center);
+      const partnerRight = !!(selPartner && has(selPartner) && pos.has(selPartner) && pos.get(selPartner)[0] > focusSlot);
+      const couple = root ? root.members : [center];
+      const coupleSlots = couple.map((m) => (pos.get(m) || [focusSlot, 0])[0]);
+      let leftCursor = Math.min(...coupleSlots) - 1.4;
+      let rightCursor = Math.max(...coupleSlots) + 1.4;
+      const placeSibs = (person, dir) => {
+        const list = [];
+        for (const p of parentsOf.get(person) || []) {
+          for (const c of childrenOf.get(p) || []) {
+            if (c !== person && has(c) && !pos.has(c) && !list.includes(c)) list.push(c);
+          }
+        }
+        for (const s of list.sort((a, b) => a.localeCompare(b))) {
+          if (pos.has(s)) continue;
+          const members = [s];
+          const pa = coupleOf(s);
+          if (pa && has(pa) && !pos.has(pa) && !couple.includes(pa)) members.push(pa);
+          if (dir > 0) {
+            members.forEach((m, i) => {
+              if (!pos.has(m)) pos.set(m, [rightCursor + i, 0]);
+            });
+            rightCursor += members.length + 0.4;
+          } else {
+            members.forEach((m, i) => {
+              if (!pos.has(m)) pos.set(m, [leftCursor - i, 0]);
+            });
+            leftCursor -= members.length + 0.4;
+          }
+        }
+      };
+      placeSibs(center, partnerRight ? -1 : 1);
+      const placeCollateral = () => {
+        const outer = /* @__PURE__ */ new Map();
+        for (let iter = 0; iter < 12; iter++) {
+          let changed = false;
+          for (const n of found.keys()) {
+            if (pos.has(n)) continue;
+            const ps = (parentsOf.get(n) || []).filter((p) => pos.has(p));
+            if (!ps.length) continue;
+            const row = Math.max(...ps.map((p) => pos.get(p)[1])) + 1;
+            const pk = ps.slice().sort().join("|");
+            let ref = null;
+            for (const p of ps) {
+              for (const s of childrenOf.get(p) || []) {
+                if (s !== n && pos.has(s) && Math.round(pos.get(s)[1]) === Math.round(row)) {
+                  ref = pos.get(s)[0];
+                  break;
+                }
+              }
+              if (ref !== null) break;
+            }
+            let slot;
+            if (ref !== null) {
+              const side = ref < focusSlot ? -1 : 1;
+              const key = pk + ":" + side;
+              let cur = outer.get(key);
+              if (cur === void 0) cur = ref + side * 1.1;
+              slot = cur;
+              outer.set(key, cur + side * 1.1);
+            } else {
+              slot = ps.reduce((s, p) => s + pos.get(p)[0], 0) / ps.length;
+            }
+            pos.set(n, [slot, row]);
+            changed = true;
+          }
+          if (!changed) break;
+        }
+      };
+      if (extended) placeCollateral();
+      if (inlaws && selPartner && has(selPartner) && pos.has(selPartner) && (parentsOf.get(selPartner) || []).some(has)) {
+        const prow = pos.get(selPartner)[1];
+        const vals = [...pos.values()].map((v) => v[0]);
+        const w = Math.max(2, ancWidth(selPartner));
+        const cx = partnerRight ? Math.max(...vals) + 1 + w / 2 : Math.min(...vals) - 1 - w / 2;
+        placeAnc(selPartner, cx, prow);
+        if (partnerRight) {
+          rightCursor = Math.max(rightCursor, cx + w / 2 + 1.4);
+          placeSibs(selPartner, 1);
+        } else {
+          leftCursor = Math.min(leftCursor, cx - w / 2 - 1.4);
+          placeSibs(selPartner, -1);
+        }
+        if (extended) placeCollateral();
+      }
+      if (extended || inlaws) {
+        for (const n of [...pos.keys()]) {
+          const pa = coupleOf(n);
+          if (!pa || !has(pa) || pos.has(pa)) continue;
+          const x = pos.get(n)[0];
+          pos.set(pa, [x + (x < focusSlot ? -0.9 : 0.9), pos.get(n)[1]]);
+        }
+      }
+      for (const [n, exs] of exOf) {
+        if (!pos.has(n)) continue;
+        for (const ex of exs) {
+          if (!has(ex) || pos.has(ex)) continue;
+          const [x, r] = pos.get(n);
+          const dir = x < focusSlot ? -1 : 1;
+          let sx = x + dir * 1.1;
+          const used = new Set([...pos.values()].filter((v) => Math.round(v[1]) === Math.round(r)).map((v) => Math.round(v[0])));
+          while (used.has(Math.round(sx))) sx += dir * 0.9;
+          pos.set(ex, [sx, r]);
+        }
+      }
+      const rows = /* @__PURE__ */ new Map();
+      for (const [n, [s, r]] of pos) {
+        const key = Math.round(r);
+        if (!rows.has(key)) rows.set(key, []);
+        rows.get(key).push([n, s]);
+      }
+      for (const [r, list] of rows) {
+        list.sort((a, b) => a[1] - b[1]);
+        let minSlot = -Infinity;
+        for (const [n, s] of list) {
+          const ns = Math.max(s, minSlot);
+          if (ns !== s) pos.set(n, [ns, r]);
+          minSlot = ns + 1;
+        }
+      }
+      const midS = focusSlot, midR = centerRow;
+      const out = /* @__PURE__ */ new Map();
+      let maxAbs = 0;
+      for (const [n, [s, r]] of pos) {
+        const x = (s - midS) * SLOT;
+        const y = (r - midR) * VROW;
+        out.set(n, [x, y]);
+        maxAbs = Math.max(maxAbs, Math.abs(x), Math.abs(y));
+      }
+      return { pos: out, maxR: Math.max(200, maxAbs + 120) };
     }
     var GraphBuilder = class {
       constructor(app, getSettings) {
@@ -2108,12 +2620,33 @@ var require_graph = __commonJS({
           const v = notes[name].fm.relation;
           if (v) link(self, name, "relation", "relation");
         }
+        const REFINED_OVER = [
+          ["step_parents", "parents"],
+          ["step_children", "children"],
+          ["step_siblings", "siblings"],
+          ["spouses", "partner"],
+          ["ex_spouses", "partner_ex"]
+        ];
+        const directInv = (f) => f === "parents" ? "children" : f === "children" ? "parents" : f;
+        for (const name of Object.keys(rel)) {
+          for (const [ref, direct] of REFINED_OVER) {
+            if (!(rel[name][ref] || []).length) continue;
+            for (const other of rel[name][ref]) {
+              if (rel[name][direct]) rel[name][direct] = rel[name][direct].filter((x) => x !== other);
+              if (rel[other] && rel[other][directInv(direct)]) {
+                rel[other][directInv(direct)] = rel[other][directInv(direct)].filter((x) => x !== name);
+              }
+            }
+          }
+        }
         this._cache = { notes, rel, self };
         this._cacheAt = Date.now();
         return this._cache;
       }
-      walk(rel, notes, center, depth, familyOnly) {
+      walk(rel, notes, center, depth, familyOnly, treeOnly) {
         const FAMILY = /* @__PURE__ */ new Set([
+          "spouses",
+          "ex_spouses",
           "partner",
           "partner_ex",
           "parents",
@@ -2122,6 +2655,8 @@ var require_graph = __commonJS({
           "step_parents",
           "step_children",
           "step_siblings",
+          "uncles",
+          "nephews",
           "relatives",
           "grandparents",
           "cousins",
@@ -2136,13 +2671,14 @@ var require_graph = __commonJS({
         const addEdge = (a, b, kind) => {
           if (!a || !b || a === b) return;
           let key, from = a, to = b, type = kind;
-          if (kind === "parents" || kind === "children") {
-            const parent = kind === "parents" ? b : a;
-            const child = kind === "children" ? b : a;
-            from = parent;
-            to = child;
-            type = "parent";
-            key = `parent:${parent}|${child}`;
+          const dir = FIELD_DIRECTION[kind];
+          if (dir) {
+            const senior = dir.lister === "parent" ? a : b;
+            const junior = dir.lister === "parent" ? b : a;
+            from = senior;
+            to = junior;
+            type = dir.canonical;
+            key = `${type}:${senior}|${junior}`;
           } else {
             const s = [a, b].sort();
             key = `${kind}:${s[0]}|${s[1]}`;
@@ -2155,26 +2691,34 @@ var require_graph = __commonJS({
         };
         let frontier = [center];
         for (let d = 1; d <= depth; d++) {
-          const next = [];
+          const best = /* @__PURE__ */ new Map();
           for (const name of frontier) {
-            if (name === this.settings.selfNote && center !== this.settings.selfNote) continue;
             if (famOnly && !familyReach.get(name)) continue;
+            const selfGateway = name === this.settings.selfNote && center !== this.settings.selfNote;
             const data = rel[name] || {};
             const kinds = (this.settings.relTypes || DEFAULT_REL_TYPES).map((r) => r.field).concat(["relation"]);
             for (const kind of kinds) {
+              if (treeOnly && !TREE_KINDS.has(kind)) continue;
+              if (selfGateway && kind === "relation") continue;
               for (const other of data[kind] || []) {
                 if (other === name || !(other in notes)) continue;
                 const famNext = !!familyReach.get(name) && FAMILY.has(kind);
                 const allowed = !famOnly || famNext || d === 1;
                 if (!allowed) continue;
                 addEdge(name, other, kind);
-                if (!found.has(other)) {
-                  found.set(other, { depth: d, path: [...found.get(name).path, kind], parent: name });
-                  familyReach.set(other, famNext);
-                  next.push(other);
-                }
+                if (found.has(other)) continue;
+                const prio = KIND_PRIORITY[kind] || 999;
+                const cur = best.get(other);
+                if (!cur || prio < cur.prio) best.set(other, { parent: name, kind, famNext, prio });
               }
             }
+          }
+          const next = [];
+          for (const [other, c] of best) {
+            if (found.has(other)) continue;
+            found.set(other, { depth: d, path: [...found.get(c.parent).path, c.kind], parent: c.parent });
+            familyReach.set(other, c.famNext);
+            next.push(other);
           }
           frontier = next;
           if (!frontier.length) break;
@@ -2222,6 +2766,14 @@ var require_graph = __commonJS({
               if (!know(sib)) continue;
               for (const p of want[name].parents) if (addTo(sib, "parents", p)) changed = true;
               for (const p of want[sib].parents) if (addTo(name, "parents", p)) changed = true;
+            }
+            for (const p of [...want[name].parents]) {
+              if (!want[p]) continue;
+              for (const s of want[p].siblings) if (addTo(name, "uncles", s)) changed = true;
+            }
+            for (const sib of [...want[name].siblings]) {
+              if (!want[sib]) continue;
+              for (const c of want[sib].children) if (addTo(name, "nephews", c)) changed = true;
             }
           }
           if (!changed) break;
@@ -2378,7 +2930,7 @@ var require_graph = __commonJS({
         return out;
       }
     };
-    module2.exports = { sectorOfField, sectorLayout, GraphBuilder };
+    module2.exports = { sectorOfField, sectorLayout, treeLayout, GraphBuilder };
   }
 });
 
@@ -2929,7 +3481,8 @@ var require_modals = __commonJS({
             new Notice(tr("ui.saveFirst"));
             return;
           }
-          new RelationPickerModal(this.app, this.plugin, this.name, field, async () => {
+          new RelationPickerModal(this.app, this.plugin, this.name, field, async (added) => {
+            this.clearRemoved(added);
             await this.reloadRelations();
             this.render();
           }).open();
@@ -3007,6 +3560,7 @@ var require_modals = __commonJS({
           }
         ).open();
         this.dateRow(scroll, tr("field.birthday"), "birthday");
+        this.dateRow(scroll, tr("field.deathday"), "deathday");
         this.selectRow(scroll, tr("field.gender"), "gender", [["", "\u2014"], ["m", tr("gender.male")], ["w", tr("gender.female")]]);
         this.textRow(scroll, tr("field.image"), "image", "File in Anh\xE4nge/", "cg-dl-files");
         scroll.createEl("h4", { text: tr("ui.contactSection"), cls: "cg-form-head" });
@@ -3018,6 +3572,10 @@ var require_modals = __commonJS({
         this.textRow(scroll, tr("field.position"), "position");
         scroll.createEl("h4", { text: tr("ui.grouping"), cls: "cg-form-head" });
         this.textRow(scroll, tr("field.circle"), "circle", "Family, Work, Friends \u2026", "cg-dl-circle");
+        this.dateRow(scroll, tr("field.partnerSince"), "partner_since");
+        this.dateRow(scroll, tr("field.marriedOn"), "married_on");
+        this.dateRow(scroll, tr("field.divorcedOn"), "divorced_on");
+        this.dateRow(scroll, tr("field.relationshipEnd"), "relationship_end");
         const relationOpts = [["", "\u2014"]].concat((this.plugin.settings.relTypes || DEFAULT_REL_TYPES).filter((rt) => rt.field !== "children" && rt.field !== "parents" && rt.field !== "siblings").map((rt) => [rt.n, rt.n]));
         const currentRelation = clean(this.fm.relation || "");
         if (currentRelation && !relationOpts.some(([v]) => v === currentRelation)) relationOpts.push([currentRelation, `${currentRelation} (old)`]);
@@ -3036,7 +3594,8 @@ var require_modals = __commonJS({
         const addRelRow = scroll.createDiv({ cls: "cg-bar" });
         const addRelBtn = textIconButton(addRelRow, "plus", tr("ui.addRelation"), null);
         addRelBtn.onclick = () => {
-          new RelationPickerModal(this.app, this.plugin, this.name, null, async () => {
+          new RelationPickerModal(this.app, this.plugin, this.name, null, async (added) => {
+            this.clearRemoved(added);
             await this.reloadRelations();
           }).open();
         };
@@ -3069,10 +3628,18 @@ var require_modals = __commonJS({
         const cancel = bar.createEl("button", { text: tr("ui.cancel"), cls: "cg-btn" });
         cancel.onclick = () => this.close();
       }
+      /* Added targets must not stay marked as removed */
+      clearRemoved(added) {
+        if (!added) return;
+        for (const n of added) {
+          for (const key of Object.keys(this.removed)) this.removed[key].delete(n);
+        }
+      }
       async reloadRelations() {
         const fm = await this.plugin.store.fmOf(this.name);
         for (const rt of this.plugin.settings.relTypes || DEFAULT_REL_TYPES) {
-          this.relations[rt.field] = asList(fm[rt.field]);
+          const removed = this.removed[rt.field] || /* @__PURE__ */ new Set();
+          this.relations[rt.field] = asList(fm[rt.field]).filter((n) => !removed.has(n));
         }
         this.render();
       }
@@ -3121,6 +3688,7 @@ var require_modals = __commonJS({
           created = true;
         }
         const today = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
+        const removals = [];
         await this.plugin.app.fileManager.processFrontMatter(file, (fm) => {
           const set = (k, v) => {
             if (v === "" || v === void 0) delete fm[k];
@@ -3130,6 +3698,7 @@ var require_modals = __commonJS({
             "first_name",
             "last_name",
             "birthday",
+            "deathday",
             "email",
             "phone",
             "website",
@@ -3139,7 +3708,11 @@ var require_modals = __commonJS({
             "circle",
             "relation",
             "met",
-            "last_contact"
+            "last_contact",
+            "partner_since",
+            "married_on",
+            "divorced_on",
+            "relationship_end"
           ]) {
             set(k, this.values[k]);
           }
@@ -3164,8 +3737,12 @@ var require_modals = __commonJS({
             const list = keep.filter(Boolean).map((n) => `[[${n}]]`);
             if (list.length) fm[field] = list;
             else delete fm[field];
+            for (const n of removed) removals.push([field, n]);
           }
         });
+        for (const [field, target] of removals) {
+          await this.plugin.store.removeInverseRelation(this.name, field, target);
+        }
         await this.plugin.syncRelations(this.name);
         const conflicts = this.plugin.conflictsFor(this.name);
         if (conflicts.length) new Notice(tr("ui.syncConflict", { count: conflicts.length }));
@@ -3376,7 +3953,7 @@ var require_modals = __commonJS({
         const ta = el.createEl("textarea", { cls: "cg-section-edit" });
         ta.value = this.text;
         ta.spellcheck = false;
-        ta.placeholder = tr("ui.sectionPlaceholder");
+        ta.placeholder = tr("section.placeholder");
         const preview = el.createDiv({ cls: "cg-sec-preview" });
         preview.hide ? preview.hide() : preview.style.display = "none";
         const togglePreview = async () => {
@@ -3594,9 +4171,7 @@ var require_modals = __commonJS({
         const applyAll = async () => {
           const field = sel.value;
           const rt = this.plugin.relType(field);
-          const typed = (search.value || "").trim();
           const names = [...this.chosen];
-          if (typed && !names.includes(typed)) names.push(typed);
           if (!names.length) {
             new Notice(tr("ui.nothingSelected"));
             return;
@@ -3604,6 +4179,7 @@ var require_modals = __commonJS({
           applyBtn.setText("\u2026");
           let created = 0;
           let linked = 0;
+          const added = [];
           for (const n of names) {
             let target = n;
             const exists = !!this.plugin.contacts()[n];
@@ -3623,12 +4199,15 @@ var require_modals = __commonJS({
               }
             }
             const ok = await this.plugin.addRelation(this.source, field, target);
-            if (ok) linked++;
+            if (ok) {
+              linked++;
+              added.push(target);
+            }
           }
           const what = rt ? rt.pl || rt.n : field;
           new Notice(tr("ui.relationsAdded", { what, count: linked, created }));
           this.close();
-          if (this.after) this.after();
+          if (this.after) this.after(added);
           this.plugin.refreshAll();
         };
         applyBtn.onclick = applyAll;
@@ -3705,7 +4284,7 @@ var require_view = __commonJS({
   "src/view.js"(exports2, module2) {
     var { ItemView, Notice, TFile } = require("obsidian");
     var { VIEW_TYPE, DEFAULT_REL_TYPES, settingsTypeKey } = require_constants();
-    var { asList, attachZoom, iconButton } = require_util();
+    var { asList, attachZoom, attachGraphHover: attachGraphHover2, iconButton } = require_util();
     var { t: tr } = require_i18n();
     var { ghostFrontmatter: ghostFrontmatter2 } = require_markdown();
     var { PresetModal } = require_modals();
@@ -3718,7 +4297,7 @@ var require_view = __commonJS({
         return VIEW_TYPE;
       }
       getDisplayText() {
-        return tr("ui.viewTitle");
+        return tr("view.title");
       }
       getIcon() {
         return "share-2";
@@ -3761,23 +4340,65 @@ var require_view = __commonJS({
           }
         }
         const depth = this.depth || p.settings.defaultDepth;
-        const { found, edges } = p.walk(viewRel, viewNotes, center, depth);
+        const tree = this.tree === void 0 ? !!p.settings.treeMode : !!this.tree;
+        const extended = this.extended === void 0 ? !!p.settings.extendedFamily : !!this.extended;
+        const inlaws = !!this.inlaws;
+        const walkDepth = extended ? 999 : inlaws ? Math.max(depth, 3) : depth;
+        const { found, edges } = p.walk(viewRel, viewNotes, center, walkDepth, void 0, tree);
+        const mode = tree ? "relation" : this.mode || "relation";
+        let partnerName = null;
+        let spouseAtCenter = null, partnerAtCenter = null;
+        for (const e of edges.values()) {
+          if (e.from !== center && e.to !== center) continue;
+          const other = e.from === center ? e.to : e.from;
+          if (e.kind === "spouses" && !spouseAtCenter) spouseAtCenter = other;
+          if (e.kind === "partner" && !partnerAtCenter) partnerAtCenter = other;
+        }
+        partnerName = spouseAtCenter || partnerAtCenter;
+        let partnerHasParents = false;
+        if (partnerName) {
+          const parents = rel[partnerName] && rel[partnerName].parents || [];
+          partnerHasParents = parents.some((q) => viewNotes[q] || notes[q]);
+        }
         const head = container.createDiv({ cls: "cg-head" });
         head.createEl("div", { text: center, cls: "cg-title" });
         const sub = head.createDiv({ cls: "cg-sub" });
         const ghostCount = [...found.keys()].filter((n) => notes[n] && notes[n].ghost).length;
-        sub.setText(`${found.size - 1 - ghostCount} contacts` + (ghostCount ? ` \xB7 ${ghostCount} placeholder(s)` : "") + ` \xB7 Depth ${depth}`);
+        const deg = { 1: 0, 2: 0, 3: 0 };
+        for (const [n, info] of found) {
+          if (n === center) continue;
+          const d = Math.min(3, Math.max(1, info.depth || 1));
+          deg[d] = (deg[d] || 0) + 1;
+        }
+        sub.setText(tr("ui.subContacts", { count: found.size - 1 - ghostCount }) + (ghostCount ? ` \xB7 ${tr("ui.subPlaceholders", { count: ghostCount })}` : "") + ` \xB7 ${tr("ui.degreeBreakdown", { direct: deg[1], second: deg[2], third: deg[3] })}`);
+        const legend = head.createDiv({ cls: "cg-legend" });
+        for (const [d, key] of [[1, "ui.depth.direct"], [2, "ui.depth.second"], [3, "ui.depth.third"]]) {
+          const item = legend.createDiv({ cls: `cg-legend-item cg-degree-${d}` });
+          item.createSpan({ cls: "cg-legend-dot" });
+          item.createSpan({ cls: "cg-legend-label", text: tr(key) });
+        }
         const bar = container.createDiv({ cls: "cg-bar" });
-        const depthBtn = (label, d) => {
-          const b = bar.createEl("button", { text: label, cls: "cg-btn" + (d === depth ? " on" : "") });
+        const depthBtn = (label, d, ext) => {
+          const on = ext ? extended : !extended && d === depth;
+          const b = bar.createEl("button", { text: label, cls: "cg-btn" + (on ? " on" : "") });
           b.onclick = () => {
             this.depth = d;
+            this.extended = !!ext;
             this.render();
           };
         };
-        depthBtn("direct", 1);
-        depthBtn("2nd degree", 2);
-        depthBtn("3rd degree", 3);
+        depthBtn(tr("ui.depth.direct"), 1, false);
+        depthBtn(tr("ui.depth.second"), 2, false);
+        depthBtn(tr("ui.depth.third"), 3, false);
+        depthBtn(tr("ui.extended"), 999, true);
+        const treeBtn = bar.createEl("button", {
+          text: tr("ui.treeMode"),
+          cls: "cg-btn" + (tree ? " on" : "")
+        });
+        treeBtn.onclick = () => {
+          this.tree = !tree;
+          this.render();
+        };
         const toggle = bar.createEl("button", {
           text: p.settings.showPhotos ? "Photos" : "Names",
           cls: "cg-btn on"
@@ -3806,6 +4427,7 @@ var require_view = __commonJS({
               name,
               center,
               depth: this.depth || p.settings.defaultDepth,
+              extended,
               mode: this.mode || "relation",
               sel: [...this.sel || []],
               photos: !!p.settings.showPhotos,
@@ -3829,7 +4451,9 @@ var require_view = __commonJS({
             mode: this.mode || "relation",
             sel: [...this.sel || []],
             photos: p.settings.showPhotos,
-            types: disabled
+            types: disabled,
+            tree,
+            extended
           });
           if (path) new Notice(`Configuration written to ${path}`);
         };
@@ -3873,60 +4497,66 @@ var require_view = __commonJS({
         }
         this.mode = this.mode || "relation";
         this.sel = this.sel || /* @__PURE__ */ new Set();
-        const fields = String(p.settings.attrFields || "").split(",").map((x) => x.trim()).filter(Boolean);
-        const modeBar = container.createDiv({ cls: "cg-bar" });
-        const modeBtn = (key, label) => {
-          const b = modeBar.createEl("button", {
-            text: label,
-            cls: "cg-btn" + (this.mode === key ? " on" : "")
-          });
-          b.onclick = () => {
-            this.mode = key;
-            this.sel.clear();
-            this.render();
-          };
-        };
-        modeBtn("relation", "Relation type");
-        for (const f of fields) modeBtn(f, f.charAt(0).toUpperCase() + f.slice(1));
-        if (this.mode !== "relation") {
-          const values = /* @__PURE__ */ new Map();
-          for (const name of found.keys()) {
-            for (const v of p.attrValues(name, notes, this.mode)) {
-              values.set(v, (values.get(v) || 0) + 1);
-            }
-          }
-          if (values.size) {
-            const chipBar = container.createDiv({ cls: "cg-bar cg-chips" });
-            const all = chipBar.createEl("button", {
-              text: "all",
-              cls: "cg-btn" + (this.sel.size === 0 ? " on" : "")
+        if (!tree) {
+          const fields = String(p.settings.attrFields || "").split(",").map((x) => x.trim()).filter(Boolean);
+          const modeBar = container.createDiv({ cls: "cg-bar" });
+          const modeBtn = (key, label) => {
+            const b = modeBar.createEl("button", {
+              text: label,
+              cls: "cg-btn" + (this.mode === key ? " on" : "")
             });
-            all.onclick = () => {
+            b.onclick = () => {
+              this.mode = key;
               this.sel.clear();
               this.render();
             };
-            for (const [v, n] of [...values.entries()].sort((a, b) => b[1] - a[1])) {
-              const on = this.sel.has(v);
-              const c = chipBar.createEl("button", { text: `${v} (${n})`, cls: "cg-btn" + (on ? " on" : "") });
-              c.onclick = () => {
-                if (this.sel.has(v)) this.sel.delete(v);
-                else this.sel.add(v);
+          };
+          modeBtn("relation", "Relation type");
+          for (const f of fields) modeBtn(f, f.charAt(0).toUpperCase() + f.slice(1));
+          if (this.mode !== "relation") {
+            const values = /* @__PURE__ */ new Map();
+            for (const name of found.keys()) {
+              for (const v of p.attrValues(name, notes, this.mode)) {
+                values.set(v, (values.get(v) || 0) + 1);
+              }
+            }
+            if (values.size) {
+              const chipBar = container.createDiv({ cls: "cg-bar cg-chips" });
+              const all = chipBar.createEl("button", {
+                text: "all",
+                cls: "cg-btn" + (this.sel.size === 0 ? " on" : "")
+              });
+              all.onclick = () => {
+                this.sel.clear();
                 this.render();
               };
+              for (const [v, n] of [...values.entries()].sort((a, b) => b[1] - a[1])) {
+                const on = this.sel.has(v);
+                const c = chipBar.createEl("button", { text: `${v} (${n})`, cls: "cg-btn" + (on ? " on" : "") });
+                c.onclick = () => {
+                  if (this.sel.has(v)) this.sel.delete(v);
+                  else this.sel.add(v);
+                  this.render();
+                };
+              }
+            } else {
+              container.createEl("p", {
+                text: `No values in field "${this.mode}" \u2014 add it to the frontmatter of your contacts.`,
+                cls: "cg-hint"
+              });
             }
-          } else {
-            container.createEl("p", {
-              text: `No values in field "${this.mode}" \u2014 add it to the frontmatter of your contacts.`,
-              cls: "cg-hint"
-            });
           }
         }
         const wrap = container.createDiv({ cls: "cg-canvas" });
         wrap.innerHTML = p.svg(center, notes, found, edges, {
           photos: p.settings.showPhotos,
           depth,
-          mode: this.mode,
-          sel: this.sel
+          mode,
+          sel: tree ? /* @__PURE__ */ new Set() : this.sel,
+          tree,
+          extended,
+          inlaws,
+          inlawsToggle: tree && partnerName && partnerHasParents ? partnerName : null
         });
         const svgEl = wrap.querySelector("svg");
         if (svgEl) {
@@ -3936,12 +4566,19 @@ var require_view = __commonJS({
             this.pinnedCenter = null;
             this.render();
           });
+          const inlawsToggle = svgEl.querySelector(".cg-inlaws-toggle");
+          if (inlawsToggle) {
+            inlawsToggle.addEventListener("click", (ev) => {
+              ev.stopPropagation();
+              this.inlaws = !inlaws;
+              this.render();
+            });
+          }
           p.attachGraphContextMenu(svgEl, { center, notes, found, edges });
           attachZoom(wrap, svgEl, p._zoomState || (p._zoomState = { z: 1 }));
+          attachGraphHover2(svgEl);
           svgEl.querySelectorAll(".cg-node").forEach((node) => {
             const name = node.getAttribute("data-name");
-            node.addEventListener("mouseenter", () => this.highlight(svgEl, node));
-            node.addEventListener("mouseleave", () => this.clearHighlight(svgEl));
             node.addEventListener("click", () => {
               if (notes[name] && notes[name].ghost) {
                 this.createGhost(name, notes);
@@ -3969,21 +4606,55 @@ var require_view = __commonJS({
           p.app.workspace.getLeaf(false).openFile(existing);
           return;
         }
-        let source = null, field = null;
+        const relTypes = p.settings.relTypes || DEFAULT_REL_TYPES;
+        const rtByField = (f) => relTypes.find((r) => r.field === f) || null;
+        const MANUAL_INVERSE = {
+          parents: "children",
+          children: "parents",
+          grandparents: "grandchildren",
+          grandchildren: "grandparents"
+        };
+        const inverseOf = (f) => {
+          const rt = rtByField(f);
+          return rt ? rt.inverse || rt.field : MANUAL_INVERSE[f] || f;
+        };
+        const fields = [...new Set(relTypes.map((r) => r.field).concat(["grandparents", "grandchildren"]))];
+        const refs = [];
         for (const [n, data] of Object.entries(notes)) {
-          if (data.ghost) continue;
-          const fields = [...new Set((p.settings.relTypes || DEFAULT_REL_TYPES).map((r) => r.field))];
+          if (data.ghost || n === name) continue;
           for (const f of fields) {
-            if (asList(data.fm[f]).includes(name)) {
-              source = n;
-              field = f;
-              break;
-            }
+            if (asList(data.fm[f]).includes(name)) refs.push({ source: n, field: f });
           }
-          if (source) break;
+        }
+        const relations = {};
+        for (const { source, field } of refs) {
+          const inv = inverseOf(field);
+          if (!relations[inv]) relations[inv] = [];
+          if (!relations[inv].includes(source)) relations[inv].push(source);
+        }
+        const SECTOR_RANK = { family: 0, friends: 1, work: 2, neighborhood: 3, acquaintances: 4, other: 5 };
+        const self = p.settings.selfNote;
+        let relation = "";
+        let relationRank = 99;
+        let circle = "";
+        let circleRank = 99;
+        for (const { source, field } of refs) {
+          const rt = rtByField(field);
+          if (!rt) continue;
+          const rank = SECTOR_RANK[rt.group] === void 0 ? 4 : SECTOR_RANK[rt.group];
+          const structural = field === "parents" || field === "children" || field === "siblings";
+          if (source === self && !structural && rank < relationRank) {
+            relation = rt.n;
+            relationRank = rank;
+          }
+          if (rt.group && rt.group !== "other" && rank < circleRank) {
+            circle = rt.group;
+            circleRank = rank;
+          }
         }
         const today = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
-        const content = ghostFrontmatter2(name, source, field, source ? notes[source].fm : {}, today);
+        const sections = (p.settings.sections || []).filter((s) => s && s.heading && s.enabled !== false);
+        const content = ghostFrontmatter2(name, null, null, {}, today, { relations, relation, circle, sections });
         try {
           const file = await p.app.vault.create(path, content);
           new Notice(`Note "${name}" created`);
@@ -3999,6 +4670,7 @@ var require_view = __commonJS({
         if (!preset) return;
         this.pinnedCenter = preset.center || null;
         this.depth = preset.depth || p.settings.defaultDepth;
+        if (preset.extended !== void 0) this.extended = !!preset.extended;
         this.mode = preset.mode || "relation";
         this.sel = new Set(preset.sel || []);
         p.settings.showPhotos = !!preset.photos;
@@ -4060,47 +4732,6 @@ var require_view = __commonJS({
         const p = this.plugin;
         const f = p.app.vault.getAbstractFileByPath(p.store.path(name));
         if (f instanceof TFile) p.app.workspace.getLeaf(false).openFile(f);
-      }
-      highlight(svgEl, node) {
-        this.clearHighlight(svgEl);
-        const path = (node.getAttribute("data-path") || "").split("|").filter(Boolean);
-        if (path.length < 2) return;
-        const set = new Set(path);
-        svgEl.classList.add("cg-hovering");
-        svgEl.querySelectorAll(".cg-node").forEach((n) => {
-          n.classList.toggle("cg-on-path", set.has(n.getAttribute("data-name")));
-        });
-        svgEl.querySelectorAll(".cg-edge").forEach((e) => {
-          const a = e.getAttribute("data-a"), b = e.getAttribute("data-b");
-          let on = false, step = 0;
-          for (let i = 0; i < path.length - 1; i++) {
-            if (path[i] === a && path[i + 1] === b || path[i] === b && path[i + 1] === a) {
-              on = true;
-              step = i;
-            }
-          }
-          if (!on) return;
-          e.classList.add("cg-hl");
-          const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
-          t.setAttribute("class", "cg-edge-label");
-          const x1 = +e.getAttribute("x1"), y1 = +e.getAttribute("y1");
-          const x2 = +e.getAttribute("x2"), y2 = +e.getAttribute("y2");
-          t.setAttribute("x", ((x1 + x2) / 2).toFixed(1));
-          t.setAttribute("y", ((y1 + y2) / 2 - 5).toFixed(1));
-          t.setAttribute("text-anchor", "middle");
-          let label = e.getAttribute("data-label") || "";
-          if (e.getAttribute("data-kind") === "parent") {
-            label = path[step] === a ? "Child" : "Parent";
-          }
-          t.textContent = label;
-          svgEl.appendChild(t);
-        });
-      }
-      clearHighlight(svgEl) {
-        svgEl.classList.remove("cg-hovering");
-        svgEl.querySelectorAll(".cg-node").forEach((n) => n.classList.remove("cg-on-path"));
-        svgEl.querySelectorAll(".cg-edge").forEach((e) => e.classList.remove("cg-hl"));
-        svgEl.querySelectorAll(".cg-edge-label").forEach((t) => t.remove());
       }
     };
     module2.exports = { ContactGraphView: ContactGraphView2 };
@@ -4284,6 +4915,35 @@ var require_settings = __commonJS({
           this.display();
         }));
         containerEl.createEl("h3", { text: tr("settings.graph.heading") });
+        new Setting(containerEl).setName(tr("settings.treeMode.name")).setDesc(tr("settings.treeMode.desc")).addToggle((tg) => tg.setValue(!!this.plugin.settings.treeMode).onChange(async (v) => {
+          this.plugin.settings.treeMode = v;
+          await this.plugin.saveData(this.plugin.settings);
+          this.plugin.refresh();
+        }));
+        new Setting(containerEl).setName(tr("settings.extendedFamily.name")).setDesc(tr("settings.extendedFamily.desc")).addToggle((tg) => tg.setValue(!!this.plugin.settings.extendedFamily).onChange(async (v) => {
+          this.plugin.settings.extendedFamily = v;
+          await this.plugin.saveData(this.plugin.settings);
+          this.plugin.refresh();
+        }));
+        new Setting(containerEl).setName(tr("settings.dateFormat.name")).setDesc(tr("settings.dateFormat.desc")).addDropdown((d) => {
+          d.addOption("DD.MM.YYYY", "DD.MM.YYYY");
+          d.addOption("MM/DD/YYYY", "MM/DD/YYYY");
+          d.addOption("YYYY-MM-DD", "YYYY-MM-DD");
+          d.addOption("YYYY", "YYYY");
+          d.setValue(this.plugin.settings.dateFormat || "DD.MM.YYYY");
+          d.onChange(async (v) => {
+            this.plugin.settings.dateFormat = v;
+            await this.plugin.saveData(this.plugin.settings);
+            this.plugin.refresh();
+          });
+        });
+        for (const key of ["showRings", "showRelationDates", "showLifeDates"]) {
+          new Setting(containerEl).setName(tr(`settings.${key}.name`)).setDesc(tr(`settings.${key}.desc`)).addToggle((tg) => tg.setValue(this.plugin.settings[key] !== false).onChange(async (v) => {
+            this.plugin.settings[key] = v;
+            await this.plugin.saveData(this.plugin.settings);
+            this.plugin.refresh();
+          }));
+        }
         new Setting(containerEl).setName(tr("settings.familyOnly.name")).setDesc(tr("settings.familyOnly.desc")).addToggle((tg) => tg.setValue(this.plugin.settings.expandFamily !== false).onChange(async (v) => {
           this.plugin.settings.expandFamily = v;
           await this.plugin.saveData(this.plugin.settings);
@@ -4502,12 +5162,12 @@ var require_graphmenu = __commonJS({
 var require_plugin = __commonJS({
   "src/plugin.js"(exports2, module2) {
     var { Plugin, Notice, Menu, MarkdownRenderer } = require("obsidian");
-    var { VIEW_TYPE, DEFAULT_SETTINGS, DEFAULT_SECTIONS, ROLE, ROLE_M, ROLE_W, SECTORS, PALETTE, THEME_PALETTE, THEME_GROUP_COLOR, THEME_KIND, DEFAULT_REL_TYPES, normalizeGroup, relTypeByValue, sectionHeading, sectionLabel, sectionText, groupLabel, settingsTypeKey, migrateTypes } = require_constants();
+    var { VIEW_TYPE, DEFAULT_SETTINGS, DEFAULT_SECTIONS, ROLE, ROLE_M, ROLE_W, SECTORS, PALETTE, THEME_PALETTE, THEME_GROUP_COLOR, THEME_KIND, DEFAULT_REL_TYPES, DIRECTIONAL_KINDS, normalizeGroup, relTypeByValue, sectionHeading, sectionLabel, sectionText, groupLabel, settingsTypeKey, migrateTypes } = require_constants();
     var { t: tr, detectLocale } = require_i18n();
-    var { clean, asList, esc: esc2, sanitizeFileName, blobPath, attachGraphHover, attachZoom } = require_util();
+    var { clean, asList, esc: esc2, sanitizeFileName, blobPath, attachGraphHover: attachGraphHover2, attachZoom } = require_util();
     var { scanSections, parseJournal: parseJournal2, formatJournal: formatJournal2, parseGifts, formatGift, readFrontmatter } = require_markdown();
     var { ContactStore } = require_store();
-    var { sectorLayout, GraphBuilder } = require_graph();
+    var { sectorLayout, treeLayout, GraphBuilder } = require_graph();
     var { ContactGraphView: ContactGraphView2 } = require_view();
     var { ContactGraphSettings } = require_settings();
     var { iconButton, setButtonIcon, textIconButton } = require_util();
@@ -4722,7 +5382,10 @@ var require_plugin = __commonJS({
           return;
         }
         const depth = cfg.depth || 2;
-        const mode = cfg.mode || "relation";
+        const tree = cfg.tree === void 0 ? !!this.settings.treeMode : !!cfg.tree;
+        const extended = cfg.extended === void 0 ? !!this.settings.extendedFamily : !!cfg.extended;
+        const inlaws = cfg.inlaws === true;
+        const mode = tree ? "relation" : cfg.mode || "relation";
         const sel = new Set(cfg.sel || []);
         const photos = cfg.photos === true;
         const familyOnly = cfg.expand ? String(cfg.expand).toLowerCase() !== "all" : void 0;
@@ -4737,12 +5400,13 @@ var require_plugin = __commonJS({
           this.settings.types = copy;
         }
         try {
-          const { found, edges } = this.walk(rel, notes, center, depth, familyOnly);
+          const walkDepth = extended ? 999 : inlaws ? Math.max(depth, 3) : depth;
+          const { found, edges } = this.walk(rel, notes, center, walkDepth, familyOnly, tree);
           const wrap = el.createDiv({ cls: "cg-canvas cg-embed" });
-          wrap.innerHTML = this.svg(center, notes, found, edges, { photos, depth, mode, sel });
+          wrap.innerHTML = this.svg(center, notes, found, edges, { photos, depth, mode, sel, tree, extended, inlaws });
           const svgEl = wrap.querySelector("svg");
           if (svgEl) {
-            attachGraphHover(svgEl);
+            attachGraphHover2(svgEl);
             attachZoom(wrap, svgEl, this._zoomState || (this._zoomState = { z: 1 }));
             this.attachGraphContextMenu(svgEl, { center, notes, found, edges });
             if (cfg.height) wrap.style.maxHeight = `${cfg.height}px`;
@@ -4753,9 +5417,15 @@ var require_plugin = __commonJS({
             const b = hint.createEl("button", { cls: "cg-btn", text: tr("ui.graphAddRelation") });
             b.onclick = () => new ContactModal(this.app, this, { name: center }).open();
           }
+          const deg = { 1: 0, 2: 0, 3: 0 };
+          for (const [n, info] of found) {
+            if (n === center) continue;
+            const d = Math.min(3, Math.max(1, info.depth || 1));
+            deg[d] = (deg[d] || 0) + 1;
+          }
           const foot = el.createDiv({ cls: "cg-embed-foot" });
           foot.createEl("span", {
-            text: `${center} \xB7 Tiefe ${depth}` + (mode !== "relation" ? ` \xB7 ${mode}` : "") + (sel.size ? ` \xB7 ${[...sel].join(", ")}` : "")
+            text: `${center} \xB7 ${tr("ui.degreeBreakdown", { direct: deg[1], second: deg[2], third: deg[3] })}` + (mode !== "relation" ? ` \xB7 ${mode}` : "") + (sel.size ? ` \xB7 ${[...sel].join(", ")}` : "")
           });
         } finally {
           this.settings.types = savedTypes;
@@ -4775,6 +5445,8 @@ var require_plugin = __commonJS({
           `sel: ${(cfg.sel || []).join(", ")}`,
           `photos: ${!!cfg.photos}`
         ];
+        if (cfg.tree) lines.push(`tree: true`);
+        if (cfg.extended) lines.push(`extended: true`);
         if (cfg.types && cfg.types.length) lines.push(`types: ${cfg.types.join(", ")}`);
         const block = "```contact-graph\n" + lines.join("\n") + "\n```";
         await this.app.vault.process(file, (content) => {
@@ -4858,29 +5530,41 @@ var require_plugin = __commonJS({
           () => new ContactModal(this.app, this, { name }).open()
         );
         iconButton(tools, "refresh-cw", tr("ui.reloadCard"), () => reloadCard());
-        const rows = bodyBox.createDiv({ cls: "cg-inforows" });
+        let rows = null;
         const addRow = (label, value) => {
-          if (value === void 0 || value === null || value === "") return;
+          if (value === void 0 || value === null) return;
+          let text;
+          if (Array.isArray(value)) {
+            text = value.map((v) => v === void 0 || v === null ? "" : String(v).trim()).filter((v) => v !== "").join(" \xB7 ");
+          } else {
+            text = String(value).trim();
+          }
+          if (!text) return;
+          if (!rows) rows = bodyBox.createDiv({ cls: "cg-inforows" });
           const r = rows.createDiv({ cls: "cg-inforow" });
           r.createEl("div", { cls: "cg-inforow-label", text: label });
-          r.createEl("div", { cls: "cg-inforow-value", text: String(value) });
+          r.createEl("div", { cls: "cg-inforow-value", text });
         };
-        if (fm.birthday) {
-          const d = new Date(String(fm.birthday));
-          const age = isNaN(d) ? null : Math.floor((Date.now() - d.getTime()) / (365.25 * 24 * 3600 * 1e3));
-          addRow("Geburtstag", d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" }) + (age !== null ? ` \xB7 ${age} Jahre` : ""));
+        const rawBirthday = Array.isArray(fm.birthday) ? fm.birthday[0] : fm.birthday;
+        if (rawBirthday !== void 0 && rawBirthday !== null && String(rawBirthday).trim() !== "") {
+          const d = new Date(String(rawBirthday));
+          if (!isNaN(d.getTime())) {
+            const age = Math.floor((Date.now() - d.getTime()) / (365.25 * 24 * 3600 * 1e3));
+            addRow("Geburtstag", d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" }) + (age >= 0 ? ` \xB7 ${age} Jahre` : ""));
+          }
         }
         addRow("Ort", fm.location);
         addRow("E-Mail", fm.email);
-        addRow("Telefon", Array.isArray(fm.phone) ? fm.phone.join(" \xB7 ") : fm.phone);
+        addRow("Telefon", fm.phone);
         addRow("Website", fm.website);
         addRow("Firma", fm.company);
         addRow("Zuletzt", fm.last_contact);
-        const relBox = bodyBox.createDiv({ cls: "cg-relbox" });
+        let relBox = null;
         const allNotes2 = this.contacts();
         for (const rt of this.settings.relTypes || DEFAULT_REL_TYPES) {
           const names = asList(fm[rt.field]);
           if (!names.length) continue;
+          if (!relBox) relBox = bodyBox.createDiv({ cls: "cg-relbox" });
           const group = relBox.createDiv({ cls: "cg-relgroup" });
           group.createDiv({ cls: "cg-cell-label", text: rt.pl || rt.n });
           const chips = group.createDiv({ cls: "cg-chips-box" });
@@ -4917,7 +5601,7 @@ var require_plugin = __commonJS({
 
 ## ${sectionHeading(sec)}
 `);
-                new Notice(tr("ui.sectionAdded", { title: sectionLabel(sec) }));
+                new Notice(tr("section.added", { title: sectionLabel(sec) }));
                 this.renderContactCard(el, name, ctx);
                 setTimeout(() => {
                   if (sec.type === "graph") {
@@ -5016,11 +5700,11 @@ var require_plugin = __commonJS({
         delBtn.onclick = () => {
           new ConfirmModal(
             this.app,
-            tr("ui.sectionRemoveConfirm", { title: sectionLabel(sec) }),
-            "Heading and content will be deleted from the note.",
+            tr("section.removeConfirm", { title: sectionLabel(sec) }),
+            tr("section.removeHint"),
             async () => {
               await this.removeSection(name, sectionHeading(sec));
-              new Notice(tr("ui.sectionRemoved", { title: sectionLabel(sec) }));
+              new Notice(tr("section.removed", { title: sectionLabel(sec) }));
               this.renderContactCard(hostEl, name, ctx);
               this.refresh();
             }
@@ -5282,8 +5966,8 @@ var require_plugin = __commonJS({
       buildGraph() {
         return this.graph.buildGraph();
       }
-      walk(rel, notes, center, depth, familyOnly) {
-        return this.graph.walk(rel, notes, center, depth, familyOnly);
+      walk(rel, notes, center, depth, familyOnly, treeOnly) {
+        return this.graph.walk(rel, notes, center, depth, familyOnly, treeOnly);
       }
       /* Right-click menu on nodes and empty space; shared by view and code block */
       attachGraphContextMenu(svgEl, ctx) {
@@ -5392,6 +6076,54 @@ var require_plugin = __commonJS({
         if (g.startsWith("w") || g.startsWith("f")) return rt.w || rt.n;
         return rt.n;
       }
+      /* Display label for an edge, both directions (deduped when identical) */
+      /* Parse a stored date (YYYY-MM-DD, MM-DD-YYYY, DD.MM.YYYY or YYYY) and
+         render it in the configured format. */
+      formatDate(value) {
+        const raw = String(value || "").trim();
+        if (!raw) return "";
+        let y = 0, m = 0, d = 0, mt;
+        if (mt = raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/)) {
+          y = +mt[1];
+          m = +mt[2];
+          d = +mt[3];
+        } else if (mt = raw.match(/^(\d{1,2})-(\d{1,2})-(\d{4})$/)) {
+          m = +mt[1];
+          d = +mt[2];
+          y = +mt[3];
+        } else if (mt = raw.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/)) {
+          d = +mt[1];
+          m = +mt[2];
+          y = +mt[3];
+        } else if (mt = raw.match(/^(\d{4})$/)) {
+          y = +mt[1];
+        } else return raw;
+        const fmt = this.settings.dateFormat || "DD.MM.YYYY";
+        const pad = (n) => String(n).padStart(2, "0");
+        if (!m || !d || fmt === "YYYY") return String(y);
+        if (fmt === "MM/DD/YYYY") return `${pad(m)}/${pad(d)}/${y}`;
+        if (fmt === "YYYY-MM-DD") return `${y}-${pad(m)}-${pad(d)}`;
+        return `${pad(d)}.${pad(m)}.${y}`;
+      }
+      edgeDisplayLabel(kind, from, to, notes) {
+        const g = (n) => String(notes[n] && notes[n].fm && notes[n].fm.gender || "").toLowerCase();
+        if (kind === "relation") {
+          const v = notes[from] && notes[from].fm.relation || notes[to] && notes[to].fm.relation;
+          return this.relationLabel(clean(v || ""), "") || "Relation";
+        }
+        const dual = DIRECTIONAL_KINDS[kind];
+        let a, b;
+        if (dual) {
+          a = this.relLabel(dual.childField, g(to));
+          b = this.relLabel(dual.parentField, g(from));
+        } else {
+          a = this.relLabel(kind, g(to));
+          b = this.relLabel(kind, g(from));
+        }
+        a = a || kind;
+        b = b || kind;
+        return a === b ? a : `${a} \xB7 ${b}`;
+      }
       circleOf(name, notes) {
         return this.graph.circleOf(name, notes);
       }
@@ -5409,6 +6141,37 @@ var require_plugin = __commonJS({
       }
       /* Layout without side effects: positions, sectors, areas */
       computeLayout(center, notes, found, edges, opts) {
+        opts = opts || {};
+        if (opts.tree) {
+          const t = treeLayout({ center, found, edges, extended: !!opts.extended, inlaws: !!opts.inlaws });
+          const maxR2 = Math.max(200, t.maxR);
+          const W2 = Math.max(900, Math.round(maxR2 * 2 + 260));
+          const H2 = Math.max(760, Math.round(maxR2 * 2 + 220));
+          const cx2 = W2 / 2, cy2 = H2 / 2;
+          const pos2 = /* @__PURE__ */ new Map();
+          for (const [n, p] of t.pos) pos2.set(n, [p[0] + cx2, p[1] + cy2]);
+          const sectorOf = /* @__PURE__ */ new Map();
+          for (const n of found.keys()) sectorOf.set(n, "family");
+          return {
+            center,
+            W: W2,
+            H: H2,
+            cx: cx2,
+            cy: cy2,
+            pos: pos2,
+            wedge: () => "",
+            sectorOf,
+            primaryKind: /* @__PURE__ */ new Map(),
+            bounds: {},
+            sectorCounts: {},
+            maxR: maxR2,
+            mode: "relation",
+            sel: opts.sel || /* @__PURE__ */ new Set(),
+            depth: opts.depth,
+            photos: opts.photos,
+            tree: true
+          };
+        }
         const probe = sectorLayout({
           center,
           found,
@@ -5456,19 +6219,25 @@ var require_plugin = __commonJS({
         const photos = L.photos;
         const mode = L.mode;
         const sel = L.sel;
+        const tree = !!L.tree;
         const styleFor = (kind) => this.settings.types[settingsTypeKey(kind)] || {};
         const themed = this.settings.themeColors !== false;
         const colorOf = (kind) => {
           if (!themed) return styleFor(kind).color || "var(--text-faint)";
           if (THEME_KIND[kind]) return THEME_KIND[kind];
+          if (kind === "step_parent" || kind === "godparent") return THEME_GROUP_COLOR.family;
           const rt = this.relType(kind);
           return rt && THEME_GROUP_COLOR[rt.group] || "var(--text-faint)";
         };
         const dashOf = (kind) => styleFor(kind).dashed ? ' stroke-dasharray="5 5"' : "";
         const defs = [];
         const out = [];
-        out.push(`<svg xmlns="http://www.w3.org/2000/svg" class="cg-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`);
-        out.push(`<rect width="${W}" height="${H}" fill="var(--background-primary)"/>`);
+        out.push(`<svg xmlns="http://www.w3.org/2000/svg" class="cg-svg${tree ? " cg-tree" : ""}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`);
+        out.push(`<rect width="${W}" height="${H}" fill="${tree ? "var(--background-secondary)" : "var(--background-primary)"}"/>`);
+        if (tree) {
+          out.push(`<rect x="0" y="0" width="${W}" height="4" fill="var(--interactive-accent)"/>`);
+          out.push(`<text x="18" y="30" fill="var(--text-muted)" font-size="13" font-weight="700" letter-spacing="0.06em">${esc2(tr("ui.treeMode"))}</text>`);
+        }
         const blobOut = [];
         if (mode !== "relation") {
           const groups = /* @__PURE__ */ new Map();
@@ -5496,42 +6265,217 @@ var require_plugin = __commonJS({
           }
           if (blobOut.length) out.push(...blobOut);
         }
-        for (const sec of SECTORS) {
-          const b = L.bounds[sec.id];
-          if (!b || b[1] - b[0] < 0.01) continue;
-          out.push(`<path class="cg-sector" data-sector="${sec.id}" d="${wedge(b[0], b[1], maxR + 60)}" fill="var(--background-secondary)" fill-opacity="0.55" stroke="var(--background-modifier-border)" stroke-opacity="0.5" stroke-width="1"/>`);
-          const mid = (b[0] + b[1]) / 2;
-          const lr = maxR + 24;
-          out.push(`<text class="cg-sector-label" data-sector="${sec.id}" x="${(cx + lr * Math.cos(mid)).toFixed(1)}" y="${(cy + lr * Math.sin(mid)).toFixed(1)}" fill="var(--text-faint)" font-size="10.5" font-weight="600" text-anchor="middle">${sec.label()}</text>`);
-        }
-        for (const e of edges.values()) {
-          if (!pos.has(e.from) || !pos.has(e.to)) continue;
-          const [x1, y1] = pos.get(e.from), [x2, y2] = pos.get(e.to);
-          const kind = e.kind;
-          let label;
-          if (kind === "relation") {
-            const v = notes[e.from] && notes[e.from].fm.relation || notes[e.to] && notes[e.to].fm.relation;
-            label = this.relationLabel(clean(v || ""), "") || "Relation";
-          } else if (kind === "parent") {
-            label = this.relLabel("children", notes[e.to] && notes[e.to].fm.gender || "");
-          } else {
-            const rt = this.relType(kind);
-            const g2 = notes[e.to] && notes[e.to].fm.gender || "";
-            label = rt ? this.relLabel(kind, g2) : styleFor(kind).label || kind;
+        if (!tree) {
+          for (const sec of SECTORS) {
+            const b = L.bounds[sec.id];
+            if (!b || b[1] - b[0] < 0.01) continue;
+            out.push(`<path class="cg-sector" data-sector="${sec.id}" d="${wedge(b[0], b[1], maxR + 60)}" fill="var(--background-secondary)" fill-opacity="0.55" stroke="var(--background-modifier-border)" stroke-opacity="0.5" stroke-width="1"/>`);
+            const mid = (b[0] + b[1]) / 2;
+            const lr = maxR + 24;
+            out.push(`<text class="cg-sector-label" data-sector="${sec.id}" x="${(cx + lr * Math.cos(mid)).toFixed(1)}" y="${(cy + lr * Math.sin(mid)).toFixed(1)}" fill="var(--text-faint)" font-size="10.5" font-weight="600" text-anchor="middle">${sec.label()}</text>`);
           }
-          const dx = x2 - x1, dy = y2 - y1;
-          const len = Math.hypot(dx, dy) || 1;
-          const sign = (e.from.length + e.to.length) % 2 === 0 ? 1 : -1;
-          const off = Math.min(46, Math.max(12, len * 0.09)) * sign;
-          const mx = (x1 + x2) / 2 - dy / len * off;
-          const my = (y1 + y2) / 2 + dx / len * off;
-          out.push(`<path class="cg-edge" data-a="${esc2(e.from)}" data-b="${esc2(e.to)}" data-kind="${kind}" data-label="${esc2(clean(label))}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" d="M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${colorOf(kind)}" stroke-width="1.7" opacity="0.8"${dashOf(kind)}/>`);
         }
+        const showRings = this.settings.showRings !== false;
+        const showRelationDates = this.settings.showRelationDates !== false;
+        const relDateOf = (a, b, kind) => {
+          const fa = notes[a] && notes[a].fm || {};
+          const fb = notes[b] && notes[b].fm || {};
+          const pick = (f) => this.formatDate(clean(fa[f] || fb[f] || ""));
+          if (kind === "spouses") return pick("married_on");
+          if (kind === "ex_spouses") return pick("divorced_on") || pick("married_on");
+          if (kind === "partner") {
+            const s = pick("partner_since");
+            return s ? tr("ui.since", { date: s }) : "";
+          }
+          if (kind === "partner_ex") return pick("relationship_end");
+          return "";
+        };
+        const drawCoupleMark = (kind, a, b, x, y) => {
+          const married = kind === "spouses" || kind === "ex_spouses";
+          if (showRings && married) {
+            const rr = 5.5, gap = 4.5, crossed = kind === "ex_spouses";
+            out.push(`<g class="cg-rings" data-a="${esc2(a)}" data-b="${esc2(b)}"${crossed ? ' data-divorced="1"' : ""}><circle cx="${(x - gap).toFixed(1)}" cy="${y.toFixed(1)}" r="${rr}" fill="none" stroke="var(--text-muted)" stroke-width="1.4"/><circle cx="${(x + gap).toFixed(1)}" cy="${y.toFixed(1)}" r="${rr}" fill="none" stroke="var(--text-muted)" stroke-width="1.4"/>` + (crossed ? `<line x1="${(x - 8).toFixed(1)}" y1="${(y - 8).toFixed(1)}" x2="${(x + 8).toFixed(1)}" y2="${(y + 8).toFixed(1)}" stroke="var(--text-muted)" stroke-width="1.4"/>` : "") + `</g>`);
+          }
+          if (showRelationDates) {
+            const dt = relDateOf(a, b, kind);
+            if (dt) out.push(`<text class="cg-rel-date" x="${x.toFixed(1)}" y="${(y + 20).toFixed(1)}" fill="var(--text-faint)" font-size="9.5" text-anchor="middle">${esc2(dt)}</text>`);
+          }
+        };
+        if (tree) {
+          const drawn = /* @__PURE__ */ new Set();
+          const keyOf = (a, b) => [a, b].sort().join("\0");
+          const partnerMap = /* @__PURE__ */ new Map();
+          for (const e of edges.values()) {
+            if (e.kind !== "partner" && e.kind !== "spouses") continue;
+            if (!partnerMap.has(e.from)) partnerMap.set(e.from, e.to);
+            if (!partnerMap.has(e.to)) partnerMap.set(e.to, e.from);
+          }
+          const relKindBetween = /* @__PURE__ */ new Map();
+          const RKPRIO = { spouses: 0, partner: 1, ex_spouses: 2, partner_ex: 3 };
+          for (const e of edges.values()) {
+            if (!(e.kind in RKPRIO) || !pos.has(e.from) || !pos.has(e.to)) continue;
+            const k = keyOf(e.from, e.to);
+            const prev = relKindBetween.get(k);
+            if (prev === void 0 || RKPRIO[e.kind] < RKPRIO[prev]) relKindBetween.set(k, e.kind);
+          }
+          const parentsByChild = /* @__PURE__ */ new Map();
+          for (const e of edges.values()) {
+            if (e.kind !== "parent" && e.kind !== "step_parent") continue;
+            if (!pos.has(e.from) || !pos.has(e.to)) continue;
+            if (!parentsByChild.has(e.to)) parentsByChild.set(e.to, /* @__PURE__ */ new Set());
+            parentsByChild.get(e.to).add(e.from);
+          }
+          for (const pset of parentsByChild.values()) {
+            for (const p of [...pset]) {
+              const pa = partnerMap.get(p);
+              if (pa && pos.has(pa)) pset.add(pa);
+            }
+          }
+          const famMap = /* @__PURE__ */ new Map();
+          for (const [child, pset] of parentsByChild) {
+            const parents = [...pset].filter((p) => pos.has(p)).sort((a, b) => a.localeCompare(b));
+            if (!parents.length) continue;
+            const key = parents.join("|");
+            if (!famMap.has(key)) famMap.set(key, { parents, children: [] });
+            const [x, y] = pos.get(child);
+            famMap.get(key).children.push({ name: child, x, y });
+          }
+          const rails = [];
+          for (const f of famMap.values()) {
+            const midX = f.parents.reduce((s, p) => s + pos.get(p)[0], 0) / f.parents.length;
+            const parentY = f.parents.reduce((s, p) => s + pos.get(p)[1], 0) / f.parents.length;
+            const childY = f.children.reduce((s, c) => s + c.y, 0) / f.children.length;
+            const xs = [midX, ...f.children.map((c) => c.x)];
+            rails.push({ f, midX, parentY, baseY: (parentY + childY) / 2, minX: Math.min(...xs), maxX: Math.max(...xs) });
+          }
+          const byBase = /* @__PURE__ */ new Map();
+          for (const r of rails) {
+            const k = Math.round(r.baseY);
+            if (!byBase.has(k)) byBase.set(k, []);
+            byBase.get(k).push(r);
+          }
+          for (const list of byBase.values()) {
+            const placed = [];
+            list.sort((a, b) => a.minX - b.minX);
+            for (const r of list) {
+              let lane = 0;
+              const clash = (l) => placed.some((p) => p.lane === l && Math.min(p.maxX, r.maxX) - Math.max(p.minX, r.minX) > 0.5);
+              while (clash(lane)) lane++;
+              r.offset = lane * 7;
+              placed.push({ minX: r.minX, maxX: r.maxX, lane });
+            }
+          }
+          for (const r of rails) r.railY = r.baseY + (r.offset || 0);
+          const verticals = [];
+          for (const r of rails) {
+            const fam = r.f.parents.join("|");
+            verticals.push({ x: r.midX, y1: r.parentY, y2: r.railY, fam });
+            for (const c of r.f.children) verticals.push({ x: c.x, y1: r.railY, y2: c.y, fam });
+          }
+          const R = 7, HUP = 12;
+          const crossingsFor = (x1, x2, y, excludeFam) => {
+            const lo = Math.min(x1, x2) + R, hi = Math.max(x1, x2) - R;
+            const cs = [];
+            for (const v of verticals) {
+              if (excludeFam && v.fam === excludeFam) continue;
+              if (v.x <= lo || v.x >= hi) continue;
+              if (v.y1 < y - 1 && y + 1 < v.y2) cs.push(v.x);
+            }
+            return cs;
+          };
+          const hSeg = (fromX, toX, y, excludeFam) => {
+            const sign = toX >= fromX ? 1 : -1;
+            const cs = crossingsFor(fromX, toX, y, excludeFam);
+            cs.sort((a, b) => sign > 0 ? a - b : b - a);
+            let d = "";
+            for (const c of cs) {
+              d += ` L ${(c - R * sign).toFixed(1)} ${y.toFixed(1)} Q ${c.toFixed(1)} ${(y - HUP).toFixed(1)} ${(c + R * sign).toFixed(1)} ${y.toFixed(1)}`;
+            }
+            d += ` L ${toX.toFixed(1)} ${y.toFixed(1)}`;
+            return d;
+          };
+          const couple = (a, b) => {
+            if (!pos.has(a) || !pos.has(b)) return;
+            const k = keyOf(a, b);
+            if (drawn.has(k)) return;
+            drawn.add(k);
+            const p1 = pos.get(a), p2 = pos.get(b);
+            const kind = relKindBetween.get(k) || null;
+            const y = p1[1];
+            const d = `M ${p1[0].toFixed(1)} ${y.toFixed(1)}` + hSeg(p1[0], p2[0], y, null);
+            const dash = kind === "partner_ex" ? ' stroke-dasharray="4 4"' : "";
+            out.push(`<path class="cg-edge cg-marriage" data-kind="${esc2(kind || "partner")}" data-a="${esc2(a)}" data-b="${esc2(b)}" d="${d}" fill="none" stroke="var(--text-muted)" stroke-width="1.7"${dash}/>`);
+            const midX = (p1[0] + p2[0]) / 2;
+            if (kind) drawCoupleMark(kind, a, b, midX, y);
+          };
+          for (const e of edges.values()) {
+            if (e.kind === "spouses" || e.kind === "partner" || e.kind === "ex_spouses" || e.kind === "partner_ex") {
+              couple(e.from, e.to);
+            }
+          }
+          for (const r of rails) {
+            const famKey = r.f.parents.join("|");
+            if (r.f.parents.length >= 2) couple(r.f.parents[0], r.f.parents[1]);
+            for (const c of r.f.children) {
+              const d = `M ${r.midX.toFixed(1)} ${r.parentY.toFixed(1)} L ${r.midX.toFixed(1)} ${r.railY.toFixed(1)}` + hSeg(r.midX, c.x, r.railY, famKey) + ` L ${c.x.toFixed(1)} ${c.y.toFixed(1)}`;
+              out.push(`<path class="cg-edge cg-elbow" data-kind="parent" data-parents="${esc2(famKey)}" data-a="${esc2(r.f.parents[0])}" data-b="${esc2(c.name)}" d="${d}" fill="none" stroke="var(--text-muted)" stroke-width="1.7"/>`);
+            }
+          }
+        } else {
+          const pairGroups = /* @__PURE__ */ new Map();
+          for (const e of edges.values()) {
+            if (!pos.has(e.from) || !pos.has(e.to)) continue;
+            const k = [e.from, e.to].sort().join("\0");
+            if (!pairGroups.has(k)) pairGroups.set(k, []);
+            pairGroups.get(k).push(e);
+          }
+          const edgeSpread = /* @__PURE__ */ new Map();
+          for (const group of pairGroups.values()) {
+            group.forEach((e, i) => edgeSpread.set(e, { i, n: group.length }));
+          }
+          for (const e of edges.values()) {
+            if (!pos.has(e.from) || !pos.has(e.to)) continue;
+            const [x1, y1] = pos.get(e.from), [x2, y2] = pos.get(e.to);
+            const kind = e.kind;
+            const label = this.edgeDisplayLabel(kind, e.from, e.to, notes);
+            const dx = x2 - x1, dy = y2 - y1;
+            const len = Math.hypot(dx, dy) || 1;
+            const sign = (e.from.length + e.to.length) % 2 === 0 ? 1 : -1;
+            const ord = edgeSpread.get(e) || { i: 0, n: 1 };
+            const baseOff = Math.min(46, Math.max(12, len * 0.09));
+            const off = (baseOff + (ord.i - (ord.n - 1) / 2) * 34) * sign;
+            const mx = (x1 + x2) / 2 - dy / len * off;
+            const my = (y1 + y2) / 2 + dx / len * off;
+            const lx = (x1 + 2 * mx + x2) / 4;
+            const ly = (y1 + 2 * my + y2) / 4;
+            const eDeg = Math.max(
+              found.get(e.from) && found.get(e.from).depth || 0,
+              found.get(e.to) && found.get(e.to).depth || 0
+            );
+            const edgeOp = eDeg >= 3 ? 0.32 : eDeg >= 2 ? 0.55 : 0.8;
+            const attrs = `data-a="${esc2(e.from)}" data-b="${esc2(e.to)}" data-kind="${kind}" data-degree="${eDeg}" data-label="${esc2(clean(label))}" data-lx="${lx.toFixed(1)}" data-ly="${ly.toFixed(1)}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" `;
+            const d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+            out.push(`<path class="cg-edge" ${attrs}d="${d}" fill="none" stroke="${colorOf(kind)}" stroke-width="1.7" opacity="${edgeOp}"${dashOf(kind)}/>`);
+            out.push(`<path class="cg-edge-hit" ${attrs}d="${d}" fill="none" stroke="transparent" stroke-width="14" stroke-linecap="round"/>`);
+            if (kind === "spouses" || kind === "ex_spouses" || kind === "partner" || kind === "partner_ex") {
+              drawCoupleMark(kind, e.from, e.to, lx, ly);
+            }
+          }
+        }
+        const showLife = this.settings.showLifeDates !== false;
+        const lifeSpan = (fm) => {
+          const by = clean(fm.birthday || "");
+          const dy = clean(fm.deathday || "");
+          if (!by && !dy) return "";
+          return [by ? "*" + this.formatDate(by) : "", dy ? "\u2020" + this.formatDate(dy) : ""].filter(Boolean).join(" ");
+        };
         for (const [name, [x, y]] of pos) {
           const isCenter = name === center;
           const isMe = name === this.settings.selfNote;
           const info = found.get(name);
           if (!info) continue;
+          const degree = info.depth || 0;
+          const life = showLife ? lifeSpan(notes[name] && notes[name].fm || {}) : "";
           const role = this.roleFor(
             name,
             info,
@@ -5546,7 +6490,7 @@ var require_plugin = __commonJS({
             cur = found.get(cur) ? found.get(cur).parent : null;
           }
           const dimmed = mode !== "relation" && sel.size > 0 && !this.attrValues(name, notes, mode).some((v) => sel.has(v));
-          out.push(`<g class="cg-node${dimmed ? " cg-dim" : ""}" data-name="${esc2(name)}" data-sector="${sectorOf.get(name) || ""}" data-path="${esc2(chain.join("|"))}">`);
+          out.push(`<g class="cg-node${dimmed ? " cg-dim" : ""}" data-name="${esc2(name)}" data-sector="${sectorOf.get(name) || ""}" data-degree="${degree}" data-path="${esc2(chain.join("|"))}">`);
           if (photos) {
             const r = isCenter ? 46 : 38;
             const uri = this.photoURI(name, notes);
@@ -5566,12 +6510,14 @@ var require_plugin = __commonJS({
             }
             out.push(`<text x="${x.toFixed(1)}" y="${(y + r + 15).toFixed(1)}" fill="var(--text-normal)" font-size="12" font-weight="600" text-anchor="middle">${esc2(name)}</text>`);
             if (role) out.push(`<text x="${x.toFixed(1)}" y="${(y + r + 29).toFixed(1)}" fill="var(--text-muted)" font-size="10.5" text-anchor="middle">${esc2(role)}</text>`);
+            if (life) out.push(`<text x="${x.toFixed(1)}" y="${(y + r + (role ? 43 : 29)).toFixed(1)}" fill="var(--text-faint)" font-size="9.5" text-anchor="middle">${esc2(life)}</text>`);
+            if (degree >= 2) out.push(`<text x="${x.toFixed(1)}" y="${(y - r - 6).toFixed(1)}" fill="var(--text-faint)" font-size="9.5" font-weight="600" text-anchor="middle">${degree}\xB0</text>`);
           } else {
             if (isCenter) {
               out.push(`<text x="${x.toFixed(1)}" y="${(y - 34).toFixed(1)}" fill="var(--text-accent)" font-size="9.5" letter-spacing="1.2" font-weight="600" text-anchor="middle">CENTER</text>`);
             }
             const w = Math.max(96, Math.min(190, 12 + 7.2 * Math.max(name.length, role.length)));
-            const h = role ? 46 : 34;
+            const h = (role ? 46 : 34) + (life ? 14 : 0);
             if (isMe) {
               out.push(`<rect x="${(x - w / 2 - 7).toFixed(1)}" y="${(y - h / 2 - 7).toFixed(1)}" width="${w + 14}" height="${h + 14}" rx="14" fill="var(--interactive-accent)" fill-opacity="0.22" stroke="var(--interactive-accent)" stroke-opacity="0.6" stroke-width="2"/>`);
             }
@@ -5579,8 +6525,15 @@ var require_plugin = __commonJS({
             out.push(`<rect x="${(x - w / 2).toFixed(1)}" y="${(y - h / 2).toFixed(1)}" width="${w}" height="${h}" rx="9" fill="${isCenter ? "var(--interactive-accent)" : isMe ? "var(--interactive-accent-hover)" : "var(--background-secondary)"}" stroke="${ghost ? "var(--color-orange)" : isCenter || isMe ? "var(--interactive-accent)" : "var(--background-modifier-border)"}" stroke-width="${ghost ? 1.8 : isCenter || isMe ? 2.5 : 1}" ${ghost ? 'stroke-dasharray="6 4"' : ""}/>`);
             out.push(`<text x="${x.toFixed(1)}" y="${(y - (role ? 4 : -4)).toFixed(1)}" fill="${isCenter || isMe ? "var(--text-on-accent)" : "var(--text-normal)"}" font-size="12.5" font-weight="600" text-anchor="middle">${esc2(name)}</text>`);
             if (role) out.push(`<text x="${x.toFixed(1)}" y="${(y + 13).toFixed(1)}" fill="${isCenter || isMe ? "var(--text-on-accent)" : "var(--text-muted)"}" font-size="10.5" text-anchor="middle">${esc2(role)}</text>`);
+            if (life) out.push(`<text x="${x.toFixed(1)}" y="${(y + (role ? 27 : 18)).toFixed(1)}" fill="${isCenter || isMe ? "var(--text-on-accent)" : "var(--text-faint)"}" font-size="9.5" text-anchor="middle">${esc2(life)}</text>`);
+            if (degree >= 2) out.push(`<text x="${x.toFixed(1)}" y="${(y - h / 2 - 6).toFixed(1)}" fill="var(--text-faint)" font-size="9.5" font-weight="600" text-anchor="middle">${degree}\xB0</text>`);
           }
           out.push("</g>");
+        }
+        if (tree && opts && opts.inlawsToggle && pos.has(opts.inlawsToggle)) {
+          const [px, py] = pos.get(opts.inlawsToggle);
+          const sym = opts.inlaws ? "\u2212" : "+";
+          out.push(`<g class="cg-inlaws-toggle" data-name="${esc2(opts.inlawsToggle)}" style="cursor:pointer"><circle cx="${(px + 34).toFixed(1)}" cy="${(py - 34).toFixed(1)}" r="11" fill="var(--background-primary)" stroke="var(--interactive-accent)" stroke-width="1.5"/><text x="${(px + 34).toFixed(1)}" y="${(py - 30).toFixed(1)}" text-anchor="middle" fill="var(--interactive-accent)" font-size="15" font-weight="700">${sym}</text><title>${esc2(tr("ui.inlaws"))}</title></g>`);
         }
         if (defs.length) out.splice(2, 0, "<defs>" + defs.join("") + "</defs>");
         out.push("</svg>");
@@ -5595,8 +6548,8 @@ var require_plugin = __commonJS({
 var ContactGraph = require_plugin();
 var { ContactGraphView } = require_view();
 var { parseJournal, formatJournal, ghostFrontmatter } = require_markdown();
-var { esc } = require_util();
+var { esc, attachGraphHover } = require_util();
 var i18n = require_i18n();
 var { buildNodeMenu, buildEmptyMenu } = require_graphmenu();
 module.exports = ContactGraph;
-module.exports.__test = { parseJournal, formatJournal, esc, ghostFrontmatter, ContactGraphView, i18n, buildNodeMenu, buildEmptyMenu };
+module.exports.__test = { parseJournal, formatJournal, esc, ghostFrontmatter, ContactGraphView, i18n, attachGraphHover, buildNodeMenu, buildEmptyMenu };
